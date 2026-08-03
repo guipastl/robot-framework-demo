@@ -1,524 +1,524 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<robot generator="Robot 7.2.2 (Python 3.13.14 on linux)" generated="2026-08-03T03:42:13.127364" rpa="false" schemaversion="5">
+<robot generator="Robot 7.2.2 (Python 3.13.14 on linux)" generated="2026-08-03T03:46:59.375280" rpa="false" schemaversion="5">
 <suite id="s1" name="Tests" source="/home/runner/work/robot-framework-demo/robot-framework-demo/tests">
 <suite id="s1-s1" name="Posts Api" source="/home/runner/work/robot-framework-demo/robot-framework-demo/tests/posts_api.robot">
 <kw name="Initialize Session" owner="common" type="SETUP">
 <kw name="Create Dictionary" owner="BuiltIn">
-<msg time="2026-08-03T03:42:13.361458" level="INFO">${headers} = {'Authorization': 'Bearer '}</msg>
+<msg time="2026-08-03T03:46:59.551051" level="INFO">${headers} = {'Authorization': 'Bearer '}</msg>
 <var>${headers}</var>
 <arg>Authorization=Bearer ${ACCESS_TOKEN}</arg>
 <doc>Creates and returns a dictionary based on the given ``items``.</doc>
-<status status="PASS" start="2026-08-03T03:42:13.361127" elapsed="0.000366"/>
+<status status="PASS" start="2026-08-03T03:46:59.550472" elapsed="0.000636"/>
 </kw>
 <kw name="Create Session" owner="RequestsLibrary">
-<msg time="2026-08-03T03:42:13.361778" level="INFO">Creating Session using : alias=gorest, url=https://gorest.co.in/public/v2, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<msg time="2026-08-03T03:46:59.551615" level="INFO">Creating Session using : alias=gorest, url=https://gorest.co.in/public/v2, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
 <arg>gorest</arg>
 <arg>${BASE_URL}</arg>
 <arg>disable_warnings=1</arg>
 <doc>Create Session: create a HTTP session to a server</doc>
-<status status="PASS" start="2026-08-03T03:42:13.361591" elapsed="0.000369"/>
+<status status="PASS" start="2026-08-03T03:46:59.551293" elapsed="0.000575"/>
 </kw>
 <kw name="Set Suite Variable" owner="BuiltIn">
-<msg time="2026-08-03T03:42:13.362166" level="INFO">${HEADERS} = {'Authorization': 'Bearer '}</msg>
+<msg time="2026-08-03T03:46:59.552176" level="INFO">${HEADERS} = {'Authorization': 'Bearer '}</msg>
 <arg>${HEADERS}</arg>
 <arg>${headers}</arg>
 <doc>Makes a variable available everywhere within the scope of the current suite.</doc>
-<status status="PASS" start="2026-08-03T03:42:13.362043" elapsed="0.000147"/>
+<status status="PASS" start="2026-08-03T03:46:59.551990" elapsed="0.000224"/>
 </kw>
-<status status="PASS" start="2026-08-03T03:42:13.360689" elapsed="0.001542"/>
+<status status="PASS" start="2026-08-03T03:46:59.549570" elapsed="0.002707"/>
 </kw>
 <test id="s1-s1-t1" name="GET posts list" line="7">
 <kw name="GET On Session" owner="RequestsLibrary">
-<msg time="2026-08-03T03:42:13.723472" level="INFO">GET Request : url=https://gorest.co.in/public/v2/posts 
+<msg time="2026-08-03T03:47:00.462925" level="INFO">GET Request : url=https://gorest.co.in/public/v2/posts 
  path_url=/public/v2/posts 
  headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer '} 
  body=None 
  </msg>
-<msg time="2026-08-03T03:42:13.723614" level="INFO">GET Response : url=https://gorest.co.in/public/v2/posts 
+<msg time="2026-08-03T03:47:00.463101" level="INFO">GET Response : url=https://gorest.co.in/public/v2/posts 
  status=401, reason=Unauthorized 
- headers={'Date': 'Mon, 03 Aug 2026 03:42:13 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '27', 'Connection': 'keep-alive', 'Cache-Control': 'no-cache', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-qrAf1875gaJJzbK2ZHz5CA=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-request-id': 'ced7092e-d26e-402e-9c5f-0fae029baf7e', 'x-runtime': '0.010926', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=6HD43rEZLgsGHAMyUkh1InCDITLpBbfmdh42pgWT7RkPQCGLD4Kj8v1GDlkejMQCkKilUoLAmXdtN2LvletVphubsnzHq0vFy0X4fAZqMwEE40S8K241ihjFVxDDcS8%3D"}]}', 'Server': 'cloudflare', 'CF-RAY': 'a2524fa5cf71ed39-SJC', 'alt-svc': 'h3=":443"; ma=86400'} 
+ headers={'Date': 'Mon, 03 Aug 2026 03:47:00 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '27', 'Connection': 'keep-alive', 'Cache-Control': 'no-cache', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-GU5XUtvaetlL3XqmL2SAjA=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-request-id': 'c7632bee-16b3-4dac-abf7-dd3a449626ca', 'x-runtime': '0.006775', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=8onqka%2Bv0aUtS71yF6Bb1w8hFxgXOxI%2BWsJgvSLVfesQxd0b6eTOBhD2UtVCMS%2FgUz1bAox6b9Q%2FOSRgzYC3fbKb6ceEJKDg%2FlUB4tFdszeAd86p3LClOjabPCkjtOg%3D"}]}', 'Server': 'cloudflare', 'CF-RAY': 'a25256a278518544-IAD', 'alt-svc': 'h3=":443"; ma=86400'} 
  body={"message":"Invalid token"} 
  </msg>
-<msg time="2026-08-03T03:42:13.723777" level="FAIL">HTTPError: 401 Client Error: Unauthorized for url: https://gorest.co.in/public/v2/posts</msg>
+<msg time="2026-08-03T03:47:00.463286" level="FAIL">HTTPError: 401 Client Error: Unauthorized for url: https://gorest.co.in/public/v2/posts</msg>
 <var>${resp}</var>
 <arg>gorest</arg>
 <arg>/posts</arg>
 <arg>headers=${HEADERS}</arg>
 <doc>Sends a GET request on a previously created HTTP Session.</doc>
-<status status="FAIL" start="2026-08-03T03:42:13.362533" elapsed="0.362375">HTTPError: 401 Client Error: Unauthorized for url: https://gorest.co.in/public/v2/posts</status>
+<status status="FAIL" start="2026-08-03T03:46:59.552711" elapsed="0.912137">HTTPError: 401 Client Error: Unauthorized for url: https://gorest.co.in/public/v2/posts</status>
 </kw>
 <kw name="Status Should Be" owner="RequestsLibrary">
 <arg>200</arg>
 <arg>${resp}</arg>
 <doc>Fails if response status code is different than the expected.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:13.725073" elapsed="0.000022"/>
+<status status="NOT RUN" start="2026-08-03T03:47:00.465040" elapsed="0.000027"/>
 </kw>
 <kw name="Evaluate" owner="BuiltIn">
 <var>${body}</var>
 <arg>__import__('json').loads("""${resp.text}""")</arg>
 <doc>Evaluates the given expression in Python and returns the result.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:13.725168" elapsed="0.000011"/>
+<status status="NOT RUN" start="2026-08-03T03:47:00.465165" elapsed="0.000019"/>
 </kw>
 <kw name="Evaluate" owner="BuiltIn">
 <var>${length}</var>
 <arg>len(__import__('json').loads("""${resp.text}"""))</arg>
 <doc>Evaluates the given expression in Python and returns the result.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:13.725235" elapsed="0.000009"/>
+<status status="NOT RUN" start="2026-08-03T03:47:00.465267" elapsed="0.000017"/>
 </kw>
 <kw name="Should Be Equal As Integers" owner="BuiltIn">
 <arg>${length}</arg>
 <arg>10</arg>
 <doc>Fails if objects are unequal after converting them to integers.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:13.725308" elapsed="0.000011"/>
+<status status="NOT RUN" start="2026-08-03T03:47:00.465410" elapsed="0.000018"/>
 </kw>
 <kw name="Evaluate" owner="BuiltIn">
 <var>${first_post}</var>
 <arg>__import__('json').loads("""${resp.text}""")[0]</arg>
 <doc>Evaluates the given expression in Python and returns the result.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:13.725368" elapsed="0.000009"/>
+<status status="NOT RUN" start="2026-08-03T03:47:00.465506" elapsed="0.000015"/>
 </kw>
 <kw name="Should Not Be Empty" owner="BuiltIn">
 <arg>${first_post['title']}</arg>
 <doc>Verifies that the given item is not empty.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:13.725422" elapsed="0.000008"/>
+<status status="NOT RUN" start="2026-08-03T03:47:00.465591" elapsed="0.000015"/>
 </kw>
 <kw name="Should Not Be Empty" owner="BuiltIn">
 <arg>${first_post['body']}</arg>
 <doc>Verifies that the given item is not empty.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:13.725473" elapsed="0.000008"/>
+<status status="NOT RUN" start="2026-08-03T03:47:00.465673" elapsed="0.000016"/>
 </kw>
 <kw name="Should Be True" owner="BuiltIn">
 <arg>${first_post['user_id']} &gt; 0</arg>
 <doc>Fails if the given condition is not true.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:13.725525" elapsed="0.000008"/>
+<status status="NOT RUN" start="2026-08-03T03:47:00.465757" elapsed="0.000015"/>
 </kw>
-<status status="FAIL" start="2026-08-03T03:42:13.362273" elapsed="0.363402">HTTPError: 401 Client Error: Unauthorized for url: https://gorest.co.in/public/v2/posts</status>
+<status status="FAIL" start="2026-08-03T03:46:59.552372" elapsed="0.913567">HTTPError: 401 Client Error: Unauthorized for url: https://gorest.co.in/public/v2/posts</status>
 </test>
 <doc>API tests for the /posts endpoint</doc>
-<status status="FAIL" start="2026-08-03T03:42:13.144440" elapsed="0.581622"/>
+<status status="FAIL" start="2026-08-03T03:46:59.398267" elapsed="1.068146"/>
 </suite>
 <suite id="s1-s2" name="Todos Api" source="/home/runner/work/robot-framework-demo/robot-framework-demo/tests/todos_api.robot">
 <kw name="Initialize Session" owner="common" type="SETUP">
 <kw name="Create Dictionary" owner="BuiltIn">
-<msg time="2026-08-03T03:42:13.729169" level="INFO">${headers} = {'Authorization': 'Bearer '}</msg>
+<msg time="2026-08-03T03:47:00.469752" level="INFO">${headers} = {'Authorization': 'Bearer '}</msg>
 <var>${headers}</var>
 <arg>Authorization=Bearer ${ACCESS_TOKEN}</arg>
 <doc>Creates and returns a dictionary based on the given ``items``.</doc>
-<status status="PASS" start="2026-08-03T03:42:13.728987" elapsed="0.000203"/>
+<status status="PASS" start="2026-08-03T03:47:00.469509" elapsed="0.000270"/>
 </kw>
 <kw name="Create Session" owner="RequestsLibrary">
-<msg time="2026-08-03T03:42:13.729450" level="INFO">Creating Session using : alias=gorest, url=https://gorest.co.in/public/v2, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<msg time="2026-08-03T03:47:00.470078" level="INFO">Creating Session using : alias=gorest, url=https://gorest.co.in/public/v2, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
 <arg>gorest</arg>
 <arg>${BASE_URL}</arg>
 <arg>disable_warnings=1</arg>
 <doc>Create Session: create a HTTP session to a server</doc>
-<status status="PASS" start="2026-08-03T03:42:13.729258" elapsed="0.000348"/>
+<status status="PASS" start="2026-08-03T03:47:00.469874" elapsed="0.000404"/>
 </kw>
 <kw name="Set Suite Variable" owner="BuiltIn">
-<msg time="2026-08-03T03:42:13.729799" level="INFO">${HEADERS} = {'Authorization': 'Bearer '}</msg>
+<msg time="2026-08-03T03:47:00.470590" level="INFO">${HEADERS} = {'Authorization': 'Bearer '}</msg>
 <arg>${HEADERS}</arg>
 <arg>${headers}</arg>
 <doc>Makes a variable available everywhere within the scope of the current suite.</doc>
-<status status="PASS" start="2026-08-03T03:42:13.729683" elapsed="0.000138"/>
+<status status="PASS" start="2026-08-03T03:47:00.470424" elapsed="0.000203"/>
 </kw>
-<status status="PASS" start="2026-08-03T03:42:13.728820" elapsed="0.001094"/>
+<status status="PASS" start="2026-08-03T03:47:00.469273" elapsed="0.001480"/>
 </kw>
 <test id="s1-s2-t1" name="GET todos list" line="7">
 <kw name="GET On Session" owner="RequestsLibrary">
-<msg time="2026-08-03T03:42:14.571191" level="INFO">GET Request : url=https://gorest.co.in/public/v2/todos 
+<msg time="2026-08-03T03:47:01.356982" level="INFO">GET Request : url=https://gorest.co.in/public/v2/todos 
  path_url=/public/v2/todos 
  headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer '} 
  body=None 
  </msg>
-<msg time="2026-08-03T03:42:14.571316" level="INFO">GET Response : url=https://gorest.co.in/public/v2/todos 
+<msg time="2026-08-03T03:47:01.357084" level="INFO">GET Response : url=https://gorest.co.in/public/v2/todos 
  status=401, reason=Unauthorized 
- headers={'Date': 'Mon, 03 Aug 2026 03:42:14 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '27', 'Connection': 'keep-alive', 'Cache-Control': 'no-cache', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-1JYmOZHaKpBjCc1CKl6Rwg=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-request-id': '399fa6a0-6f26-4d3c-9570-fb7c4cb04749', 'x-runtime': '0.006684', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=y7BempfWpNh%2Bci9QUWCGygDnX94EDzfCf1ipswnHgnvS%2BL7XV%2FY71UNNQEvaB5RqseN5MBrT3jx8EpxUaQIg8pxUcg%2BvNQpIpFE2dAtcak7Gwa0f%2BmZ9BywF2V6YDpI%3D"}]}', 'Server': 'cloudflare', 'CF-RAY': 'a2524fa7fc9e9d09-SJC', 'alt-svc': 'h3=":443"; ma=86400'} 
+ headers={'Date': 'Mon, 03 Aug 2026 03:47:01 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '27', 'Connection': 'keep-alive', 'Cache-Control': 'no-cache', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-d5qr1E5D88Kg0b1ifk92OA=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-request-id': 'ccb1c4da-b7c6-47c1-ac46-38e6473a3e93', 'x-runtime': '0.011051', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=R1gMnuU%2B4R2vLXZA4Ntsc9vlNh4AHm7OnVrqaSHqWX0vjVcfEO4yowbcWf%2BtWmJRd34s%2F1GOkkpchAdPeYn6Tq6V9c%2BeUXevAWD0%2BDHk%2FkNViyum8%2Fho9BFhBN%2F8Kyg%3D"}]}', 'Server': 'cloudflare', 'CF-RAY': 'a25256a82f5cc99b-IAD', 'alt-svc': 'h3=":443"; ma=86400'} 
  body={"message":"Invalid token"} 
  </msg>
-<msg time="2026-08-03T03:42:14.571436" level="FAIL">HTTPError: 401 Client Error: Unauthorized for url: https://gorest.co.in/public/v2/todos</msg>
+<msg time="2026-08-03T03:47:01.357216" level="FAIL">HTTPError: 401 Client Error: Unauthorized for url: https://gorest.co.in/public/v2/todos</msg>
 <var>${resp}</var>
 <arg>gorest</arg>
 <arg>/todos</arg>
 <arg>headers=${HEADERS}</arg>
 <doc>Sends a GET request on a previously created HTTP Session.</doc>
-<status status="FAIL" start="2026-08-03T03:42:13.730146" elapsed="0.841833">HTTPError: 401 Client Error: Unauthorized for url: https://gorest.co.in/public/v2/todos</status>
+<status status="FAIL" start="2026-08-03T03:47:00.471069" elapsed="0.886853">HTTPError: 401 Client Error: Unauthorized for url: https://gorest.co.in/public/v2/todos</status>
 </kw>
 <kw name="Status Should Be" owner="RequestsLibrary">
 <arg>200</arg>
 <arg>${resp}</arg>
 <doc>Fails if response status code is different than the expected.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:14.572129" elapsed="0.000021"/>
+<status status="NOT RUN" start="2026-08-03T03:47:01.358097" elapsed="0.000026"/>
 </kw>
 <kw name="Evaluate" owner="BuiltIn">
 <var>${body}</var>
 <arg>__import__('json').loads("""${resp.text}""")</arg>
 <doc>Evaluates the given expression in Python and returns the result.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:14.572213" elapsed="0.000011"/>
+<status status="NOT RUN" start="2026-08-03T03:47:01.358210" elapsed="0.000018"/>
 </kw>
 <kw name="Evaluate" owner="BuiltIn">
 <var>${length}</var>
 <arg>len(__import__('json').loads("""${resp.text}"""))</arg>
 <doc>Evaluates the given expression in Python and returns the result.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:14.572274" elapsed="0.000025"/>
+<status status="NOT RUN" start="2026-08-03T03:47:01.358328" elapsed="0.000019"/>
 </kw>
 <kw name="Should Be Equal As Integers" owner="BuiltIn">
 <arg>${length}</arg>
 <arg>10</arg>
 <doc>Fails if objects are unequal after converting them to integers.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:14.572350" elapsed="0.000010"/>
+<status status="NOT RUN" start="2026-08-03T03:47:01.358426" elapsed="0.000016"/>
 </kw>
 <kw name="Evaluate" owner="BuiltIn">
 <var>${first_todo}</var>
 <arg>__import__('json').loads("""${resp.text}""")[0]</arg>
 <doc>Evaluates the given expression in Python and returns the result.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:14.572411" elapsed="0.000010"/>
+<status status="NOT RUN" start="2026-08-03T03:47:01.358521" elapsed="0.000016"/>
 </kw>
 <kw name="Should Not Be Empty" owner="BuiltIn">
 <arg>${first_todo['title']}</arg>
 <doc>Verifies that the given item is not empty.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:14.572466" elapsed="0.000008"/>
+<status status="NOT RUN" start="2026-08-03T03:47:01.358607" elapsed="0.000016"/>
 </kw>
 <kw name="Should Be True" owner="BuiltIn">
 <arg>${first_todo['user_id']} &gt; 0</arg>
 <doc>Fails if the given condition is not true.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:14.572520" elapsed="0.000008"/>
+<status status="NOT RUN" start="2026-08-03T03:47:01.358696" elapsed="0.000021"/>
 </kw>
 <kw name="Should Not Be Empty" owner="BuiltIn">
 <arg>${first_todo['status']}</arg>
 <doc>Verifies that the given item is not empty.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:14.572568" elapsed="0.000008"/>
+<status status="NOT RUN" start="2026-08-03T03:47:01.358787" elapsed="0.000015"/>
 </kw>
-<status status="FAIL" start="2026-08-03T03:42:13.729952" elapsed="0.842751">HTTPError: 401 Client Error: Unauthorized for url: https://gorest.co.in/public/v2/todos</status>
+<status status="FAIL" start="2026-08-03T03:47:00.470805" elapsed="0.888150">HTTPError: 401 Client Error: Unauthorized for url: https://gorest.co.in/public/v2/todos</status>
 </test>
 <doc>API tests for the /todos endpoint</doc>
-<status status="FAIL" start="2026-08-03T03:42:13.726505" elapsed="0.846444"/>
+<status status="FAIL" start="2026-08-03T03:47:00.466852" elapsed="0.892463"/>
 </suite>
 <suite id="s1-s3" name="Users Api" source="/home/runner/work/robot-framework-demo/robot-framework-demo/tests/users_api.robot">
 <kw name="Initialize Session" owner="common" type="SETUP">
 <kw name="Create Dictionary" owner="BuiltIn">
-<msg time="2026-08-03T03:42:14.576449" level="INFO">${headers} = {'Authorization': 'Bearer '}</msg>
+<msg time="2026-08-03T03:47:01.364551" level="INFO">${headers} = {'Authorization': 'Bearer '}</msg>
 <var>${headers}</var>
 <arg>Authorization=Bearer ${ACCESS_TOKEN}</arg>
 <doc>Creates and returns a dictionary based on the given ``items``.</doc>
-<status status="PASS" start="2026-08-03T03:42:14.576258" elapsed="0.000211"/>
+<status status="PASS" start="2026-08-03T03:47:01.364333" elapsed="0.000245"/>
 </kw>
 <kw name="Create Session" owner="RequestsLibrary">
-<msg time="2026-08-03T03:42:14.576670" level="INFO">Creating Session using : alias=gorest, url=https://gorest.co.in/public/v2, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<msg time="2026-08-03T03:47:01.364852" level="INFO">Creating Session using : alias=gorest, url=https://gorest.co.in/public/v2, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
 <arg>gorest</arg>
 <arg>${BASE_URL}</arg>
 <arg>disable_warnings=1</arg>
 <doc>Create Session: create a HTTP session to a server</doc>
-<status status="PASS" start="2026-08-03T03:42:14.576534" elapsed="0.000258"/>
+<status status="PASS" start="2026-08-03T03:47:01.364673" elapsed="0.000347"/>
 </kw>
 <kw name="Set Suite Variable" owner="BuiltIn">
-<msg time="2026-08-03T03:42:14.576962" level="INFO">${HEADERS} = {'Authorization': 'Bearer '}</msg>
+<msg time="2026-08-03T03:47:01.365268" level="INFO">${HEADERS} = {'Authorization': 'Bearer '}</msg>
 <arg>${HEADERS}</arg>
 <arg>${headers}</arg>
 <doc>Makes a variable available everywhere within the scope of the current suite.</doc>
-<status status="PASS" start="2026-08-03T03:42:14.576860" elapsed="0.000123"/>
+<status status="PASS" start="2026-08-03T03:47:01.365117" elapsed="0.000218"/>
 </kw>
-<status status="PASS" start="2026-08-03T03:42:14.576090" elapsed="0.000926"/>
+<status status="PASS" start="2026-08-03T03:47:01.364122" elapsed="0.001270"/>
 </kw>
 <test id="s1-s3-t1" name="GET users list" line="13">
 <kw name="GET On Session" owner="RequestsLibrary">
-<msg time="2026-08-03T03:42:14.905996" level="INFO">GET Request : url=https://gorest.co.in/public/v2/users 
+<msg time="2026-08-03T03:47:02.299844" level="INFO">GET Request : url=https://gorest.co.in/public/v2/users 
  path_url=/public/v2/users 
  headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer '} 
  body=None 
  </msg>
-<msg time="2026-08-03T03:42:14.906084" level="INFO">GET Response : url=https://gorest.co.in/public/v2/users 
+<msg time="2026-08-03T03:47:02.299943" level="INFO">GET Response : url=https://gorest.co.in/public/v2/users 
  status=401, reason=Unauthorized 
- headers={'Date': 'Mon, 03 Aug 2026 03:42:14 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '27', 'Connection': 'keep-alive', 'Cache-Control': 'no-cache', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-m9DZmW1EDIGby/ovinKblg=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-request-id': 'ad01bf68-a758-4d5a-895a-215fae18bd3d', 'x-runtime': '0.006762', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=8caG1wQjYE0kc3%2FvgvCurrhEeEEVZFu5dxhQSBrlebgyflKk2kc302b7LTcZvyv4iuhnxdxPMn%2FOduW1NaSCHCjc0P3N1xMLlcRvolQkQPLTJQdNUrRotCeR%2Bero8DI%3D"}]}', 'Server': 'cloudflare', 'CF-RAY': 'a2524fad3a6d3354-SJC', 'alt-svc': 'h3=":443"; ma=86400'} 
+ headers={'Date': 'Mon, 03 Aug 2026 03:47:02 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '27', 'Connection': 'keep-alive', 'Cache-Control': 'no-cache', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-vSwNJDTEiuarniq0pIpO6w=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-request-id': 'f1b8669b-ec64-4187-8577-db1c3671d3a6', 'x-runtime': '0.006421', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=%2B6baRuD0LGyDA818g9zuz%2FCqegQMkeFHLMCSBrkMqq87YW1oawfhNqwiAtgyqIeXv6Xt5%2F%2FSHMikc9JttcEn33iqauHb5uJ8AHWeeRk75VuRXnADWzIu92pc2U5dWOk%3D"}]}', 'Server': 'cloudflare', 'CF-RAY': 'a25256adba8a694c-IAD', 'alt-svc': 'h3=":443"; ma=86400'} 
  body={"message":"Invalid token"} 
  </msg>
-<msg time="2026-08-03T03:42:14.906251" level="FAIL">HTTPError: 401 Client Error: Unauthorized for url: https://gorest.co.in/public/v2/users</msg>
+<msg time="2026-08-03T03:47:02.300132" level="FAIL">HTTPError: 401 Client Error: Unauthorized for url: https://gorest.co.in/public/v2/users</msg>
 <var>${resp}</var>
 <arg>gorest</arg>
 <arg>/users</arg>
 <arg>headers=${HEADERS}</arg>
 <doc>Sends a GET request on a previously created HTTP Session.</doc>
-<status status="FAIL" start="2026-08-03T03:42:14.577210" elapsed="0.329568">HTTPError: 401 Client Error: Unauthorized for url: https://gorest.co.in/public/v2/users</status>
+<status status="FAIL" start="2026-08-03T03:47:01.365673" elapsed="0.935134">HTTPError: 401 Client Error: Unauthorized for url: https://gorest.co.in/public/v2/users</status>
 </kw>
 <kw name="Status Should Be" owner="RequestsLibrary">
 <arg>200</arg>
 <arg>${resp}</arg>
 <doc>Fails if response status code is different than the expected.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:14.906926" elapsed="0.000020"/>
+<status status="NOT RUN" start="2026-08-03T03:47:02.300977" elapsed="0.000026"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
 <var>${body}</var>
 <arg>${resp.json()}</arg>
 <doc>Returns the given values which can then be assigned to a variables.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:14.907005" elapsed="0.000011"/>
+<status status="NOT RUN" start="2026-08-03T03:47:02.301089" elapsed="0.000017"/>
 </kw>
 <kw name="Evaluate" owner="BuiltIn">
 <var>${length}</var>
 <arg>len(${body})</arg>
 <doc>Evaluates the given expression in Python and returns the result.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:14.907067" elapsed="0.000009"/>
+<status status="NOT RUN" start="2026-08-03T03:47:02.301184" elapsed="0.000016"/>
 </kw>
 <kw name="Should Be Equal As Integers" owner="BuiltIn">
 <arg>${length}</arg>
 <arg>10</arg>
 <doc>Fails if objects are unequal after converting them to integers.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:14.907119" elapsed="0.000008"/>
+<status status="NOT RUN" start="2026-08-03T03:47:02.301271" elapsed="0.000015"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
 <var>${first_user}</var>
 <arg>${body[0]}</arg>
 <doc>Returns the given values which can then be assigned to a variables.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:14.907169" elapsed="0.000007"/>
+<status status="NOT RUN" start="2026-08-03T03:47:02.301382" elapsed="0.000016"/>
 </kw>
 <kw name="Should Not Be Empty" owner="BuiltIn">
 <arg>${first_user['name']}</arg>
 <doc>Verifies that the given item is not empty.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:14.907217" elapsed="0.000007"/>
+<status status="NOT RUN" start="2026-08-03T03:47:02.301467" elapsed="0.000015"/>
 </kw>
 <kw name="Should Not Be Empty" owner="BuiltIn">
 <arg>${first_user['email']}</arg>
 <doc>Verifies that the given item is not empty.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:14.907262" elapsed="0.000008"/>
+<status status="NOT RUN" start="2026-08-03T03:47:02.301547" elapsed="0.000015"/>
 </kw>
 <kw name="Should Not Be Empty" owner="BuiltIn">
 <arg>${first_user['gender']}</arg>
 <doc>Verifies that the given item is not empty.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:14.907323" elapsed="0.000008"/>
+<status status="NOT RUN" start="2026-08-03T03:47:02.301626" elapsed="0.000015"/>
 </kw>
 <kw name="Should Not Be Empty" owner="BuiltIn">
 <arg>${first_user['status']}</arg>
 <doc>Verifies that the given item is not empty.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:14.907371" elapsed="0.000008"/>
+<status status="NOT RUN" start="2026-08-03T03:47:02.301704" elapsed="0.000014"/>
 </kw>
 <kw name="Set Suite Variable" owner="BuiltIn">
 <arg>${INITIAL_USER_ID}</arg>
 <arg>${first_user['id']}</arg>
 <doc>Makes a variable available everywhere within the scope of the current suite.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:14.907433" elapsed="0.000009"/>
+<status status="NOT RUN" start="2026-08-03T03:47:02.301797" elapsed="0.000015"/>
 </kw>
-<status status="FAIL" start="2026-08-03T03:42:14.577043" elapsed="0.330511">HTTPError: 401 Client Error: Unauthorized for url: https://gorest.co.in/public/v2/users</status>
+<status status="FAIL" start="2026-08-03T03:47:01.365435" elapsed="0.936510">HTTPError: 401 Client Error: Unauthorized for url: https://gorest.co.in/public/v2/users</status>
 </test>
 <test id="s1-s3-t2" name="GET users by id" line="26">
 <kw name="GET On Session" owner="RequestsLibrary">
-<msg time="2026-08-03T03:42:15.206668" level="INFO">GET Request : url=https://gorest.co.in/public/v2/users/ 
+<msg time="2026-08-03T03:47:02.619703" level="INFO">GET Request : url=https://gorest.co.in/public/v2/users/ 
  path_url=/public/v2/users/ 
  headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer '} 
  body=None 
  </msg>
-<msg time="2026-08-03T03:42:15.206765" level="INFO">GET Response : url=https://gorest.co.in/public/v2/users/ 
+<msg time="2026-08-03T03:47:02.619800" level="INFO">GET Response : url=https://gorest.co.in/public/v2/users/ 
  status=401, reason=Unauthorized 
- headers={'Date': 'Mon, 03 Aug 2026 03:42:15 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '27', 'Connection': 'keep-alive', 'Cache-Control': 'no-cache', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-n21LE7LVeC+InjqF/XGNJQ=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-request-id': '012526f4-acb5-4456-ba29-366064cb0184', 'x-runtime': '0.007550', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=5AUPN4oaJ1FFFwKewlZ5mXrGzNNbXgmV5pUOsOrWOHd%2B4IHd2mY3s2UVpOswgx%2FvT0YhSFpMknWn3Bn6dxDEQxW6LOJFDa9PSig3YOY2Vzz%2BneCyCBJHE3pNJBdcCSQ%3D"}]}', 'Server': 'cloudflare', 'CF-RAY': 'a2524faf28683354-SJC', 'alt-svc': 'h3=":443"; ma=86400'} 
+ headers={'Date': 'Mon, 03 Aug 2026 03:47:02 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '27', 'Connection': 'keep-alive', 'Cache-Control': 'no-cache', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-wbIdE6TneDRUSMaF7AdevA=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-request-id': 'ebfd6739-16d9-465f-8ed4-5fbd56087706', 'x-runtime': '0.006293', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=6K6tlAgFAcdC4Mf0tYOfjd%2FuUIPdnolEDP1%2Bidbrm1LgDp9e%2F6yJ1%2FAXjq5M9JUWhY0CfGOSE8t8l3DQWVsS1SBEH67roakv3wEL%2BtH6A6%2FwfdVyETjFaY3b5RBKgIw%3D"}]}', 'Server': 'cloudflare', 'CF-RAY': 'a25256b36e94694c-IAD', 'alt-svc': 'h3=":443"; ma=86400'} 
  body={"message":"Invalid token"} 
  </msg>
-<msg time="2026-08-03T03:42:15.206880" level="FAIL">HTTPError: 401 Client Error: Unauthorized for url: https://gorest.co.in/public/v2/users/</msg>
+<msg time="2026-08-03T03:47:02.619920" level="FAIL">HTTPError: 401 Client Error: Unauthorized for url: https://gorest.co.in/public/v2/users/</msg>
 <var>${resp}</var>
 <arg>gorest</arg>
 <arg>/users/${INITIAL_USER_ID}</arg>
 <arg>headers=${HEADERS}</arg>
 <doc>Sends a GET request on a previously created HTTP Session.</doc>
-<status status="FAIL" start="2026-08-03T03:42:14.907955" elapsed="0.299459">HTTPError: 401 Client Error: Unauthorized for url: https://gorest.co.in/public/v2/users/</status>
+<status status="FAIL" start="2026-08-03T03:47:02.302461" elapsed="0.318111">HTTPError: 401 Client Error: Unauthorized for url: https://gorest.co.in/public/v2/users/</status>
 </kw>
 <kw name="Status Should Be" owner="RequestsLibrary">
 <arg>200</arg>
 <arg>${resp}</arg>
 <doc>Fails if response status code is different than the expected.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:15.207570" elapsed="0.000022"/>
+<status status="NOT RUN" start="2026-08-03T03:47:02.620751" elapsed="0.000026"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
 <var>${user}</var>
 <arg>${resp.json()}</arg>
 <doc>Returns the given values which can then be assigned to a variables.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:15.207654" elapsed="0.000011"/>
+<status status="NOT RUN" start="2026-08-03T03:47:02.620866" elapsed="0.000017"/>
 </kw>
 <kw name="Should Not Be Empty" owner="BuiltIn">
 <arg>${user['name']}</arg>
 <doc>Verifies that the given item is not empty.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:15.207713" elapsed="0.000009"/>
+<status status="NOT RUN" start="2026-08-03T03:47:02.620958" elapsed="0.000016"/>
 </kw>
 <kw name="Should Not Be Empty" owner="BuiltIn">
 <arg>${user['email']}</arg>
 <doc>Verifies that the given item is not empty.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:15.207761" elapsed="0.000008"/>
+<status status="NOT RUN" start="2026-08-03T03:47:02.621041" elapsed="0.000016"/>
 </kw>
 <kw name="Should Not Be Empty" owner="BuiltIn">
 <arg>${user['gender']}</arg>
 <doc>Verifies that the given item is not empty.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:15.207807" elapsed="0.000008"/>
+<status status="NOT RUN" start="2026-08-03T03:47:02.621122" elapsed="0.000015"/>
 </kw>
 <kw name="Should Not Be Empty" owner="BuiltIn">
 <arg>${user['status']}</arg>
 <doc>Verifies that the given item is not empty.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:15.207852" elapsed="0.000008"/>
+<status status="NOT RUN" start="2026-08-03T03:47:02.621201" elapsed="0.000014"/>
 </kw>
-<status status="FAIL" start="2026-08-03T03:42:14.907708" elapsed="0.300264">HTTPError: 401 Client Error: Unauthorized for url: https://gorest.co.in/public/v2/users/</status>
+<status status="FAIL" start="2026-08-03T03:47:02.302134" elapsed="0.319238">HTTPError: 401 Client Error: Unauthorized for url: https://gorest.co.in/public/v2/users/</status>
 </test>
 <test id="s1-s3-t3" name="GET users invalid id" line="35">
 <kw name="GET On Session" owner="RequestsLibrary">
-<msg time="2026-08-03T03:42:15.507626" level="INFO">GET Request : url=https://gorest.co.in/public/v2/users/abc123 
+<msg time="2026-08-03T03:47:02.942527" level="INFO">GET Request : url=https://gorest.co.in/public/v2/users/abc123 
  path_url=/public/v2/users/abc123 
  headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer '} 
  body=None 
  </msg>
-<msg time="2026-08-03T03:42:15.507716" level="INFO">GET Response : url=https://gorest.co.in/public/v2/users/abc123 
+<msg time="2026-08-03T03:47:02.942639" level="INFO">GET Response : url=https://gorest.co.in/public/v2/users/abc123 
  status=401, reason=Unauthorized 
- headers={'Date': 'Mon, 03 Aug 2026 03:42:15 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '27', 'Connection': 'keep-alive', 'Cache-Control': 'no-cache', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-YQAm8LrH8zc3CTNZ5lmlsg=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-request-id': 'b41706cc-4d1c-41ca-8268-b2cb8f1ca0e7', 'x-runtime': '0.007068', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=qBr46gnU0Jzkn6SgFN4agnh1azPwwjIPHAATJBGyzEaJ2CpnsCxKAGI9vkQJM1pyqEfOs9YqPsECytl01dW1ZZphdAT4qHpwyx%2BXQGh%2FxBiI%2F48S9zT3PX07UYDrAws%3D"}]}', 'Server': 'cloudflare', 'CF-RAY': 'a2524fb10d653354-SJC', 'alt-svc': 'h3=":443"; ma=86400'} 
+ headers={'Date': 'Mon, 03 Aug 2026 03:47:02 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '27', 'Connection': 'keep-alive', 'Cache-Control': 'no-cache', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-xiJs2IBvdzNNU1RU+5Nk1w=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-request-id': '6a255f46-2d8a-4850-bc3c-8a4a5f03740a', 'x-runtime': '0.006506', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=uhr5L%2BVcY6Za3qWuSH%2FMBKkOtzfDNoVId8M1RrI70BgbBY78xN01yTlfLjVir6uA0%2FbBAgsBzDMoh6Z33r6OA4xsvbj%2Bc9VxqgRC%2FYT1if59GjaO2aQtEHshwCy3afY%3D"}]}', 'Server': 'cloudflare', 'CF-RAY': 'a25256b5680f694c-IAD', 'alt-svc': 'h3=":443"; ma=86400'} 
  body={"message":"Invalid token"} 
  </msg>
-<msg time="2026-08-03T03:42:15.507872" level="FAIL">Url: https://gorest.co.in/public/v2/users/abc123 Expected status: 401 != 404</msg>
+<msg time="2026-08-03T03:47:02.942847" level="FAIL">Url: https://gorest.co.in/public/v2/users/abc123 Expected status: 401 != 404</msg>
 <var>${resp}</var>
 <arg>gorest</arg>
 <arg>/users/abc123</arg>
 <arg>headers=${HEADERS}</arg>
 <arg>expected_status=404</arg>
 <doc>Sends a GET request on a previously created HTTP Session.</doc>
-<status status="FAIL" start="2026-08-03T03:42:15.208426" elapsed="0.300215">Url: https://gorest.co.in/public/v2/users/abc123 Expected status: 401 != 404</status>
+<status status="FAIL" start="2026-08-03T03:47:02.621881" elapsed="0.321916">Url: https://gorest.co.in/public/v2/users/abc123 Expected status: 401 != 404</status>
 </kw>
 <kw name="Status Should Be" owner="RequestsLibrary">
 <arg>404</arg>
 <arg>${resp}</arg>
 <doc>Fails if response status code is different than the expected.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:15.508792" elapsed="0.000020"/>
+<status status="NOT RUN" start="2026-08-03T03:47:02.943972" elapsed="0.000027"/>
 </kw>
 <kw name="Should Be Equal" owner="BuiltIn">
 <arg>${resp.json()['message']}</arg>
 <arg>Resource not found</arg>
 <doc>Fails if the given objects are unequal.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:15.508872" elapsed="0.000011"/>
+<status status="NOT RUN" start="2026-08-03T03:47:02.944084" elapsed="0.000017"/>
 </kw>
-<status status="FAIL" start="2026-08-03T03:42:15.208142" elapsed="0.300855">Url: https://gorest.co.in/public/v2/users/abc123 Expected status: 401 != 404</status>
+<status status="FAIL" start="2026-08-03T03:47:02.621555" elapsed="0.322683">Url: https://gorest.co.in/public/v2/users/abc123 Expected status: 401 != 404</status>
 </test>
 <test id="s1-s3-t4" name="POST users" line="40">
 <kw name="Generate Random String" owner="String">
-<msg time="2026-08-03T03:42:15.509682" level="INFO">${random_suffix} = tUQglzzp</msg>
+<msg time="2026-08-03T03:47:02.945035" level="INFO">${random_suffix} = WjOPxIcN</msg>
 <var>${random_suffix}</var>
 <arg>8</arg>
 <arg>[LETTERS]</arg>
 <doc>Generates a string with a desired ``length`` from the given ``chars``.</doc>
-<status status="PASS" start="2026-08-03T03:42:15.509460" elapsed="0.000246"/>
+<status status="PASS" start="2026-08-03T03:47:02.944779" elapsed="0.000280"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-08-03T03:42:15.509876" level="INFO">${new_name} = Robot tUQglzzp</msg>
+<msg time="2026-08-03T03:47:02.945287" level="INFO">${new_name} = Robot WjOPxIcN</msg>
 <var>${new_name}</var>
 <arg>Robot ${random_suffix}</arg>
 <doc>Returns the given values which can then be assigned to a variables.</doc>
-<status status="PASS" start="2026-08-03T03:42:15.509779" elapsed="0.000111"/>
+<status status="PASS" start="2026-08-03T03:47:02.945152" elapsed="0.000182"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-08-03T03:42:15.510018" level="INFO">${new_email} = robot.tUQglzzp@example.com</msg>
+<msg time="2026-08-03T03:47:02.945542" level="INFO">${new_email} = robot.WjOPxIcN@example.com</msg>
 <var>${new_email}</var>
 <arg>robot.${random_suffix}@example.com</arg>
 <doc>Returns the given values which can then be assigned to a variables.</doc>
-<status status="PASS" start="2026-08-03T03:42:15.509943" elapsed="0.000088"/>
+<status status="PASS" start="2026-08-03T03:47:02.945418" elapsed="0.000144"/>
 </kw>
 <kw name="Set Suite Variable" owner="BuiltIn">
-<msg time="2026-08-03T03:42:15.510198" level="INFO">${NEW_NAME} = Robot tUQglzzp</msg>
+<msg time="2026-08-03T03:47:02.945798" level="INFO">${NEW_NAME} = Robot WjOPxIcN</msg>
 <arg>${NEW_NAME}</arg>
 <arg>${new_name}</arg>
 <doc>Makes a variable available everywhere within the scope of the current suite.</doc>
-<status status="PASS" start="2026-08-03T03:42:15.510094" elapsed="0.000125"/>
+<status status="PASS" start="2026-08-03T03:47:02.945655" elapsed="0.000177"/>
 </kw>
 <kw name="Set Suite Variable" owner="BuiltIn">
-<msg time="2026-08-03T03:42:15.510383" level="INFO">${NEW_EMAIL} = robot.tUQglzzp@example.com</msg>
+<msg time="2026-08-03T03:47:02.946054" level="INFO">${NEW_EMAIL} = robot.WjOPxIcN@example.com</msg>
 <arg>${NEW_EMAIL}</arg>
 <arg>${new_email}</arg>
 <doc>Makes a variable available everywhere within the scope of the current suite.</doc>
-<status status="PASS" start="2026-08-03T03:42:15.510278" elapsed="0.000125"/>
+<status status="PASS" start="2026-08-03T03:47:02.945923" elapsed="0.000163"/>
 </kw>
 <kw name="Create Dictionary" owner="BuiltIn">
-<msg time="2026-08-03T03:42:15.510613" level="INFO">${payload} = {'name': 'Robot tUQglzzp', 'email': 'robot.tUQglzzp@example.com', 'gender': 'male', 'status': 'active'}</msg>
+<msg time="2026-08-03T03:47:02.946430" level="INFO">${payload} = {'name': 'Robot WjOPxIcN', 'email': 'robot.WjOPxIcN@example.com', 'gender': 'male', 'status': 'active'}</msg>
 <var>${payload}</var>
 <arg>name=${new_name}</arg>
 <arg>email=${new_email}</arg>
 <arg>gender=male</arg>
 <arg>status=active</arg>
 <doc>Creates and returns a dictionary based on the given ``items``.</doc>
-<status status="PASS" start="2026-08-03T03:42:15.510460" elapsed="0.000166"/>
+<status status="PASS" start="2026-08-03T03:47:02.946171" elapsed="0.000281"/>
 </kw>
 <kw name="POST On Session" owner="RequestsLibrary">
-<msg time="2026-08-03T03:42:15.808411" level="INFO">POST Request : url=https://gorest.co.in/public/v2/users 
+<msg time="2026-08-03T03:47:03.265220" level="INFO">POST Request : url=https://gorest.co.in/public/v2/users 
  path_url=/public/v2/users 
  headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer ', 'Content-Length': '103', 'Content-Type': 'application/json'} 
- body=b'{"name": "Robot tUQglzzp", "email": "robot.tUQglzzp@example.com", "gender": "male", "status": "active"}' 
+ body=b'{"name": "Robot WjOPxIcN", "email": "robot.WjOPxIcN@example.com", "gender": "male", "status": "active"}' 
  </msg>
-<msg time="2026-08-03T03:42:15.808499" level="INFO">POST Response : url=https://gorest.co.in/public/v2/users 
+<msg time="2026-08-03T03:47:03.265387" level="INFO">POST Response : url=https://gorest.co.in/public/v2/users 
  status=401, reason=Unauthorized 
- headers={'Date': 'Mon, 03 Aug 2026 03:42:15 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '27', 'Connection': 'keep-alive', 'Cache-Control': 'no-cache', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-dbkxPMUtT7ahVOfO2RmAfw=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-request-id': '87479b8b-5549-4609-a3fb-2afa0f219eac', 'x-runtime': '0.007176', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=XSRNjn7XfFC2BpE5wx2KGqSlZCITF2C4LHdGeyXk4KHd8GDW8LD%2BHR%2BJtCtcE8FgMI9XdaSRPJWOSmx173jBQlN87xpbE3FSf6hRh6ZN%2FdTFGIT208N9zx26Wuk6O6g%3D"}]}', 'Server': 'cloudflare', 'CF-RAY': 'a2524fb2fa343354-SJC', 'alt-svc': 'h3=":443"; ma=86400'} 
+ headers={'Date': 'Mon, 03 Aug 2026 03:47:03 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '27', 'Connection': 'keep-alive', 'Cache-Control': 'no-cache', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-IuQQj61rljAZ7f7mFQUBPA=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-request-id': 'e02461c0-eeb9-4a39-afd6-ea02ea0e6381', 'x-runtime': '0.006602', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=spEPLliWNrqfjy0y%2FhnO2Cr5Zu1OuNPKLmBy1VnwHuoKk5rwkl0IpOu2PvNidT9jCReCS6m%2Bnj1GtJkbE3CWRDtYH3W8a2nE%2BHXaL81H3jGP%2FLq4xwjx35mjN0mns0s%3D"}]}', 'Server': 'cloudflare', 'CF-RAY': 'a25256b7698e694c-IAD', 'alt-svc': 'h3=":443"; ma=86400'} 
  body={"message":"Invalid token"} 
  </msg>
-<msg time="2026-08-03T03:42:15.808602" level="FAIL">HTTPError: 401 Client Error: Unauthorized for url: https://gorest.co.in/public/v2/users</msg>
+<msg time="2026-08-03T03:47:03.265523" level="FAIL">HTTPError: 401 Client Error: Unauthorized for url: https://gorest.co.in/public/v2/users</msg>
 <var>${resp}</var>
 <arg>gorest</arg>
 <arg>/users</arg>
 <arg>headers=${HEADERS}</arg>
 <arg>json=${payload}</arg>
 <doc>Sends a POST request on a previously created HTTP Session.</doc>
-<status status="FAIL" start="2026-08-03T03:42:15.510684" elapsed="0.298433">HTTPError: 401 Client Error: Unauthorized for url: https://gorest.co.in/public/v2/users</status>
+<status status="FAIL" start="2026-08-03T03:47:02.946543" elapsed="0.319591">HTTPError: 401 Client Error: Unauthorized for url: https://gorest.co.in/public/v2/users</status>
 </kw>
 <kw name="Status Should Be" owner="RequestsLibrary">
 <arg>201</arg>
 <arg>${resp}</arg>
 <doc>Fails if response status code is different than the expected.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:15.809264" elapsed="0.000033"/>
+<status status="NOT RUN" start="2026-08-03T03:47:03.266325" elapsed="0.000028"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
 <var>${created_user}</var>
 <arg>${resp.json()}</arg>
 <doc>Returns the given values which can then be assigned to a variables.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:15.809360" elapsed="0.000014"/>
+<status status="NOT RUN" start="2026-08-03T03:47:03.266441" elapsed="0.000018"/>
 </kw>
 <kw name="Should Be Equal" owner="BuiltIn">
 <arg>${created_user['name']}</arg>
 <arg>${new_name}</arg>
 <doc>Fails if the given objects are unequal.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:15.809425" elapsed="0.000009"/>
+<status status="NOT RUN" start="2026-08-03T03:47:03.266539" elapsed="0.000017"/>
 </kw>
 <kw name="Should Be Equal" owner="BuiltIn">
 <arg>${created_user['email']}</arg>
 <arg>${new_email}</arg>
 <doc>Fails if the given objects are unequal.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:15.809482" elapsed="0.000008"/>
+<status status="NOT RUN" start="2026-08-03T03:47:03.266639" elapsed="0.000016"/>
 </kw>
 <kw name="Should Be Equal" owner="BuiltIn">
 <arg>${created_user['gender']}</arg>
 <arg>male</arg>
 <doc>Fails if the given objects are unequal.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:15.809532" elapsed="0.000009"/>
+<status status="NOT RUN" start="2026-08-03T03:47:03.266731" elapsed="0.000015"/>
 </kw>
 <kw name="Should Be Equal" owner="BuiltIn">
 <arg>${created_user['status']}</arg>
 <arg>active</arg>
 <doc>Fails if the given objects are unequal.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:15.809586" elapsed="0.000008"/>
+<status status="NOT RUN" start="2026-08-03T03:47:03.266816" elapsed="0.000014"/>
 </kw>
 <kw name="Set Suite Variable" owner="BuiltIn">
 <arg>${CREATED_USER_ID}</arg>
 <arg>${created_user['id']}</arg>
 <doc>Makes a variable available everywhere within the scope of the current suite.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:15.809651" elapsed="0.000009"/>
+<status status="NOT RUN" start="2026-08-03T03:47:03.266912" elapsed="0.000015"/>
 </kw>
-<status status="FAIL" start="2026-08-03T03:42:15.509161" elapsed="0.300609">HTTPError: 401 Client Error: Unauthorized for url: https://gorest.co.in/public/v2/users</status>
+<status status="FAIL" start="2026-08-03T03:47:02.944461" elapsed="0.322601">HTTPError: 401 Client Error: Unauthorized for url: https://gorest.co.in/public/v2/users</status>
 </test>
 <test id="s1-s3-t5" name="POST users blank name" line="56">
 <kw name="Create Dictionary" owner="BuiltIn">
-<msg time="2026-08-03T03:42:15.810413" level="INFO">${payload} = {'email': 'robot.blank@example.com', 'gender': 'male', 'status': 'active'}</msg>
+<msg time="2026-08-03T03:47:03.267956" level="INFO">${payload} = {'email': 'robot.blank@example.com', 'gender': 'male', 'status': 'active'}</msg>
 <var>${payload}</var>
 <arg>email=robot.blank@example.com</arg>
 <arg>gender=male</arg>
 <arg>status=active</arg>
 <doc>Creates and returns a dictionary based on the given ``items``.</doc>
-<status status="PASS" start="2026-08-03T03:42:15.810240" elapsed="0.000189"/>
+<status status="PASS" start="2026-08-03T03:47:03.267749" elapsed="0.000232"/>
 </kw>
 <kw name="POST On Session" owner="RequestsLibrary">
-<msg time="2026-08-03T03:42:16.116957" level="INFO">POST Request : url=https://gorest.co.in/public/v2/users 
+<msg time="2026-08-03T03:47:03.588558" level="INFO">POST Request : url=https://gorest.co.in/public/v2/users 
  path_url=/public/v2/users 
  headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer ', 'Content-Length': '74', 'Content-Type': 'application/json'} 
  body=b'{"email": "robot.blank@example.com", "gender": "male", "status": "active"}' 
  </msg>
-<msg time="2026-08-03T03:42:16.117042" level="INFO">POST Response : url=https://gorest.co.in/public/v2/users 
+<msg time="2026-08-03T03:47:03.588652" level="INFO">POST Response : url=https://gorest.co.in/public/v2/users 
  status=401, reason=Unauthorized 
- headers={'Date': 'Mon, 03 Aug 2026 03:42:16 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '27', 'Connection': 'keep-alive', 'Cache-Control': 'no-cache', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-hr9cFdqXwM9nas9HU5OAqg=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-request-id': '0b8245b3-b2cc-49c5-bd85-3888445cb094', 'x-runtime': '0.008772', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=2kf4afyOq252dMXdV9FKpb%2B%2BHKMyRv%2FLfK%2B4uFuGUTvnhmd1FtYd4ymbMLa8q41qpFinewp6d6YT%2BjSUyrshgvGqlyf2y8nabb%2FHTwL3WZDHKjtQjsQLKVK2clwBmdo%3D"}]}', 'Server': 'cloudflare', 'CF-RAY': 'a2524fb4df6e3354-SJC', 'alt-svc': 'h3=":443"; ma=86400'} 
+ headers={'Date': 'Mon, 03 Aug 2026 03:47:03 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '27', 'Connection': 'keep-alive', 'Cache-Control': 'no-cache', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-wQ5lryoi04B3FyP4HT798A=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-request-id': '310efd42-80b4-4afb-9a40-7a71dd74b51e', 'x-runtime': '0.011316', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=MC8BDo6hZxWvX5HB5MeIE6WDomqcu5nMmDDU2R0UgnBL%2FAuSXrPfqaFSXVvwgEY09yv6jO8kfQ5PdGficb0sAdso1Rj3%2B9t4W3%2FP%2FDxf9bVRvgErC5fDxTcXANC5aXM%3D"}]}', 'Server': 'cloudflare', 'CF-RAY': 'a25256b97ae9694c-IAD', 'alt-svc': 'h3=":443"; ma=86400'} 
  body={"message":"Invalid token"} 
  </msg>
-<msg time="2026-08-03T03:42:16.117150" level="FAIL">Url: https://gorest.co.in/public/v2/users Expected status: 401 != 422</msg>
+<msg time="2026-08-03T03:47:03.588774" level="FAIL">Url: https://gorest.co.in/public/v2/users Expected status: 401 != 422</msg>
 <var>${resp}</var>
 <arg>gorest</arg>
 <arg>/users</arg>
@@ -526,62 +526,62 @@
 <arg>json=${payload}</arg>
 <arg>expected_status=422</arg>
 <doc>Sends a POST request on a previously created HTTP Session.</doc>
-<status status="FAIL" start="2026-08-03T03:42:15.810494" elapsed="0.307272">Url: https://gorest.co.in/public/v2/users Expected status: 401 != 422</status>
+<status status="FAIL" start="2026-08-03T03:47:03.268082" elapsed="0.321474">Url: https://gorest.co.in/public/v2/users Expected status: 401 != 422</status>
 </kw>
 <kw name="Status Should Be" owner="RequestsLibrary">
 <arg>422</arg>
 <arg>${resp}</arg>
 <doc>Fails if response status code is different than the expected.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:16.117915" elapsed="0.000022"/>
+<status status="NOT RUN" start="2026-08-03T03:47:03.589725" elapsed="0.000025"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
 <var>${errors}</var>
 <arg>${resp.json()}</arg>
 <doc>Returns the given values which can then be assigned to a variables.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:16.117995" elapsed="0.000011"/>
+<status status="NOT RUN" start="2026-08-03T03:47:03.589834" elapsed="0.000017"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
 <var>${first_error}</var>
 <arg>${errors[0]}</arg>
 <doc>Returns the given values which can then be assigned to a variables.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:16.118054" elapsed="0.000009"/>
+<status status="NOT RUN" start="2026-08-03T03:47:03.589925" elapsed="0.000015"/>
 </kw>
 <kw name="Should Be Equal" owner="BuiltIn">
 <arg>${first_error['field']}</arg>
 <arg>name</arg>
 <doc>Fails if the given objects are unequal.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:16.118114" elapsed="0.000008"/>
+<status status="NOT RUN" start="2026-08-03T03:47:03.590021" elapsed="0.000016"/>
 </kw>
 <kw name="Should Be Equal" owner="BuiltIn">
 <arg>${first_error['message']}</arg>
 <arg>can't be blank</arg>
 <doc>Fails if the given objects are unequal.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:16.118166" elapsed="0.000008"/>
+<status status="NOT RUN" start="2026-08-03T03:47:03.590109" elapsed="0.000015"/>
 </kw>
-<status status="FAIL" start="2026-08-03T03:42:15.809999" elapsed="0.308304">Url: https://gorest.co.in/public/v2/users Expected status: 401 != 422</status>
+<status status="FAIL" start="2026-08-03T03:47:03.267365" elapsed="0.322892">Url: https://gorest.co.in/public/v2/users Expected status: 401 != 422</status>
 </test>
 <test id="s1-s3-t6" name="POST users blank email" line="65">
 <kw name="Create Dictionary" owner="BuiltIn">
-<msg time="2026-08-03T03:42:16.118898" level="INFO">${payload} = {'name': 'Robot Blank Email', 'gender': 'male', 'status': 'active'}</msg>
+<msg time="2026-08-03T03:47:03.591074" level="INFO">${payload} = {'name': 'Robot Blank Email', 'gender': 'male', 'status': 'active'}</msg>
 <var>${payload}</var>
 <arg>name=Robot Blank Email</arg>
 <arg>gender=male</arg>
 <arg>status=active</arg>
 <doc>Creates and returns a dictionary based on the given ``items``.</doc>
-<status status="PASS" start="2026-08-03T03:42:16.118739" elapsed="0.000176"/>
+<status status="PASS" start="2026-08-03T03:47:03.590855" elapsed="0.000243"/>
 </kw>
 <kw name="POST On Session" owner="RequestsLibrary">
-<msg time="2026-08-03T03:42:16.419967" level="INFO">POST Request : url=https://gorest.co.in/public/v2/users 
+<msg time="2026-08-03T03:47:03.906846" level="INFO">POST Request : url=https://gorest.co.in/public/v2/users 
  path_url=/public/v2/users 
  headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer ', 'Content-Length': '67', 'Content-Type': 'application/json'} 
  body=b'{"name": "Robot Blank Email", "gender": "male", "status": "active"}' 
  </msg>
-<msg time="2026-08-03T03:42:16.420346" level="INFO">POST Response : url=https://gorest.co.in/public/v2/users 
+<msg time="2026-08-03T03:47:03.906942" level="INFO">POST Response : url=https://gorest.co.in/public/v2/users 
  status=401, reason=Unauthorized 
- headers={'Date': 'Mon, 03 Aug 2026 03:42:16 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '27', 'Connection': 'keep-alive', 'Cache-Control': 'no-cache', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-VRaXOrCV+JoFAqEh/x0fZA=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-request-id': 'aa0fc492-a2af-4a05-b955-d3182ccecbb6', 'x-runtime': '0.007839', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=c4fOqhxizfOg0cSmEQeGqt9n%2FC5CmqFdT93%2BJ9fsmaAR8AvGiVQGr6IMvx5yMA6vQR81sgtbsZIs5TQG%2BCcYsN4GL5Zgw4%2FV5HJ7P%2FjBIWOXuHNPhRvPyBro%2FkxLEw0%3D"}]}', 'Server': 'cloudflare', 'CF-RAY': 'a2524fb6bc693354-SJC', 'alt-svc': 'h3=":443"; ma=86400'} 
+ headers={'Date': 'Mon, 03 Aug 2026 03:47:03 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '27', 'Connection': 'keep-alive', 'Cache-Control': 'no-cache', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-dPK9CWNDoTSAFf7MSiwVSw=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-request-id': '273d2e21-d91b-41fc-8c67-d2de4b76cad8', 'x-runtime': '0.006565', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=4hvSBgBqnN6%2FAhUKdR2v1Un0OvEdF1YDBC0g%2BFX%2FV%2FIawHbiTR2YOHJUWME%2F8IVlh3B6yPYZK8QDc%2BGzUQOOhA119rE%2FZTz6tjb3FU6elNz0IlwBIoJWSdYhHiZyLc4%3D"}]}', 'Server': 'cloudflare', 'CF-RAY': 'a25256bb7c6c694c-IAD', 'alt-svc': 'h3=":443"; ma=86400'} 
  body={"message":"Invalid token"} 
  </msg>
-<msg time="2026-08-03T03:42:16.420609" level="FAIL">Url: https://gorest.co.in/public/v2/users Expected status: 401 != 422</msg>
+<msg time="2026-08-03T03:47:03.907069" level="FAIL">Url: https://gorest.co.in/public/v2/users Expected status: 401 != 422</msg>
 <var>${resp}</var>
 <arg>gorest</arg>
 <arg>/users</arg>
@@ -589,63 +589,63 @@
 <arg>json=${payload}</arg>
 <arg>expected_status=422</arg>
 <doc>Sends a POST request on a previously created HTTP Session.</doc>
-<status status="FAIL" start="2026-08-03T03:42:16.118980" elapsed="0.303571">Url: https://gorest.co.in/public/v2/users Expected status: 401 != 422</status>
+<status status="FAIL" start="2026-08-03T03:47:03.591188" elapsed="0.316659">Url: https://gorest.co.in/public/v2/users Expected status: 401 != 422</status>
 </kw>
 <kw name="Status Should Be" owner="RequestsLibrary">
 <arg>422</arg>
 <arg>${resp}</arg>
 <doc>Fails if response status code is different than the expected.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:16.423173" elapsed="0.000165"/>
+<status status="NOT RUN" start="2026-08-03T03:47:03.908058" elapsed="0.000027"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
 <var>${errors}</var>
 <arg>${resp.json()}</arg>
 <doc>Returns the given values which can then be assigned to a variables.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:16.423501" elapsed="0.000012"/>
+<status status="NOT RUN" start="2026-08-03T03:47:03.908170" elapsed="0.000018"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
 <var>${first_error}</var>
 <arg>${errors[0]}</arg>
 <doc>Returns the given values which can then be assigned to a variables.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:16.423660" elapsed="0.000018"/>
+<status status="NOT RUN" start="2026-08-03T03:47:03.908261" elapsed="0.000015"/>
 </kw>
 <kw name="Should Be Equal" owner="BuiltIn">
 <arg>${first_error['field']}</arg>
 <arg>email</arg>
 <doc>Fails if the given objects are unequal.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:16.423737" elapsed="0.000054"/>
+<status status="NOT RUN" start="2026-08-03T03:47:03.908377" elapsed="0.000016"/>
 </kw>
 <kw name="Should Be Equal" owner="BuiltIn">
 <arg>${first_error['message']}</arg>
 <arg>can't be blank</arg>
 <doc>Fails if the given objects are unequal.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:16.423901" elapsed="0.000009"/>
+<status status="NOT RUN" start="2026-08-03T03:47:03.908464" elapsed="0.000016"/>
 </kw>
-<status status="FAIL" start="2026-08-03T03:42:16.118491" elapsed="0.306177">Url: https://gorest.co.in/public/v2/users Expected status: 401 != 422</status>
+<status status="FAIL" start="2026-08-03T03:47:03.590494" elapsed="0.318120">Url: https://gorest.co.in/public/v2/users Expected status: 401 != 422</status>
 </test>
 <test id="s1-s3-t7" name="PUT users" line="74">
 <kw name="Create Dictionary" owner="BuiltIn">
-<msg time="2026-08-03T03:42:16.426834" level="INFO">${payload} = {'name': 'Robot tUQglzzp', 'email': 'robot.tUQglzzp@example.com', 'gender': 'female', 'status': 'inactive'}</msg>
+<msg time="2026-08-03T03:47:03.909532" level="INFO">${payload} = {'name': 'Robot WjOPxIcN', 'email': 'robot.WjOPxIcN@example.com', 'gender': 'female', 'status': 'inactive'}</msg>
 <var>${payload}</var>
 <arg>name=${NEW_NAME}</arg>
 <arg>email=${NEW_EMAIL}</arg>
 <arg>gender=female</arg>
 <arg>status=inactive</arg>
 <doc>Creates and returns a dictionary based on the given ``items``.</doc>
-<status status="PASS" start="2026-08-03T03:42:16.426132" elapsed="0.000870"/>
+<status status="PASS" start="2026-08-03T03:47:03.909136" elapsed="0.000426"/>
 </kw>
 <kw name="PUT On Session" owner="RequestsLibrary">
-<msg time="2026-08-03T03:42:16.779907" level="INFO">PUT Request : url=https://gorest.co.in/public/v2/users/ 
+<msg time="2026-08-03T03:47:04.287591" level="INFO">PUT Request : url=https://gorest.co.in/public/v2/users/ 
  path_url=/public/v2/users/ 
  headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer ', 'Content-Length': '107', 'Content-Type': 'application/json'} 
- body=b'{"name": "Robot tUQglzzp", "email": "robot.tUQglzzp@example.com", "gender": "female", "status": "inactive"}' 
+ body=b'{"name": "Robot WjOPxIcN", "email": "robot.WjOPxIcN@example.com", "gender": "female", "status": "inactive"}' 
  </msg>
-<msg time="2026-08-03T03:42:16.780014" level="INFO">PUT Response : url=https://gorest.co.in/public/v2/users/ 
+<msg time="2026-08-03T03:47:04.287735" level="INFO">PUT Response : url=https://gorest.co.in/public/v2/users/ 
  status=404, reason=Not Found 
- headers={'Date': 'Mon, 03 Aug 2026 03:42:16 GMT', 'Content-Type': 'text/html; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Cache-Control': 'no-cache', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-3khgPlu6Mu3c4ZPInO/MOQ=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'link': '&lt;/assets/tailwind-fc7be131.css&gt;; rel=preload; as=style; nopush,&lt;/assets/legacy-d510675c.css&gt;; rel=preload; as=style; nopush', 'referrer-policy': 'strict-origin-when-cross-origin', 'Set-Cookie': '_gorest_session=ghteW%2Fs0qBynMhAloUOLVERzV%2FFJwBiKm6ZeozP85YxJwM8HjEBN9exX7mTACC1qKZ0l6jGZeutsb%2BmbVfwzWtBSw1P1YsBncdgNtoa0et%2FhuA8dgh8qv3a9yBokAHmPjbLmU3JAYznmQe7isG5v408IWqTzZfcSu%2FgkCzr6mHCOXaiNkH9dBlc566gq%2B%2BPX8cTgxfHFE8ltUos0PVLT6sbqNPDxCgmqngZ9DVdPD5dFndRAsqmNmM2oAsmfEh5bhkM1Q7mDLl2gQCC8nLhJ0zZilfvGz7M%3D--QGb36Og15VRubHp2--CqRwoMNpXaQtMRL7v5Td9g%3D%3D; path=/; secure; httponly; samesite=lax', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-request-id': 'a0ec43d3-4eae-4bdb-b1fa-7657f84877c2', 'x-runtime': '0.037351', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=OgC8tlbfTgBMeOSzIBxT6iEEmVYJoFNjmafVLJZ20DE9tUGOIGVTGaTKTesz6vC2Sou%2BZ4WEK0GcXm64UT50FWL7FoJT9%2B8KIpr%2F6ebWCxSUWMWVpOnqZYRrVESZiaQ%3D"}]}', 'Content-Encoding': 'gzip', 'Server': 'cloudflare', 'CF-RAY': 'a2524fb8a97e3354-SJC', 'alt-svc': 'h3=":443"; ma=86400'} 
+ headers={'Date': 'Mon, 03 Aug 2026 03:47:04 GMT', 'Content-Type': 'text/html; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Cache-Control': 'no-cache', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-ohit39xxlM4BO5J66tMaAA=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'link': '&lt;/assets/tailwind-fc7be131.css&gt;; rel=preload; as=style; nopush,&lt;/assets/legacy-d510675c.css&gt;; rel=preload; as=style; nopush', 'referrer-policy': 'strict-origin-when-cross-origin', 'Set-Cookie': '_gorest_session=PZX9%2BBnXBr7HGtWab8azMTsM06DhyvghGkEQho9B%2FGILQj5m1xm6ahcyJfNuEhCYbgZxHVouTj1XOfsL3FeoqqATUxjQdW22f4C0v9eeUGGZdEaA%2BMIrz4mujl%2F5fj%2B0XIcwrW7sfFBeyJKy4PfsUZ7mfdZp9gixGrTUKAk2gw1ZL0pXIvFewGTwpN9hSd8WAkupLP1i5gnYWx1JRlFmRkhbsm3VLQ8lDw7LU%2BalXR5DkclTGg532L3hnWlFe8L89xBCsd6yLU2EuC1KFS2BrKY5a9ogtAE%3D--34R2h6EkaFjjOMUb--3JvICHb%2BhAF4U8djj4zX4w%3D%3D; path=/; secure; httponly; samesite=lax', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-request-id': '01a675cf-b544-4e3b-a6a3-7fad978e3f5d', 'x-runtime': '0.039886', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=WOEENBfb2jVT1KKqh7HsTmnLW%2BC%2BDA%2Fff%2FWO9Z8a9llv0vyfVQOOHnIWBGBc49lMNGv4ehK0ffAmSGUUS%2FmvBI1pbjOEqAECCUHra6fTaONw4XLJ%2FQG99vN8R7DmfWg%3D"}]}', 'Content-Encoding': 'gzip', 'Server': 'cloudflare', 'CF-RAY': 'a25256bd7df8694c-IAD', 'alt-svc': 'h3=":443"; ma=86400'} 
  body=&lt;!DOCTYPE html&gt;&lt;html lang="en"&gt;&lt;head&gt;&lt;meta charset="utf-8" /&gt;&lt;meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport" /&gt;&lt;meta content="#a68116" name="theme-color" /&gt;&lt;link href="/favicon.svg" rel="icon" type="image/svg+xml" /&gt;&lt;link href="/favicon.ico" rel="alternate icon" type="image/x-icon" /&gt;&lt;title&gt;Page not found | Go REST&lt;/title&gt;
 &lt;meta name="description" content="The requested page does not exist on Go REST. See the response a client would receive, plus working endpoints to try instead."&gt;&lt;meta name="csrf-param" content="authenticity_token" /&gt;
-&lt;meta name="csrf-token" content="tvOOO_gZCSh4ucnQ7S_m0wogtYoDuVtw3DLj8n0uJSotwMisicm2DAbOFqlD5RC7UyJOWL4QlCHtKViD2Bgl7w" /&gt;&lt;meta name="csp-nonce" content="3khgPlu6Mu3c4ZPInO/MOQ==" /&gt;&lt;link rel="stylesheet" href="/assets/tailwind-fc7be131.css" media="all" /&gt;&lt;link rel="stylesheet" href="/assets/legacy-d510675c.css" media="all" /&gt;&lt;script type="importmap" data-turbo-track="reload" nonce="3khgPlu6Mu3c4ZPInO/MOQ=="&gt;{
+&lt;meta name="csrf-token" content="_c5TSPWaUEFj3BmqejAvURw_k9SB-7tpnxpBBZsOn8290-kSQ3NYbis0nKULJuE3qAE0_qdhT_XhFvgQO0PN2g" /&gt;&lt;meta name="csp-nonce" content="ohit39xxlM4BO5J66tMaAA==" /&gt;&lt;link rel="stylesheet" href="/assets/tailwind-fc7be131.css" media="all" /&gt;&lt;link rel="stylesheet" href="/assets/legacy-d510675c.css" media="all" /&gt;&lt;script type="importmap" data-turbo-track="reload" nonce="ohit39xxlM4BO5J66tMaAA=="&gt;{
   "imports": {
     "application": "/assets/application-c4316f10.js",
     "tools": "/assets/tools-96b8ecaa.js",
@@ -684,105 +684,105 @@
     "controllers/status_controller": "/assets/controllers/status_controller-2e1f86d2.js"
   }
 }&lt;/script&gt;
-&lt;link rel="modulepreload" href="/assets/application-c4316f10.js" nonce="3khgPlu6Mu3c4ZPInO/MOQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/tools-96b8ecaa.js" nonce="3khgPlu6Mu3c4ZPInO/MOQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/gcode-72790960.js" nonce="3khgPlu6Mu3c4ZPInO/MOQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/gcode_codes-55f914d3.js" nonce="3khgPlu6Mu3c4ZPInO/MOQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/console-aefea228.js" nonce="3khgPlu6Mu3c4ZPInO/MOQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/syntax_highlight-dcc57f4c.js" nonce="3khgPlu6Mu3c4ZPInO/MOQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/led_matrix-99a63de5.js" nonce="3khgPlu6Mu3c4ZPInO/MOQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/turbo.min-9fd88cd5.js" nonce="3khgPlu6Mu3c4ZPInO/MOQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/stimulus.min-4b1e420e.js" nonce="3khgPlu6Mu3c4ZPInO/MOQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/stimulus-loading-1fc53fe7.js" nonce="3khgPlu6Mu3c4ZPInO/MOQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/@rails--actiontext-bc8789eb.js" nonce="3khgPlu6Mu3c4ZPInO/MOQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/@rails--activestorage-abd5a6f4.js" nonce="3khgPlu6Mu3c4ZPInO/MOQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/actioncable.esm-e0ec9819.js" nonce="3khgPlu6Mu3c4ZPInO/MOQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/ahoy-2650731e.js" nonce="3khgPlu6Mu3c4ZPInO/MOQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/alpinejs-6e5014f7.js" nonce="3khgPlu6Mu3c4ZPInO/MOQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/trix-bf757a28.js" nonce="3khgPlu6Mu3c4ZPInO/MOQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/highlight.js-774e87e9.js" nonce="3khgPlu6Mu3c4ZPInO/MOQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/blueimp_md5-7a41f2c2.js" nonce="3khgPlu6Mu3c4ZPInO/MOQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/js_yaml-f920a152.js" nonce="3khgPlu6Mu3c4ZPInO/MOQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/tools/base64-009b082f.js" nonce="3khgPlu6Mu3c4ZPInO/MOQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/tools/cron-a3b64e91.js" nonce="3khgPlu6Mu3c4ZPInO/MOQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/tools/curl_converter-656f664f.js" nonce="3khgPlu6Mu3c4ZPInO/MOQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/tools/escape_unescape-95a9cd21.js" nonce="3khgPlu6Mu3c4ZPInO/MOQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/tools/hash_generator-781cb0cc.js" nonce="3khgPlu6Mu3c4ZPInO/MOQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/tools/json_csv-d2c7e346.js" nonce="3khgPlu6Mu3c4ZPInO/MOQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/tools/json_yaml-18c32c44.js" nonce="3khgPlu6Mu3c4ZPInO/MOQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/tools/jwt_decoder-9f4c7df0.js" nonce="3khgPlu6Mu3c4ZPInO/MOQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/tools/regex_tester-45b93bb2.js" nonce="3khgPlu6Mu3c4ZPInO/MOQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/tools/timestamp_converter-b614f879.js" nonce="3khgPlu6Mu3c4ZPInO/MOQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/tools/uuid_generator-ec704a12.js" nonce="3khgPlu6Mu3c4ZPInO/MOQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/controllers/application-3affb389.js" nonce="3khgPlu6Mu3c4ZPInO/MOQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/controllers/hello_controller-708796bd.js" nonce="3khgPlu6Mu3c4ZPInO/MOQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/controllers/index-ee64e1f1.js" nonce="3khgPlu6Mu3c4ZPInO/MOQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/controllers/metrics_controller-57c17f5b.js" nonce="3khgPlu6Mu3c4ZPInO/MOQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/controllers/status_controller-2e1f86d2.js" nonce="3khgPlu6Mu3c4ZPInO/MOQ=="&gt;
-&lt;script type="module" nonce="3khgPlu6Mu3c4ZPInO/MOQ=="&gt;import "application"&lt;/script&gt;&lt;/head&gt;&lt;body class="min-h-screen flex flex-col"&gt;&lt;header class="sticky top-0 z-30 border-b border-gray-200 bg-white/80 backdrop-blur dark:border-gray-800 dark:bg-gray-950/80"&gt;&lt;div class="page-shell flex h-16 items-center gap-4"&gt;&lt;a class="flex items-center text-gray-900 hover:no-underline dark:text-white" aria-label="Go REST" href="/"&gt;&lt;svg aria-label="Go REST" class="h-9 w-auto block" role="img" viewBox="0 0 134 36" xmlns="http://www.w3.org/2000/svg"&gt;&lt;defs&gt;&lt;linearGradient gradientUnits="userSpaceOnUse" id="logo-fade" x1="0" x2="134" y1="0" y2="36"&gt;&lt;stop offset="0%" stop-color="#c9a227" stop-opacity="0.10"&gt;&lt;/stop&gt;&lt;stop offset="100%" stop-color="#c9a227" stop-opacity="0"&gt;&lt;/stop&gt;&lt;/linearGradient&gt;&lt;/defs&gt;&lt;rect fill="url(#logo-fade)" height="34" rx="11" stroke="#c9a227" stroke-opacity="0.4" stroke-width="1" width="132" x="1" y="1"&gt;&lt;/rect&gt;&lt;g fill="none" stroke="#c9a227" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" transform="translate(8 6)"&gt;&lt;path d="M5 5 L 9 8 L 5 11"&gt;&lt;/path&gt;&lt;path d="M10 5 L 14 8 L 10 11"&gt;&lt;/path&gt;&lt;path d="M15 5 L 19 8 L 15 11"&gt;&lt;/path&gt;&lt;path d="M19 13 L 15 16 L 19 19"&gt;&lt;/path&gt;&lt;path d="M14 13 L 10 16 L 14 19"&gt;&lt;/path&gt;&lt;path d="M9 13 L 5 16 L 9 19"&gt;&lt;/path&gt;&lt;/g&gt;&lt;text fill="currentColor" font-family="Outfit, system-ui, sans-serif" font-size="15" font-weight="600" letter-spacing="-0.3" x="42" y="23"&gt;Go REST&lt;/text&gt;&lt;/svg&gt;&lt;/a&gt;&lt;nav class="ml-auto hidden lg:flex items-center gap-1" role="navigation"&gt;&lt;a class="nav-link" href="/rest-console"&gt;Console&lt;/a&gt;&lt;a class="nav-link" href="/docs"&gt;Docs&lt;/a&gt;&lt;a class="nav-link" href="/learn"&gt;Learn&lt;/a&gt;&lt;a class="nav-link" href="/recipes"&gt;Recipes&lt;/a&gt;&lt;a class="nav-link" href="/qa"&gt;Q&amp;amp;A&lt;/a&gt;&lt;div class="relative" x-data="dropdown" x-on:click.outside="close"&gt;&lt;button class="nav-link" type="button" x-on:click="toggle"&gt;Tools&lt;i class="fas fa-chevron-down text-[10px] opacity-60"&gt;&lt;/i&gt;&lt;/button&gt;&lt;div class="absolute right-0 mt-2 w-64 rounded-xl border border-gray-200 bg-white p-2 shadow-theme-lg dark:border-gray-800 dark:bg-gray-900" x-cloak="" x-show="open" x-transition=""&gt;&lt;a class="dropdown-item" href="/tools"&gt;&lt;i class="fas fa-th-large" aria-hidden="true"&gt;&lt;/i&gt; All tools&lt;/a&gt;&lt;div class="px-3 pt-2 pb-1 text-xs font-semibold uppercase tracking-wider text-gray-400"&gt;Encode / decode&lt;/div&gt;&lt;a class="dropdown-item" href="/tools/jwt-decoder"&gt;JWT decoder&lt;/a&gt;&lt;a class="dropdown-item" href="/tools/base64"&gt;Base64 encode / decode&lt;/a&gt;&lt;a class="dropdown-item" href="/tools/escape-unescape"&gt;Escape / unescape&lt;/a&gt;&lt;div class="px-3 pt-3 pb-1 text-xs font-semibold uppercase tracking-wider text-gray-400"&gt;Generate / inspect&lt;/div&gt;&lt;a class="dropdown-item" href="/tools/uuid-generator"&gt;UUID generator&lt;/a&gt;&lt;a class="dropdown-item" href="/tools/timestamp-converter"&gt;Epoch / timestamp&lt;/a&gt;&lt;a class="dropdown-item" href="/tools/hash-generator"&gt;Hash generator&lt;/a&gt;&lt;a class="dropdown-item" href="/tools/regex-tester"&gt;Regex tester&lt;/a&gt;&lt;a class="dropdown-item" href="/tools/cron"&gt;Cron parser&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="relative" x-data="dropdown" x-on:click.outside="close"&gt;&lt;button class="nav-link" type="button" x-on:click="toggle"&gt;Converters&lt;i class="fas fa-chevron... (set the log level to DEBUG or TRACE to see the full content) 
+&lt;link rel="modulepreload" href="/assets/application-c4316f10.js" nonce="ohit39xxlM4BO5J66tMaAA=="&gt;
+&lt;link rel="modulepreload" href="/assets/tools-96b8ecaa.js" nonce="ohit39xxlM4BO5J66tMaAA=="&gt;
+&lt;link rel="modulepreload" href="/assets/gcode-72790960.js" nonce="ohit39xxlM4BO5J66tMaAA=="&gt;
+&lt;link rel="modulepreload" href="/assets/gcode_codes-55f914d3.js" nonce="ohit39xxlM4BO5J66tMaAA=="&gt;
+&lt;link rel="modulepreload" href="/assets/console-aefea228.js" nonce="ohit39xxlM4BO5J66tMaAA=="&gt;
+&lt;link rel="modulepreload" href="/assets/syntax_highlight-dcc57f4c.js" nonce="ohit39xxlM4BO5J66tMaAA=="&gt;
+&lt;link rel="modulepreload" href="/assets/led_matrix-99a63de5.js" nonce="ohit39xxlM4BO5J66tMaAA=="&gt;
+&lt;link rel="modulepreload" href="/assets/turbo.min-9fd88cd5.js" nonce="ohit39xxlM4BO5J66tMaAA=="&gt;
+&lt;link rel="modulepreload" href="/assets/stimulus.min-4b1e420e.js" nonce="ohit39xxlM4BO5J66tMaAA=="&gt;
+&lt;link rel="modulepreload" href="/assets/stimulus-loading-1fc53fe7.js" nonce="ohit39xxlM4BO5J66tMaAA=="&gt;
+&lt;link rel="modulepreload" href="/assets/@rails--actiontext-bc8789eb.js" nonce="ohit39xxlM4BO5J66tMaAA=="&gt;
+&lt;link rel="modulepreload" href="/assets/@rails--activestorage-abd5a6f4.js" nonce="ohit39xxlM4BO5J66tMaAA=="&gt;
+&lt;link rel="modulepreload" href="/assets/actioncable.esm-e0ec9819.js" nonce="ohit39xxlM4BO5J66tMaAA=="&gt;
+&lt;link rel="modulepreload" href="/assets/ahoy-2650731e.js" nonce="ohit39xxlM4BO5J66tMaAA=="&gt;
+&lt;link rel="modulepreload" href="/assets/alpinejs-6e5014f7.js" nonce="ohit39xxlM4BO5J66tMaAA=="&gt;
+&lt;link rel="modulepreload" href="/assets/trix-bf757a28.js" nonce="ohit39xxlM4BO5J66tMaAA=="&gt;
+&lt;link rel="modulepreload" href="/assets/highlight.js-774e87e9.js" nonce="ohit39xxlM4BO5J66tMaAA=="&gt;
+&lt;link rel="modulepreload" href="/assets/blueimp_md5-7a41f2c2.js" nonce="ohit39xxlM4BO5J66tMaAA=="&gt;
+&lt;link rel="modulepreload" href="/assets/js_yaml-f920a152.js" nonce="ohit39xxlM4BO5J66tMaAA=="&gt;
+&lt;link rel="modulepreload" href="/assets/tools/base64-009b082f.js" nonce="ohit39xxlM4BO5J66tMaAA=="&gt;
+&lt;link rel="modulepreload" href="/assets/tools/cron-a3b64e91.js" nonce="ohit39xxlM4BO5J66tMaAA=="&gt;
+&lt;link rel="modulepreload" href="/assets/tools/curl_converter-656f664f.js" nonce="ohit39xxlM4BO5J66tMaAA=="&gt;
+&lt;link rel="modulepreload" href="/assets/tools/escape_unescape-95a9cd21.js" nonce="ohit39xxlM4BO5J66tMaAA=="&gt;
+&lt;link rel="modulepreload" href="/assets/tools/hash_generator-781cb0cc.js" nonce="ohit39xxlM4BO5J66tMaAA=="&gt;
+&lt;link rel="modulepreload" href="/assets/tools/json_csv-d2c7e346.js" nonce="ohit39xxlM4BO5J66tMaAA=="&gt;
+&lt;link rel="modulepreload" href="/assets/tools/json_yaml-18c32c44.js" nonce="ohit39xxlM4BO5J66tMaAA=="&gt;
+&lt;link rel="modulepreload" href="/assets/tools/jwt_decoder-9f4c7df0.js" nonce="ohit39xxlM4BO5J66tMaAA=="&gt;
+&lt;link rel="modulepreload" href="/assets/tools/regex_tester-45b93bb2.js" nonce="ohit39xxlM4BO5J66tMaAA=="&gt;
+&lt;link rel="modulepreload" href="/assets/tools/timestamp_converter-b614f879.js" nonce="ohit39xxlM4BO5J66tMaAA=="&gt;
+&lt;link rel="modulepreload" href="/assets/tools/uuid_generator-ec704a12.js" nonce="ohit39xxlM4BO5J66tMaAA=="&gt;
+&lt;link rel="modulepreload" href="/assets/controllers/application-3affb389.js" nonce="ohit39xxlM4BO5J66tMaAA=="&gt;
+&lt;link rel="modulepreload" href="/assets/controllers/hello_controller-708796bd.js" nonce="ohit39xxlM4BO5J66tMaAA=="&gt;
+&lt;link rel="modulepreload" href="/assets/controllers/index-ee64e1f1.js" nonce="ohit39xxlM4BO5J66tMaAA=="&gt;
+&lt;link rel="modulepreload" href="/assets/controllers/metrics_controller-57c17f5b.js" nonce="ohit39xxlM4BO5J66tMaAA=="&gt;
+&lt;link rel="modulepreload" href="/assets/controllers/status_controller-2e1f86d2.js" nonce="ohit39xxlM4BO5J66tMaAA=="&gt;
+&lt;script type="module" nonce="ohit39xxlM4BO5J66tMaAA=="&gt;import "application"&lt;/script&gt;&lt;/head&gt;&lt;body class="min-h-screen flex flex-col"&gt;&lt;header class="sticky top-0 z-30 border-b border-gray-200 bg-white/80 backdrop-blur dark:border-gray-800 dark:bg-gray-950/80"&gt;&lt;div class="page-shell flex h-16 items-center gap-4"&gt;&lt;a class="flex items-center text-gray-900 hover:no-underline dark:text-white" aria-label="Go REST" href="/"&gt;&lt;svg aria-label="Go REST" class="h-9 w-auto block" role="img" viewBox="0 0 134 36" xmlns="http://www.w3.org/2000/svg"&gt;&lt;defs&gt;&lt;linearGradient gradientUnits="userSpaceOnUse" id="logo-fade" x1="0" x2="134" y1="0" y2="36"&gt;&lt;stop offset="0%" stop-color="#c9a227" stop-opacity="0.10"&gt;&lt;/stop&gt;&lt;stop offset="100%" stop-color="#c9a227" stop-opacity="0"&gt;&lt;/stop&gt;&lt;/linearGradient&gt;&lt;/defs&gt;&lt;rect fill="url(#logo-fade)" height="34" rx="11" stroke="#c9a227" stroke-opacity="0.4" stroke-width="1" width="132" x="1" y="1"&gt;&lt;/rect&gt;&lt;g fill="none" stroke="#c9a227" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" transform="translate(8 6)"&gt;&lt;path d="M5 5 L 9 8 L 5 11"&gt;&lt;/path&gt;&lt;path d="M10 5 L 14 8 L 10 11"&gt;&lt;/path&gt;&lt;path d="M15 5 L 19 8 L 15 11"&gt;&lt;/path&gt;&lt;path d="M19 13 L 15 16 L 19 19"&gt;&lt;/path&gt;&lt;path d="M14 13 L 10 16 L 14 19"&gt;&lt;/path&gt;&lt;path d="M9 13 L 5 16 L 9 19"&gt;&lt;/path&gt;&lt;/g&gt;&lt;text fill="currentColor" font-family="Outfit, system-ui, sans-serif" font-size="15" font-weight="600" letter-spacing="-0.3" x="42" y="23"&gt;Go REST&lt;/text&gt;&lt;/svg&gt;&lt;/a&gt;&lt;nav class="ml-auto hidden lg:flex items-center gap-1" role="navigation"&gt;&lt;a class="nav-link" href="/rest-console"&gt;Console&lt;/a&gt;&lt;a class="nav-link" href="/docs"&gt;Docs&lt;/a&gt;&lt;a class="nav-link" href="/learn"&gt;Learn&lt;/a&gt;&lt;a class="nav-link" href="/recipes"&gt;Recipes&lt;/a&gt;&lt;a class="nav-link" href="/qa"&gt;Q&amp;amp;A&lt;/a&gt;&lt;div class="relative" x-data="dropdown" x-on:click.outside="close"&gt;&lt;button class="nav-link" type="button" x-on:click="toggle"&gt;Tools&lt;i class="fas fa-chevron-down text-[10px] opacity-60"&gt;&lt;/i&gt;&lt;/button&gt;&lt;div class="absolute right-0 mt-2 w-64 rounded-xl border border-gray-200 bg-white p-2 shadow-theme-lg dark:border-gray-800 dark:bg-gray-900" x-cloak="" x-show="open" x-transition=""&gt;&lt;a class="dropdown-item" href="/tools"&gt;&lt;i class="fas fa-th-large" aria-hidden="true"&gt;&lt;/i&gt; All tools&lt;/a&gt;&lt;div class="px-3 pt-2 pb-1 text-xs font-semibold uppercase tracking-wider text-gray-400"&gt;Encode / decode&lt;/div&gt;&lt;a class="dropdown-item" href="/tools/jwt-decoder"&gt;JWT decoder&lt;/a&gt;&lt;a class="dropdown-item" href="/tools/base64"&gt;Base64 encode / decode&lt;/a&gt;&lt;a class="dropdown-item" href="/tools/escape-unescape"&gt;Escape / unescape&lt;/a&gt;&lt;div class="px-3 pt-3 pb-1 text-xs font-semibold uppercase tracking-wider text-gray-400"&gt;Generate / inspect&lt;/div&gt;&lt;a class="dropdown-item" href="/tools/uuid-generator"&gt;UUID generator&lt;/a&gt;&lt;a class="dropdown-item" href="/tools/timestamp-converter"&gt;Epoch / timestamp&lt;/a&gt;&lt;a class="dropdown-item" href="/tools/hash-generator"&gt;Hash generator&lt;/a&gt;&lt;a class="dropdown-item" href="/tools/regex-tester"&gt;Regex tester&lt;/a&gt;&lt;a class="dropdown-item" href="/tools/cron"&gt;Cron parser&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="relative" x-data="dropdown" x-on:click.outside="close"&gt;&lt;button class="nav-link" type="button" x-on:click="toggle"&gt;Converters&lt;i class="fas fa-chevron... (set the log level to DEBUG or TRACE to see the full content) 
  </msg>
-<msg time="2026-08-03T03:42:16.780235" level="FAIL">HTTPError: 404 Client Error: Not Found for url: https://gorest.co.in/public/v2/users/</msg>
+<msg time="2026-08-03T03:47:04.288026" level="FAIL">HTTPError: 404 Client Error: Not Found for url: https://gorest.co.in/public/v2/users/</msg>
 <var>${resp}</var>
 <arg>gorest</arg>
 <arg>/users/${CREATED_USER_ID}</arg>
 <arg>headers=${HEADERS}</arg>
 <arg>json=${payload}</arg>
 <doc>Sends a PUT request on a previously created HTTP Session.</doc>
-<status status="FAIL" start="2026-08-03T03:42:16.427433" elapsed="0.353326">HTTPError: 404 Client Error: Not Found for url: https://gorest.co.in/public/v2/users/</status>
+<status status="FAIL" start="2026-08-03T03:47:03.909658" elapsed="0.379061">HTTPError: 404 Client Error: Not Found for url: https://gorest.co.in/public/v2/users/</status>
 </kw>
 <kw name="Status Should Be" owner="RequestsLibrary">
 <arg>200</arg>
 <arg>${resp}</arg>
 <doc>Fails if response status code is different than the expected.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:16.780911" elapsed="0.000021"/>
+<status status="NOT RUN" start="2026-08-03T03:47:04.288891" elapsed="0.000027"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
 <var>${updated_user}</var>
 <arg>${resp.json()}</arg>
 <doc>Returns the given values which can then be assigned to a variables.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:16.780993" elapsed="0.000010"/>
+<status status="NOT RUN" start="2026-08-03T03:47:04.289003" elapsed="0.000017"/>
 </kw>
 <kw name="Should Be Equal As Integers" owner="BuiltIn">
 <arg>${updated_user['id']}</arg>
 <arg>${CREATED_USER_ID}</arg>
 <doc>Fails if objects are unequal after converting them to integers.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:16.781052" elapsed="0.000010"/>
+<status status="NOT RUN" start="2026-08-03T03:47:04.289097" elapsed="0.000016"/>
 </kw>
 <kw name="Should Be Equal" owner="BuiltIn">
 <arg>${updated_user['gender']}</arg>
 <arg>female</arg>
 <doc>Fails if the given objects are unequal.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:16.781111" elapsed="0.000012"/>
+<status status="NOT RUN" start="2026-08-03T03:47:04.289187" elapsed="0.000015"/>
 </kw>
 <kw name="Should Be Equal" owner="BuiltIn">
 <arg>${updated_user['status']}</arg>
 <arg>inactive</arg>
 <doc>Fails if the given objects are unequal.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:16.781169" elapsed="0.000009"/>
+<status status="NOT RUN" start="2026-08-03T03:47:04.289281" elapsed="0.000036"/>
 </kw>
-<status status="FAIL" start="2026-08-03T03:42:16.425332" elapsed="0.355973">HTTPError: 404 Client Error: Not Found for url: https://gorest.co.in/public/v2/users/</status>
+<status status="FAIL" start="2026-08-03T03:47:03.908790" elapsed="0.380668">HTTPError: 404 Client Error: Not Found for url: https://gorest.co.in/public/v2/users/</status>
 </test>
 <test id="s1-s3-t8" name="PATCH users" line="83">
 <kw name="Create Dictionary" owner="BuiltIn">
-<msg time="2026-08-03T03:42:16.781839" level="INFO">${payload} = {'gender': 'male', 'status': 'active'}</msg>
+<msg time="2026-08-03T03:47:04.290241" level="INFO">${payload} = {'gender': 'male', 'status': 'active'}</msg>
 <var>${payload}</var>
 <arg>gender=male</arg>
 <arg>status=active</arg>
 <doc>Creates and returns a dictionary based on the given ``items``.</doc>
-<status status="PASS" start="2026-08-03T03:42:16.781693" elapsed="0.000162"/>
+<status status="PASS" start="2026-08-03T03:47:04.290031" elapsed="0.000233"/>
 </kw>
 <kw name="PATCH On Session" owner="RequestsLibrary">
-<msg time="2026-08-03T03:42:17.133573" level="INFO">PATCH Request : url=https://gorest.co.in/public/v2/users/ 
+<msg time="2026-08-03T03:47:04.670505" level="INFO">PATCH Request : url=https://gorest.co.in/public/v2/users/ 
  path_url=/public/v2/users/ 
- headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer ', 'Cookie': '_gorest_session=ghteW%2Fs0qBynMhAloUOLVERzV%2FFJwBiKm6ZeozP85YxJwM8HjEBN9exX7mTACC1qKZ0l6jGZeutsb%2BmbVfwzWtBSw1P1YsBncdgNtoa0et%2FhuA8dgh8qv3a9yBokAHmPjbLmU3JAYznmQe7isG5v408IWqTzZfcSu%2FgkCzr6mHCOXaiNkH9dBlc566gq%2B%2BPX8cTgxfHFE8ltUos0PVLT6sbqNPDxCgmqngZ9DVdPD5dFndRAsqmNmM2oAsmfEh5bhkM1Q7mDLl2gQCC8nLhJ0zZilfvGz7M%3D--QGb36Og15VRubHp2--CqRwoMNpXaQtMRL7v5Td9g%3D%3D', 'Content-Length': '38', 'Content-Type': 'application/json'} 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer ', 'Cookie': '_gorest_session=PZX9%2BBnXBr7HGtWab8azMTsM06DhyvghGkEQho9B%2FGILQj5m1xm6ahcyJfNuEhCYbgZxHVouTj1XOfsL3FeoqqATUxjQdW22f4C0v9eeUGGZdEaA%2BMIrz4mujl%2F5fj%2B0XIcwrW7sfFBeyJKy4PfsUZ7mfdZp9gixGrTUKAk2gw1ZL0pXIvFewGTwpN9hSd8WAkupLP1i5gnYWx1JRlFmRkhbsm3VLQ8lDw7LU%2BalXR5DkclTGg532L3hnWlFe8L89xBCsd6yLU2EuC1KFS2BrKY5a9ogtAE%3D--34R2h6EkaFjjOMUb--3JvICHb%2BhAF4U8djj4zX4w%3D%3D', 'Content-Length': '38', 'Content-Type': 'application/json'} 
  body=b'{"gender": "male", "status": "active"}' 
  </msg>
-<msg time="2026-08-03T03:42:17.133693" level="INFO">PATCH Response : url=https://gorest.co.in/public/v2/users/ 
+<msg time="2026-08-03T03:47:04.670650" level="INFO">PATCH Response : url=https://gorest.co.in/public/v2/users/ 
  status=404, reason=Not Found 
- headers={'Date': 'Mon, 03 Aug 2026 03:42:17 GMT', 'Content-Type': 'text/html; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Cache-Control': 'no-cache', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-IQiK2MTiNswV/KhwRZ0yGQ=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'link': '&lt;/assets/tailwind-fc7be131.css&gt;; rel=preload; as=style; nopush,&lt;/assets/legacy-d510675c.css&gt;; rel=preload; as=style; nopush', 'referrer-policy': 'strict-origin-when-cross-origin', 'Set-Cookie': '_gorest_session=HQ9oTggjOkxvkeh7q3jO%2Fq1TvtMpTYiTsBvG%2Ffl62Rq30yobsagQO4GqhHwels7odfbL15FA0hLDoovPdGMQcioWZDpVZUH%2FCBqwo8GSetVuJ5jEinDaOjW%2BR12ozmH145eE54QzxcQS%2Fo7dt5SEjFe7iru1G%2Fwof4WKPiRsSjJLShqaY%2Bd7s2wJhpBuGrFJ2eb9pq8xdSl%2BOl2pofPbjSt8a%2B2Qg49HM0%2FR2KjZgKJJqC5qN3Wv61whXuhnizsvCwP9mni9jcni%2Bb5039m4ze2tHrPj0%2F8%3D--dFkNJNrAT1QqB837--vhmy9g8gy816a%2BLNV58Zfg%3D%3D; path=/; secure; httponly; samesite=lax', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-request-id': '0d2a1791-ad3d-43bc-a74b-28548013af9a', 'x-runtime': '0.039241', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=V5l5ZykMQ%2BLXk%2BzWl0nxeBYwS3GcUfApcFkFnq0Eng6Gs5WEQS%2B1auFsNuz%2FKhhP8yLe0vLbAMPQD%2Fts1GtuyPvqTVT84JtAgQVLa1R4QVp1rIXjLqpN9YRLMIzV9PQ%3D"}]}', 'Content-Encoding': 'gzip', 'Server': 'cloudflare', 'CF-RAY': 'a2524fbaef663354-SJC', 'alt-svc': 'h3=":443"; ma=86400'} 
+ headers={'Date': 'Mon, 03 Aug 2026 03:47:04 GMT', 'Content-Type': 'text/html; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Cache-Control': 'no-cache', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-9KEgWQ6i3oXqL2jc1Dys3g=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'link': '&lt;/assets/tailwind-fc7be131.css&gt;; rel=preload; as=style; nopush,&lt;/assets/legacy-d510675c.css&gt;; rel=preload; as=style; nopush', 'referrer-policy': 'strict-origin-when-cross-origin', 'Set-Cookie': '_gorest_session=go%2BOGyDNy%2FN8VRztNN24N8RhKmgXVEPra0L7f2W0b1Ni%2FMp9NKF2GpshAgNlZYqz3LZhERKf%2B%2B4fSNxErmwyQWyaJJuoG2vrLS0mOXWi5vyRZwUFbQO05XjjDzCp2BLkIORUBO9XVUYRXAN0XDc%2B47DSQlMSDNbVzYOzPV8bB5u8lCliRKCF8SUDBy6mDQwcPy9lGe%2F1A32dI9w%2BquEMKCHy8PaWD5J4J3WPfXqw9a%2BdDmeh%2FU9hSN3%2BsaPBKCeLU5YBc73qrS%2Fd5HKIDeL%2B42t8we7hi4s%3D--w1290QfXuowq0btd--ajK%2BAYscAK3t7cL3LQE5aQ%3D%3D; path=/; secure; httponly; samesite=lax', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-request-id': 'b1895f11-12bf-41ef-b4c6-682a7e9a4366', 'x-runtime': '0.042162', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=wo0NqB1kQNib1xFrBuYiOhbONYdkYd0h7Nf%2Fod92EAIefaJvfxeIkZSlhJo%2B1iuizVKR4k6C4q2m31mSPQAUYOWCwls036b1YGw19uHgeinBMQ86Lu%2Bsdx0DYdr9JgY%3D"}]}', 'Content-Encoding': 'gzip', 'Server': 'cloudflare', 'CF-RAY': 'a25256bfdfbc694c-IAD', 'alt-svc': 'h3=":443"; ma=86400'} 
  body=&lt;!DOCTYPE html&gt;&lt;html lang="en"&gt;&lt;head&gt;&lt;meta charset="utf-8" /&gt;&lt;meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport" /&gt;&lt;meta content="#a68116" name="theme-color" /&gt;&lt;link href="/favicon.svg" rel="icon" type="image/svg+xml" /&gt;&lt;link href="/favicon.ico" rel="alternate icon" type="image/x-icon" /&gt;&lt;title&gt;Page not found | Go REST&lt;/title&gt;
 &lt;meta name="description" content="The requested page does not exist on Go REST. See the response a client would receive, plus working endpoints to try instead."&gt;&lt;meta name="csrf-param" content="authenticity_token" /&gt;
-&lt;meta name="csrf-token" content="N-F_yOyjsZmqQkleohNo7ruGf5sPb8UzwADnLPzv0Nes0jlfnXMOvdQ1licM2Z6G4oSESbLGCmLxG1xdWdnQEg" /&gt;&lt;meta name="csp-nonce" content="IQiK2MTiNswV/KhwRZ0yGQ==" /&gt;&lt;link rel="stylesheet" href="/assets/tailwind-fc7be131.css" media="all" /&gt;&lt;link rel="stylesheet" href="/assets/legacy-d510675c.css" media="all" /&gt;&lt;script type="importmap" data-turbo-track="reload" nonce="IQiK2MTiNswV/KhwRZ0yGQ=="&gt;{
+&lt;meta name="csrf-token" content="1NC23Kxdpxn7-Ao8lP-ZnS7siis1CfPKcfRMviHhT-SUzQyGGrSvNrMQjzPl6Vf7mtItAROTB1YP-PWrgawd8w" /&gt;&lt;meta name="csp-nonce" content="9KEgWQ6i3oXqL2jc1Dys3g==" /&gt;&lt;link rel="stylesheet" href="/assets/tailwind-fc7be131.css" media="all" /&gt;&lt;link rel="stylesheet" href="/assets/legacy-d510675c.css" media="all" /&gt;&lt;script type="importmap" data-turbo-track="reload" nonce="9KEgWQ6i3oXqL2jc1Dys3g=="&gt;{
   "imports": {
     "application": "/assets/application-c4316f10.js",
     "tools": "/assets/tools-96b8ecaa.js",
@@ -821,97 +821,97 @@
     "controllers/status_controller": "/assets/controllers/status_controller-2e1f86d2.js"
   }
 }&lt;/script&gt;
-&lt;link rel="modulepreload" href="/assets/application-c4316f10.js" nonce="IQiK2MTiNswV/KhwRZ0yGQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/tools-96b8ecaa.js" nonce="IQiK2MTiNswV/KhwRZ0yGQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/gcode-72790960.js" nonce="IQiK2MTiNswV/KhwRZ0yGQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/gcode_codes-55f914d3.js" nonce="IQiK2MTiNswV/KhwRZ0yGQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/console-aefea228.js" nonce="IQiK2MTiNswV/KhwRZ0yGQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/syntax_highlight-dcc57f4c.js" nonce="IQiK2MTiNswV/KhwRZ0yGQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/led_matrix-99a63de5.js" nonce="IQiK2MTiNswV/KhwRZ0yGQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/turbo.min-9fd88cd5.js" nonce="IQiK2MTiNswV/KhwRZ0yGQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/stimulus.min-4b1e420e.js" nonce="IQiK2MTiNswV/KhwRZ0yGQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/stimulus-loading-1fc53fe7.js" nonce="IQiK2MTiNswV/KhwRZ0yGQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/@rails--actiontext-bc8789eb.js" nonce="IQiK2MTiNswV/KhwRZ0yGQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/@rails--activestorage-abd5a6f4.js" nonce="IQiK2MTiNswV/KhwRZ0yGQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/actioncable.esm-e0ec9819.js" nonce="IQiK2MTiNswV/KhwRZ0yGQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/ahoy-2650731e.js" nonce="IQiK2MTiNswV/KhwRZ0yGQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/alpinejs-6e5014f7.js" nonce="IQiK2MTiNswV/KhwRZ0yGQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/trix-bf757a28.js" nonce="IQiK2MTiNswV/KhwRZ0yGQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/highlight.js-774e87e9.js" nonce="IQiK2MTiNswV/KhwRZ0yGQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/blueimp_md5-7a41f2c2.js" nonce="IQiK2MTiNswV/KhwRZ0yGQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/js_yaml-f920a152.js" nonce="IQiK2MTiNswV/KhwRZ0yGQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/tools/base64-009b082f.js" nonce="IQiK2MTiNswV/KhwRZ0yGQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/tools/cron-a3b64e91.js" nonce="IQiK2MTiNswV/KhwRZ0yGQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/tools/curl_converter-656f664f.js" nonce="IQiK2MTiNswV/KhwRZ0yGQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/tools/escape_unescape-95a9cd21.js" nonce="IQiK2MTiNswV/KhwRZ0yGQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/tools/hash_generator-781cb0cc.js" nonce="IQiK2MTiNswV/KhwRZ0yGQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/tools/json_csv-d2c7e346.js" nonce="IQiK2MTiNswV/KhwRZ0yGQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/tools/json_yaml-18c32c44.js" nonce="IQiK2MTiNswV/KhwRZ0yGQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/tools/jwt_decoder-9f4c7df0.js" nonce="IQiK2MTiNswV/KhwRZ0yGQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/tools/regex_tester-45b93bb2.js" nonce="IQiK2MTiNswV/KhwRZ0yGQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/tools/timestamp_converter-b614f879.js" nonce="IQiK2MTiNswV/KhwRZ0yGQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/tools/uuid_generator-ec704a12.js" nonce="IQiK2MTiNswV/KhwRZ0yGQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/controllers/application-3affb389.js" nonce="IQiK2MTiNswV/KhwRZ0yGQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/controllers/hello_controller-708796bd.js" nonce="IQiK2MTiNswV/KhwRZ0yGQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/controllers/index-ee64e1f1.js" nonce="IQiK2MTiNswV/KhwRZ0yGQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/controllers/metrics_controller-57c17f5b.js" nonce="IQiK2MTiNswV/KhwRZ0yGQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/controllers/status_controller-2e1f86d2.js" nonce="IQiK2MTiNswV/KhwRZ0yGQ=="&gt;
-&lt;script type="module" nonce="IQiK2MTiNswV/KhwRZ0yGQ=="&gt;import "application"&lt;/script&gt;&lt;/head&gt;&lt;body class="min-h-screen flex flex-col"&gt;&lt;header class="sticky top-0 z-30 border-b border-gray-200 bg-white/80 backdrop-blur dark:border-gray-800 dark:bg-gray-950/80"&gt;&lt;div class="page-shell flex h-16 items-center gap-4"&gt;&lt;a class="flex items-center text-gray-900 hover:no-underline dark:text-white" aria-label="Go REST" href="/"&gt;&lt;svg aria-label="Go REST" class="h-9 w-auto block" role="img" viewBox="0 0 134 36" xmlns="http://www.w3.org/2000/svg"&gt;&lt;defs&gt;&lt;linearGradient gradientUnits="userSpaceOnUse" id="logo-fade" x1="0" x2="134" y1="0" y2="36"&gt;&lt;stop offset="0%" stop-color="#c9a227" stop-opacity="0.10"&gt;&lt;/stop&gt;&lt;stop offset="100%" stop-color="#c9a227" stop-opacity="0"&gt;&lt;/stop&gt;&lt;/linearGradient&gt;&lt;/defs&gt;&lt;rect fill="url(#logo-fade)" height="34" rx="11" stroke="#c9a227" stroke-opacity="0.4" stroke-width="1" width="132" x="1" y="1"&gt;&lt;/rect&gt;&lt;g fill="none" stroke="#c9a227" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" transform="translate(8 6)"&gt;&lt;path d="M5 5 L 9 8 L 5 11"&gt;&lt;/path&gt;&lt;path d="M10 5 L 14 8 L 10 11"&gt;&lt;/path&gt;&lt;path d="M15 5 L 19 8 L 15 11"&gt;&lt;/path&gt;&lt;path d="M19 13 L 15 16 L 19 19"&gt;&lt;/path&gt;&lt;path d="M14 13 L 10 16 L 14 19"&gt;&lt;/path&gt;&lt;path d="M9 13 L 5 16 L 9 19"&gt;&lt;/path&gt;&lt;/g&gt;&lt;text fill="currentColor" font-family="Outfit, system-ui, sans-serif" font-size="15" font-weight="600" letter-spacing="-0.3" x="42" y="23"&gt;Go REST&lt;/text&gt;&lt;/svg&gt;&lt;/a&gt;&lt;nav class="ml-auto hidden lg:flex items-center gap-1" role="navigation"&gt;&lt;a class="nav-link" href="/rest-console"&gt;Console&lt;/a&gt;&lt;a class="nav-link" href="/docs"&gt;Docs&lt;/a&gt;&lt;a class="nav-link" href="/learn"&gt;Learn&lt;/a&gt;&lt;a class="nav-link" href="/recipes"&gt;Recipes&lt;/a&gt;&lt;a class="nav-link" href="/qa"&gt;Q&amp;amp;A&lt;/a&gt;&lt;div class="relative" x-data="dropdown" x-on:click.outside="close"&gt;&lt;button class="nav-link" type="button" x-on:click="toggle"&gt;Tools&lt;i class="fas fa-chevron-down text-[10px] opacity-60"&gt;&lt;/i&gt;&lt;/button&gt;&lt;div class="absolute right-0 mt-2 w-64 rounded-xl border border-gray-200 bg-white p-2 shadow-theme-lg dark:border-gray-800 dark:bg-gray-900" x-cloak="" x-show="open" x-transition=""&gt;&lt;a class="dropdown-item" href="/tools"&gt;&lt;i class="fas fa-th-large" aria-hidden="true"&gt;&lt;/i&gt; All tools&lt;/a&gt;&lt;div class="px-3 pt-2 pb-1 text-xs font-semibold uppercase tracking-wider text-gray-400"&gt;Encode / decode&lt;/div&gt;&lt;a class="dropdown-item" href="/tools/jwt-decoder"&gt;JWT decoder&lt;/a&gt;&lt;a class="dropdown-item" href="/tools/base64"&gt;Base64 encode / decode&lt;/a&gt;&lt;a class="dropdown-item" href="/tools/escape-unescape"&gt;Escape / unescape&lt;/a&gt;&lt;div class="px-3 pt-3 pb-1 text-xs font-semibold uppercase tracking-wider text-gray-400"&gt;Generate / inspect&lt;/div&gt;&lt;a class="dropdown-item" href="/tools/uuid-generator"&gt;UUID generator&lt;/a&gt;&lt;a class="dropdown-item" href="/tools/timestamp-converter"&gt;Epoch / timestamp&lt;/a&gt;&lt;a class="dropdown-item" href="/tools/hash-generator"&gt;Hash generator&lt;/a&gt;&lt;a class="dropdown-item" href="/tools/regex-tester"&gt;Regex tester&lt;/a&gt;&lt;a class="dropdown-item" href="/tools/cron"&gt;Cron parser&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="relative" x-data="dropdown" x-on:click.outside="close"&gt;&lt;button class="nav-link" type="button" x-on:click="toggle"&gt;Converters&lt;i class="fas fa-chevron... (set the log level to DEBUG or TRACE to see the full content) 
+&lt;link rel="modulepreload" href="/assets/application-c4316f10.js" nonce="9KEgWQ6i3oXqL2jc1Dys3g=="&gt;
+&lt;link rel="modulepreload" href="/assets/tools-96b8ecaa.js" nonce="9KEgWQ6i3oXqL2jc1Dys3g=="&gt;
+&lt;link rel="modulepreload" href="/assets/gcode-72790960.js" nonce="9KEgWQ6i3oXqL2jc1Dys3g=="&gt;
+&lt;link rel="modulepreload" href="/assets/gcode_codes-55f914d3.js" nonce="9KEgWQ6i3oXqL2jc1Dys3g=="&gt;
+&lt;link rel="modulepreload" href="/assets/console-aefea228.js" nonce="9KEgWQ6i3oXqL2jc1Dys3g=="&gt;
+&lt;link rel="modulepreload" href="/assets/syntax_highlight-dcc57f4c.js" nonce="9KEgWQ6i3oXqL2jc1Dys3g=="&gt;
+&lt;link rel="modulepreload" href="/assets/led_matrix-99a63de5.js" nonce="9KEgWQ6i3oXqL2jc1Dys3g=="&gt;
+&lt;link rel="modulepreload" href="/assets/turbo.min-9fd88cd5.js" nonce="9KEgWQ6i3oXqL2jc1Dys3g=="&gt;
+&lt;link rel="modulepreload" href="/assets/stimulus.min-4b1e420e.js" nonce="9KEgWQ6i3oXqL2jc1Dys3g=="&gt;
+&lt;link rel="modulepreload" href="/assets/stimulus-loading-1fc53fe7.js" nonce="9KEgWQ6i3oXqL2jc1Dys3g=="&gt;
+&lt;link rel="modulepreload" href="/assets/@rails--actiontext-bc8789eb.js" nonce="9KEgWQ6i3oXqL2jc1Dys3g=="&gt;
+&lt;link rel="modulepreload" href="/assets/@rails--activestorage-abd5a6f4.js" nonce="9KEgWQ6i3oXqL2jc1Dys3g=="&gt;
+&lt;link rel="modulepreload" href="/assets/actioncable.esm-e0ec9819.js" nonce="9KEgWQ6i3oXqL2jc1Dys3g=="&gt;
+&lt;link rel="modulepreload" href="/assets/ahoy-2650731e.js" nonce="9KEgWQ6i3oXqL2jc1Dys3g=="&gt;
+&lt;link rel="modulepreload" href="/assets/alpinejs-6e5014f7.js" nonce="9KEgWQ6i3oXqL2jc1Dys3g=="&gt;
+&lt;link rel="modulepreload" href="/assets/trix-bf757a28.js" nonce="9KEgWQ6i3oXqL2jc1Dys3g=="&gt;
+&lt;link rel="modulepreload" href="/assets/highlight.js-774e87e9.js" nonce="9KEgWQ6i3oXqL2jc1Dys3g=="&gt;
+&lt;link rel="modulepreload" href="/assets/blueimp_md5-7a41f2c2.js" nonce="9KEgWQ6i3oXqL2jc1Dys3g=="&gt;
+&lt;link rel="modulepreload" href="/assets/js_yaml-f920a152.js" nonce="9KEgWQ6i3oXqL2jc1Dys3g=="&gt;
+&lt;link rel="modulepreload" href="/assets/tools/base64-009b082f.js" nonce="9KEgWQ6i3oXqL2jc1Dys3g=="&gt;
+&lt;link rel="modulepreload" href="/assets/tools/cron-a3b64e91.js" nonce="9KEgWQ6i3oXqL2jc1Dys3g=="&gt;
+&lt;link rel="modulepreload" href="/assets/tools/curl_converter-656f664f.js" nonce="9KEgWQ6i3oXqL2jc1Dys3g=="&gt;
+&lt;link rel="modulepreload" href="/assets/tools/escape_unescape-95a9cd21.js" nonce="9KEgWQ6i3oXqL2jc1Dys3g=="&gt;
+&lt;link rel="modulepreload" href="/assets/tools/hash_generator-781cb0cc.js" nonce="9KEgWQ6i3oXqL2jc1Dys3g=="&gt;
+&lt;link rel="modulepreload" href="/assets/tools/json_csv-d2c7e346.js" nonce="9KEgWQ6i3oXqL2jc1Dys3g=="&gt;
+&lt;link rel="modulepreload" href="/assets/tools/json_yaml-18c32c44.js" nonce="9KEgWQ6i3oXqL2jc1Dys3g=="&gt;
+&lt;link rel="modulepreload" href="/assets/tools/jwt_decoder-9f4c7df0.js" nonce="9KEgWQ6i3oXqL2jc1Dys3g=="&gt;
+&lt;link rel="modulepreload" href="/assets/tools/regex_tester-45b93bb2.js" nonce="9KEgWQ6i3oXqL2jc1Dys3g=="&gt;
+&lt;link rel="modulepreload" href="/assets/tools/timestamp_converter-b614f879.js" nonce="9KEgWQ6i3oXqL2jc1Dys3g=="&gt;
+&lt;link rel="modulepreload" href="/assets/tools/uuid_generator-ec704a12.js" nonce="9KEgWQ6i3oXqL2jc1Dys3g=="&gt;
+&lt;link rel="modulepreload" href="/assets/controllers/application-3affb389.js" nonce="9KEgWQ6i3oXqL2jc1Dys3g=="&gt;
+&lt;link rel="modulepreload" href="/assets/controllers/hello_controller-708796bd.js" nonce="9KEgWQ6i3oXqL2jc1Dys3g=="&gt;
+&lt;link rel="modulepreload" href="/assets/controllers/index-ee64e1f1.js" nonce="9KEgWQ6i3oXqL2jc1Dys3g=="&gt;
+&lt;link rel="modulepreload" href="/assets/controllers/metrics_controller-57c17f5b.js" nonce="9KEgWQ6i3oXqL2jc1Dys3g=="&gt;
+&lt;link rel="modulepreload" href="/assets/controllers/status_controller-2e1f86d2.js" nonce="9KEgWQ6i3oXqL2jc1Dys3g=="&gt;
+&lt;script type="module" nonce="9KEgWQ6i3oXqL2jc1Dys3g=="&gt;import "application"&lt;/script&gt;&lt;/head&gt;&lt;body class="min-h-screen flex flex-col"&gt;&lt;header class="sticky top-0 z-30 border-b border-gray-200 bg-white/80 backdrop-blur dark:border-gray-800 dark:bg-gray-950/80"&gt;&lt;div class="page-shell flex h-16 items-center gap-4"&gt;&lt;a class="flex items-center text-gray-900 hover:no-underline dark:text-white" aria-label="Go REST" href="/"&gt;&lt;svg aria-label="Go REST" class="h-9 w-auto block" role="img" viewBox="0 0 134 36" xmlns="http://www.w3.org/2000/svg"&gt;&lt;defs&gt;&lt;linearGradient gradientUnits="userSpaceOnUse" id="logo-fade" x1="0" x2="134" y1="0" y2="36"&gt;&lt;stop offset="0%" stop-color="#c9a227" stop-opacity="0.10"&gt;&lt;/stop&gt;&lt;stop offset="100%" stop-color="#c9a227" stop-opacity="0"&gt;&lt;/stop&gt;&lt;/linearGradient&gt;&lt;/defs&gt;&lt;rect fill="url(#logo-fade)" height="34" rx="11" stroke="#c9a227" stroke-opacity="0.4" stroke-width="1" width="132" x="1" y="1"&gt;&lt;/rect&gt;&lt;g fill="none" stroke="#c9a227" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" transform="translate(8 6)"&gt;&lt;path d="M5 5 L 9 8 L 5 11"&gt;&lt;/path&gt;&lt;path d="M10 5 L 14 8 L 10 11"&gt;&lt;/path&gt;&lt;path d="M15 5 L 19 8 L 15 11"&gt;&lt;/path&gt;&lt;path d="M19 13 L 15 16 L 19 19"&gt;&lt;/path&gt;&lt;path d="M14 13 L 10 16 L 14 19"&gt;&lt;/path&gt;&lt;path d="M9 13 L 5 16 L 9 19"&gt;&lt;/path&gt;&lt;/g&gt;&lt;text fill="currentColor" font-family="Outfit, system-ui, sans-serif" font-size="15" font-weight="600" letter-spacing="-0.3" x="42" y="23"&gt;Go REST&lt;/text&gt;&lt;/svg&gt;&lt;/a&gt;&lt;nav class="ml-auto hidden lg:flex items-center gap-1" role="navigation"&gt;&lt;a class="nav-link" href="/rest-console"&gt;Console&lt;/a&gt;&lt;a class="nav-link" href="/docs"&gt;Docs&lt;/a&gt;&lt;a class="nav-link" href="/learn"&gt;Learn&lt;/a&gt;&lt;a class="nav-link" href="/recipes"&gt;Recipes&lt;/a&gt;&lt;a class="nav-link" href="/qa"&gt;Q&amp;amp;A&lt;/a&gt;&lt;div class="relative" x-data="dropdown" x-on:click.outside="close"&gt;&lt;button class="nav-link" type="button" x-on:click="toggle"&gt;Tools&lt;i class="fas fa-chevron-down text-[10px] opacity-60"&gt;&lt;/i&gt;&lt;/button&gt;&lt;div class="absolute right-0 mt-2 w-64 rounded-xl border border-gray-200 bg-white p-2 shadow-theme-lg dark:border-gray-800 dark:bg-gray-900" x-cloak="" x-show="open" x-transition=""&gt;&lt;a class="dropdown-item" href="/tools"&gt;&lt;i class="fas fa-th-large" aria-hidden="true"&gt;&lt;/i&gt; All tools&lt;/a&gt;&lt;div class="px-3 pt-2 pb-1 text-xs font-semibold uppercase tracking-wider text-gray-400"&gt;Encode / decode&lt;/div&gt;&lt;a class="dropdown-item" href="/tools/jwt-decoder"&gt;JWT decoder&lt;/a&gt;&lt;a class="dropdown-item" href="/tools/base64"&gt;Base64 encode / decode&lt;/a&gt;&lt;a class="dropdown-item" href="/tools/escape-unescape"&gt;Escape / unescape&lt;/a&gt;&lt;div class="px-3 pt-3 pb-1 text-xs font-semibold uppercase tracking-wider text-gray-400"&gt;Generate / inspect&lt;/div&gt;&lt;a class="dropdown-item" href="/tools/uuid-generator"&gt;UUID generator&lt;/a&gt;&lt;a class="dropdown-item" href="/tools/timestamp-converter"&gt;Epoch / timestamp&lt;/a&gt;&lt;a class="dropdown-item" href="/tools/hash-generator"&gt;Hash generator&lt;/a&gt;&lt;a class="dropdown-item" href="/tools/regex-tester"&gt;Regex tester&lt;/a&gt;&lt;a class="dropdown-item" href="/tools/cron"&gt;Cron parser&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="relative" x-data="dropdown" x-on:click.outside="close"&gt;&lt;button class="nav-link" type="button" x-on:click="toggle"&gt;Converters&lt;i class="fas fa-chevron... (set the log level to DEBUG or TRACE to see the full content) 
  </msg>
-<msg time="2026-08-03T03:42:17.133916" level="FAIL">HTTPError: 404 Client Error: Not Found for url: https://gorest.co.in/public/v2/users/</msg>
+<msg time="2026-08-03T03:47:04.670941" level="FAIL">HTTPError: 404 Client Error: Not Found for url: https://gorest.co.in/public/v2/users/</msg>
 <var>${resp}</var>
 <arg>gorest</arg>
 <arg>/users/${CREATED_USER_ID}</arg>
 <arg>headers=${HEADERS}</arg>
 <arg>json=${payload}</arg>
 <doc>Sends a PATCH request on a previously created HTTP Session.</doc>
-<status status="FAIL" start="2026-08-03T03:42:16.781919" elapsed="0.352529">HTTPError: 404 Client Error: Not Found for url: https://gorest.co.in/public/v2/users/</status>
+<status status="FAIL" start="2026-08-03T03:47:04.290457" elapsed="0.381213">HTTPError: 404 Client Error: Not Found for url: https://gorest.co.in/public/v2/users/</status>
 </kw>
 <kw name="Status Should Be" owner="RequestsLibrary">
 <arg>200</arg>
 <arg>${resp}</arg>
 <doc>Fails if response status code is different than the expected.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:17.134600" elapsed="0.000021"/>
+<status status="NOT RUN" start="2026-08-03T03:47:04.671844" elapsed="0.000025"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
 <var>${updated_user}</var>
 <arg>${resp.json()}</arg>
 <doc>Returns the given values which can then be assigned to a variables.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:17.134682" elapsed="0.000010"/>
+<status status="NOT RUN" start="2026-08-03T03:47:04.671985" elapsed="0.000020"/>
 </kw>
 <kw name="Should Be Equal As Integers" owner="BuiltIn">
 <arg>${updated_user['id']}</arg>
 <arg>${CREATED_USER_ID}</arg>
 <doc>Fails if objects are unequal after converting them to integers.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:17.134740" elapsed="0.000010"/>
+<status status="NOT RUN" start="2026-08-03T03:47:04.672093" elapsed="0.000017"/>
 </kw>
 <kw name="Should Be Equal" owner="BuiltIn">
 <arg>${updated_user['gender']}</arg>
 <arg>male</arg>
 <doc>Fails if the given objects are unequal.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:17.134805" elapsed="0.000010"/>
+<status status="NOT RUN" start="2026-08-03T03:47:04.672193" elapsed="0.000016"/>
 </kw>
 <kw name="Should Be Equal" owner="BuiltIn">
 <arg>${updated_user['status']}</arg>
 <arg>active</arg>
 <doc>Fails if the given objects are unequal.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:17.134861" elapsed="0.000009"/>
+<status status="NOT RUN" start="2026-08-03T03:47:04.672282" elapsed="0.000042"/>
 </kw>
-<status status="FAIL" start="2026-08-03T03:42:16.781451" elapsed="0.353534">HTTPError: 404 Client Error: Not Found for url: https://gorest.co.in/public/v2/users/</status>
+<status status="FAIL" start="2026-08-03T03:47:04.289667" elapsed="0.382812">HTTPError: 404 Client Error: Not Found for url: https://gorest.co.in/public/v2/users/</status>
 </test>
 <test id="s1-s3-t9" name="DELETE users" line="92">
 <kw name="DELETE On Session" owner="RequestsLibrary">
-<msg time="2026-08-03T03:42:17.489742" level="INFO">DELETE Request : url=https://gorest.co.in/public/v2/users/ 
+<msg time="2026-08-03T03:47:05.051569" level="INFO">DELETE Request : url=https://gorest.co.in/public/v2/users/ 
  path_url=/public/v2/users/ 
- headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer ', 'Cookie': '_gorest_session=HQ9oTggjOkxvkeh7q3jO%2Fq1TvtMpTYiTsBvG%2Ffl62Rq30yobsagQO4GqhHwels7odfbL15FA0hLDoovPdGMQcioWZDpVZUH%2FCBqwo8GSetVuJ5jEinDaOjW%2BR12ozmH145eE54QzxcQS%2Fo7dt5SEjFe7iru1G%2Fwof4WKPiRsSjJLShqaY%2Bd7s2wJhpBuGrFJ2eb9pq8xdSl%2BOl2pofPbjSt8a%2B2Qg49HM0%2FR2KjZgKJJqC5qN3Wv61whXuhnizsvCwP9mni9jcni%2Bb5039m4ze2tHrPj0%2F8%3D--dFkNJNrAT1QqB837--vhmy9g8gy816a%2BLNV58Zfg%3D%3D', 'Content-Length': '0'} 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer ', 'Cookie': '_gorest_session=go%2BOGyDNy%2FN8VRztNN24N8RhKmgXVEPra0L7f2W0b1Ni%2FMp9NKF2GpshAgNlZYqz3LZhERKf%2B%2B4fSNxErmwyQWyaJJuoG2vrLS0mOXWi5vyRZwUFbQO05XjjDzCp2BLkIORUBO9XVUYRXAN0XDc%2B47DSQlMSDNbVzYOzPV8bB5u8lCliRKCF8SUDBy6mDQwcPy9lGe%2F1A32dI9w%2BquEMKCHy8PaWD5J4J3WPfXqw9a%2BdDmeh%2FU9hSN3%2BsaPBKCeLU5YBc73qrS%2Fd5HKIDeL%2B42t8we7hi4s%3D--w1290QfXuowq0btd--ajK%2BAYscAK3t7cL3LQE5aQ%3D%3D', 'Content-Length': '0'} 
  body=None 
  </msg>
-<msg time="2026-08-03T03:42:17.489863" level="INFO">DELETE Response : url=https://gorest.co.in/public/v2/users/ 
+<msg time="2026-08-03T03:47:05.051715" level="INFO">DELETE Response : url=https://gorest.co.in/public/v2/users/ 
  status=404, reason=Not Found 
- headers={'Date': 'Mon, 03 Aug 2026 03:42:17 GMT', 'Content-Type': 'text/html; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Cache-Control': 'no-cache', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-98LZjWerI6hmzt00vm4uoQ=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'link': '&lt;/assets/tailwind-fc7be131.css&gt;; rel=preload; as=style; nopush,&lt;/assets/legacy-d510675c.css&gt;; rel=preload; as=style; nopush', 'referrer-policy': 'strict-origin-when-cross-origin', 'Set-Cookie': '_gorest_session=pp7zEROm5%2BRXjx0%2Fca3cu%2F7kE6VyqFhpCmIpR4GpHChmn4dISYvOAK7wGmoZTRkdAj8bfypFA3USdCjGxrhGS1eDSwiv6PwqnAe26Ktx7wpDjbqG0AvyeFcos%2B8RXqJE5t9h%2FgF2J5dWt5ZXW4hAi9meazZbvpXVWeqs3Sr8gdzebjZ9H43YIyCukk4tj%2Bb9MmKk2l0vuMMgzRd9FextXia1W2DOU3doAUP36sQ12SONn5l%2BrqVgmjLFjCilJh3Gi9npgFxZli%2BFCeCduXl0EapdwP8R7%2FA%3D--M5pdxt17WXfKau%2B7--ksaDKnHnedDRBHp1gY1vjw%3D%3D; path=/; secure; httponly; samesite=lax', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-request-id': 'c9f415d0-549d-42b9-8b47-961d1fbfbfb0', 'x-runtime': '0.041149', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=6ORJg%2B1OUIRrWXYljPckZgye%2FAIxsIQQb4n7bhbUJ32dsif9u2%2BJwPKFIEHbjppz85v%2Ft7IPimUY2FNiuS95xj5f3WghIEoE69%2FNSDrWfps2ZdJ5KnxcPA%2F2otRnws8%3D"}]}', 'Content-Encoding': 'gzip', 'Server': 'cloudflare', 'CF-RAY': 'a2524fbd1d0e3354-SJC', 'alt-svc': 'h3=":443"; ma=86400'} 
+ headers={'Date': 'Mon, 03 Aug 2026 03:47:05 GMT', 'Content-Type': 'text/html; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Cache-Control': 'no-cache', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-Xkq/BwpIwIuBdqQc4V6iPQ=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'link': '&lt;/assets/tailwind-fc7be131.css&gt;; rel=preload; as=style; nopush,&lt;/assets/legacy-d510675c.css&gt;; rel=preload; as=style; nopush', 'referrer-policy': 'strict-origin-when-cross-origin', 'Set-Cookie': '_gorest_session=xYPAWiSrUtbakZXOtLmD4MW%2B7w3YdjoWo8hSW3G9y0UxW3A9ImLkw3rOlai%2FP%2F97Vt2jQzwBeY3XsaI1zbZ4WdmtLWrtrvzpfY6LfBSPpsU3DjCiDGJOcjXZAuv5TL0hsa5ogQxCAgF2Vn2ydowFamJPo3I%2F5o2je883pksK5rF6SzmMy8aDIYRAyuI4PwVZWt7bHRhtM3mRIVA7TTsyKglfyTuzMqNmaep%2BB7PZLgv2CjWvHzL1Xm7EsjKQWs4BK1l59uPUuLIJePML%2BqWNmxE4KRx0gHw%3D--2U7wplq385c2Yo98--%2BlxlAt32yrzMq8axNemOIg%3D%3D; path=/; secure; httponly; samesite=lax', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-request-id': 'c4b75d4f-e144-445b-9b9e-7fdb0718a639', 'x-runtime': '0.041062', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=dXP9ggcxcxOH%2FvfWqU4iWgyaXkZ4cNVEFQ1saSNMLibh%2BkxLPgSgAoQCn0gpQForj%2Byf2iqfqPstwHE%2B7Cz0ZLluJTkTLc%2Fda6mNNcI%2Bin1WoS8SEOBGe5PZjk6NrHc%3D"}]}', 'Content-Encoding': 'gzip', 'Server': 'cloudflare', 'CF-RAY': 'a25256c2397e694c-IAD', 'alt-svc': 'h3=":443"; ma=86400'} 
  body=&lt;!DOCTYPE html&gt;&lt;html lang="en"&gt;&lt;head&gt;&lt;meta charset="utf-8" /&gt;&lt;meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport" /&gt;&lt;meta content="#a68116" name="theme-color" /&gt;&lt;link href="/favicon.svg" rel="icon" type="image/svg+xml" /&gt;&lt;link href="/favicon.ico" rel="alternate icon" type="image/x-icon" /&gt;&lt;title&gt;Page not found | Go REST&lt;/title&gt;
 &lt;meta name="description" content="The requested page does not exist on Go REST. See the response a client would receive, plus working endpoints to try instead."&gt;&lt;meta name="csrf-param" content="authenticity_token" /&gt;
-&lt;meta name="csrf-token" content="V5cxgPZgZjHZK_fdBZl7UDDHuZZpVR8IpNcVZOSOzrPMpHcXh7DZFadcKKSrU404acVCRNT80FmVzK4VQbjOdg" /&gt;&lt;meta name="csp-nonce" content="98LZjWerI6hmzt00vm4uoQ==" /&gt;&lt;link rel="stylesheet" href="/assets/tailwind-fc7be131.css" media="all" /&gt;&lt;link rel="stylesheet" href="/assets/legacy-d510675c.css" media="all" /&gt;&lt;script type="importmap" data-turbo-track="reload" nonce="98LZjWerI6hmzt00vm4uoQ=="&gt;{
+&lt;meta name="csrf-token" content="KuXMLt9zBNzJPEbUJAnUdLFQDN4xNMuinawcgFcQ1zhq-HZ0aZoM84HUw9tVHxoSBW6r9BeuPz7joKWV912FLw" /&gt;&lt;meta name="csp-nonce" content="Xkq/BwpIwIuBdqQc4V6iPQ==" /&gt;&lt;link rel="stylesheet" href="/assets/tailwind-fc7be131.css" media="all" /&gt;&lt;link rel="stylesheet" href="/assets/legacy-d510675c.css" media="all" /&gt;&lt;script type="importmap" data-turbo-track="reload" nonce="Xkq/BwpIwIuBdqQc4V6iPQ=="&gt;{
   "imports": {
     "application": "/assets/application-c4316f10.js",
     "tools": "/assets/tools-96b8ecaa.js",
@@ -950,68 +950,68 @@
     "controllers/status_controller": "/assets/controllers/status_controller-2e1f86d2.js"
   }
 }&lt;/script&gt;
-&lt;link rel="modulepreload" href="/assets/application-c4316f10.js" nonce="98LZjWerI6hmzt00vm4uoQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/tools-96b8ecaa.js" nonce="98LZjWerI6hmzt00vm4uoQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/gcode-72790960.js" nonce="98LZjWerI6hmzt00vm4uoQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/gcode_codes-55f914d3.js" nonce="98LZjWerI6hmzt00vm4uoQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/console-aefea228.js" nonce="98LZjWerI6hmzt00vm4uoQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/syntax_highlight-dcc57f4c.js" nonce="98LZjWerI6hmzt00vm4uoQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/led_matrix-99a63de5.js" nonce="98LZjWerI6hmzt00vm4uoQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/turbo.min-9fd88cd5.js" nonce="98LZjWerI6hmzt00vm4uoQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/stimulus.min-4b1e420e.js" nonce="98LZjWerI6hmzt00vm4uoQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/stimulus-loading-1fc53fe7.js" nonce="98LZjWerI6hmzt00vm4uoQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/@rails--actiontext-bc8789eb.js" nonce="98LZjWerI6hmzt00vm4uoQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/@rails--activestorage-abd5a6f4.js" nonce="98LZjWerI6hmzt00vm4uoQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/actioncable.esm-e0ec9819.js" nonce="98LZjWerI6hmzt00vm4uoQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/ahoy-2650731e.js" nonce="98LZjWerI6hmzt00vm4uoQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/alpinejs-6e5014f7.js" nonce="98LZjWerI6hmzt00vm4uoQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/trix-bf757a28.js" nonce="98LZjWerI6hmzt00vm4uoQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/highlight.js-774e87e9.js" nonce="98LZjWerI6hmzt00vm4uoQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/blueimp_md5-7a41f2c2.js" nonce="98LZjWerI6hmzt00vm4uoQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/js_yaml-f920a152.js" nonce="98LZjWerI6hmzt00vm4uoQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/tools/base64-009b082f.js" nonce="98LZjWerI6hmzt00vm4uoQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/tools/cron-a3b64e91.js" nonce="98LZjWerI6hmzt00vm4uoQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/tools/curl_converter-656f664f.js" nonce="98LZjWerI6hmzt00vm4uoQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/tools/escape_unescape-95a9cd21.js" nonce="98LZjWerI6hmzt00vm4uoQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/tools/hash_generator-781cb0cc.js" nonce="98LZjWerI6hmzt00vm4uoQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/tools/json_csv-d2c7e346.js" nonce="98LZjWerI6hmzt00vm4uoQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/tools/json_yaml-18c32c44.js" nonce="98LZjWerI6hmzt00vm4uoQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/tools/jwt_decoder-9f4c7df0.js" nonce="98LZjWerI6hmzt00vm4uoQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/tools/regex_tester-45b93bb2.js" nonce="98LZjWerI6hmzt00vm4uoQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/tools/timestamp_converter-b614f879.js" nonce="98LZjWerI6hmzt00vm4uoQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/tools/uuid_generator-ec704a12.js" nonce="98LZjWerI6hmzt00vm4uoQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/controllers/application-3affb389.js" nonce="98LZjWerI6hmzt00vm4uoQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/controllers/hello_controller-708796bd.js" nonce="98LZjWerI6hmzt00vm4uoQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/controllers/index-ee64e1f1.js" nonce="98LZjWerI6hmzt00vm4uoQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/controllers/metrics_controller-57c17f5b.js" nonce="98LZjWerI6hmzt00vm4uoQ=="&gt;
-&lt;link rel="modulepreload" href="/assets/controllers/status_controller-2e1f86d2.js" nonce="98LZjWerI6hmzt00vm4uoQ=="&gt;
-&lt;script type="module" nonce="98LZjWerI6hmzt00vm4uoQ=="&gt;import "application"&lt;/script&gt;&lt;/head&gt;&lt;body class="min-h-screen flex flex-col"&gt;&lt;header class="sticky top-0 z-30 border-b border-gray-200 bg-white/80 backdrop-blur dark:border-gray-800 dark:bg-gray-950/80"&gt;&lt;div class="page-shell flex h-16 items-center gap-4"&gt;&lt;a class="flex items-center text-gray-900 hover:no-underline dark:text-white" aria-label="Go REST" href="/"&gt;&lt;svg aria-label="Go REST" class="h-9 w-auto block" role="img" viewBox="0 0 134 36" xmlns="http://www.w3.org/2000/svg"&gt;&lt;defs&gt;&lt;linearGradient gradientUnits="userSpaceOnUse" id="logo-fade" x1="0" x2="134" y1="0" y2="36"&gt;&lt;stop offset="0%" stop-color="#c9a227" stop-opacity="0.10"&gt;&lt;/stop&gt;&lt;stop offset="100%" stop-color="#c9a227" stop-opacity="0"&gt;&lt;/stop&gt;&lt;/linearGradient&gt;&lt;/defs&gt;&lt;rect fill="url(#logo-fade)" height="34" rx="11" stroke="#c9a227" stroke-opacity="0.4" stroke-width="1" width="132" x="1" y="1"&gt;&lt;/rect&gt;&lt;g fill="none" stroke="#c9a227" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" transform="translate(8 6)"&gt;&lt;path d="M5 5 L 9 8 L 5 11"&gt;&lt;/path&gt;&lt;path d="M10 5 L 14 8 L 10 11"&gt;&lt;/path&gt;&lt;path d="M15 5 L 19 8 L 15 11"&gt;&lt;/path&gt;&lt;path d="M19 13 L 15 16 L 19 19"&gt;&lt;/path&gt;&lt;path d="M14 13 L 10 16 L 14 19"&gt;&lt;/path&gt;&lt;path d="M9 13 L 5 16 L 9 19"&gt;&lt;/path&gt;&lt;/g&gt;&lt;text fill="currentColor" font-family="Outfit, system-ui, sans-serif" font-size="15" font-weight="600" letter-spacing="-0.3" x="42" y="23"&gt;Go REST&lt;/text&gt;&lt;/svg&gt;&lt;/a&gt;&lt;nav class="ml-auto hidden lg:flex items-center gap-1" role="navigation"&gt;&lt;a class="nav-link" href="/rest-console"&gt;Console&lt;/a&gt;&lt;a class="nav-link" href="/docs"&gt;Docs&lt;/a&gt;&lt;a class="nav-link" href="/learn"&gt;Learn&lt;/a&gt;&lt;a class="nav-link" href="/recipes"&gt;Recipes&lt;/a&gt;&lt;a class="nav-link" href="/qa"&gt;Q&amp;amp;A&lt;/a&gt;&lt;div class="relative" x-data="dropdown" x-on:click.outside="close"&gt;&lt;button class="nav-link" type="button" x-on:click="toggle"&gt;Tools&lt;i class="fas fa-chevron-down text-[10px] opacity-60"&gt;&lt;/i&gt;&lt;/button&gt;&lt;div class="absolute right-0 mt-2 w-64 rounded-xl border border-gray-200 bg-white p-2 shadow-theme-lg dark:border-gray-800 dark:bg-gray-900" x-cloak="" x-show="open" x-transition=""&gt;&lt;a class="dropdown-item" href="/tools"&gt;&lt;i class="fas fa-th-large" aria-hidden="true"&gt;&lt;/i&gt; All tools&lt;/a&gt;&lt;div class="px-3 pt-2 pb-1 text-xs font-semibold uppercase tracking-wider text-gray-400"&gt;Encode / decode&lt;/div&gt;&lt;a class="dropdown-item" href="/tools/jwt-decoder"&gt;JWT decoder&lt;/a&gt;&lt;a class="dropdown-item" href="/tools/base64"&gt;Base64 encode / decode&lt;/a&gt;&lt;a class="dropdown-item" href="/tools/escape-unescape"&gt;Escape / unescape&lt;/a&gt;&lt;div class="px-3 pt-3 pb-1 text-xs font-semibold uppercase tracking-wider text-gray-400"&gt;Generate / inspect&lt;/div&gt;&lt;a class="dropdown-item" href="/tools/uuid-generator"&gt;UUID generator&lt;/a&gt;&lt;a class="dropdown-item" href="/tools/timestamp-converter"&gt;Epoch / timestamp&lt;/a&gt;&lt;a class="dropdown-item" href="/tools/hash-generator"&gt;Hash generator&lt;/a&gt;&lt;a class="dropdown-item" href="/tools/regex-tester"&gt;Regex tester&lt;/a&gt;&lt;a class="dropdown-item" href="/tools/cron"&gt;Cron parser&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="relative" x-data="dropdown" x-on:click.outside="close"&gt;&lt;button class="nav-link" type="button" x-on:click="toggle"&gt;Converters&lt;i class="fas fa-chevron... (set the log level to DEBUG or TRACE to see the full content) 
+&lt;link rel="modulepreload" href="/assets/application-c4316f10.js" nonce="Xkq/BwpIwIuBdqQc4V6iPQ=="&gt;
+&lt;link rel="modulepreload" href="/assets/tools-96b8ecaa.js" nonce="Xkq/BwpIwIuBdqQc4V6iPQ=="&gt;
+&lt;link rel="modulepreload" href="/assets/gcode-72790960.js" nonce="Xkq/BwpIwIuBdqQc4V6iPQ=="&gt;
+&lt;link rel="modulepreload" href="/assets/gcode_codes-55f914d3.js" nonce="Xkq/BwpIwIuBdqQc4V6iPQ=="&gt;
+&lt;link rel="modulepreload" href="/assets/console-aefea228.js" nonce="Xkq/BwpIwIuBdqQc4V6iPQ=="&gt;
+&lt;link rel="modulepreload" href="/assets/syntax_highlight-dcc57f4c.js" nonce="Xkq/BwpIwIuBdqQc4V6iPQ=="&gt;
+&lt;link rel="modulepreload" href="/assets/led_matrix-99a63de5.js" nonce="Xkq/BwpIwIuBdqQc4V6iPQ=="&gt;
+&lt;link rel="modulepreload" href="/assets/turbo.min-9fd88cd5.js" nonce="Xkq/BwpIwIuBdqQc4V6iPQ=="&gt;
+&lt;link rel="modulepreload" href="/assets/stimulus.min-4b1e420e.js" nonce="Xkq/BwpIwIuBdqQc4V6iPQ=="&gt;
+&lt;link rel="modulepreload" href="/assets/stimulus-loading-1fc53fe7.js" nonce="Xkq/BwpIwIuBdqQc4V6iPQ=="&gt;
+&lt;link rel="modulepreload" href="/assets/@rails--actiontext-bc8789eb.js" nonce="Xkq/BwpIwIuBdqQc4V6iPQ=="&gt;
+&lt;link rel="modulepreload" href="/assets/@rails--activestorage-abd5a6f4.js" nonce="Xkq/BwpIwIuBdqQc4V6iPQ=="&gt;
+&lt;link rel="modulepreload" href="/assets/actioncable.esm-e0ec9819.js" nonce="Xkq/BwpIwIuBdqQc4V6iPQ=="&gt;
+&lt;link rel="modulepreload" href="/assets/ahoy-2650731e.js" nonce="Xkq/BwpIwIuBdqQc4V6iPQ=="&gt;
+&lt;link rel="modulepreload" href="/assets/alpinejs-6e5014f7.js" nonce="Xkq/BwpIwIuBdqQc4V6iPQ=="&gt;
+&lt;link rel="modulepreload" href="/assets/trix-bf757a28.js" nonce="Xkq/BwpIwIuBdqQc4V6iPQ=="&gt;
+&lt;link rel="modulepreload" href="/assets/highlight.js-774e87e9.js" nonce="Xkq/BwpIwIuBdqQc4V6iPQ=="&gt;
+&lt;link rel="modulepreload" href="/assets/blueimp_md5-7a41f2c2.js" nonce="Xkq/BwpIwIuBdqQc4V6iPQ=="&gt;
+&lt;link rel="modulepreload" href="/assets/js_yaml-f920a152.js" nonce="Xkq/BwpIwIuBdqQc4V6iPQ=="&gt;
+&lt;link rel="modulepreload" href="/assets/tools/base64-009b082f.js" nonce="Xkq/BwpIwIuBdqQc4V6iPQ=="&gt;
+&lt;link rel="modulepreload" href="/assets/tools/cron-a3b64e91.js" nonce="Xkq/BwpIwIuBdqQc4V6iPQ=="&gt;
+&lt;link rel="modulepreload" href="/assets/tools/curl_converter-656f664f.js" nonce="Xkq/BwpIwIuBdqQc4V6iPQ=="&gt;
+&lt;link rel="modulepreload" href="/assets/tools/escape_unescape-95a9cd21.js" nonce="Xkq/BwpIwIuBdqQc4V6iPQ=="&gt;
+&lt;link rel="modulepreload" href="/assets/tools/hash_generator-781cb0cc.js" nonce="Xkq/BwpIwIuBdqQc4V6iPQ=="&gt;
+&lt;link rel="modulepreload" href="/assets/tools/json_csv-d2c7e346.js" nonce="Xkq/BwpIwIuBdqQc4V6iPQ=="&gt;
+&lt;link rel="modulepreload" href="/assets/tools/json_yaml-18c32c44.js" nonce="Xkq/BwpIwIuBdqQc4V6iPQ=="&gt;
+&lt;link rel="modulepreload" href="/assets/tools/jwt_decoder-9f4c7df0.js" nonce="Xkq/BwpIwIuBdqQc4V6iPQ=="&gt;
+&lt;link rel="modulepreload" href="/assets/tools/regex_tester-45b93bb2.js" nonce="Xkq/BwpIwIuBdqQc4V6iPQ=="&gt;
+&lt;link rel="modulepreload" href="/assets/tools/timestamp_converter-b614f879.js" nonce="Xkq/BwpIwIuBdqQc4V6iPQ=="&gt;
+&lt;link rel="modulepreload" href="/assets/tools/uuid_generator-ec704a12.js" nonce="Xkq/BwpIwIuBdqQc4V6iPQ=="&gt;
+&lt;link rel="modulepreload" href="/assets/controllers/application-3affb389.js" nonce="Xkq/BwpIwIuBdqQc4V6iPQ=="&gt;
+&lt;link rel="modulepreload" href="/assets/controllers/hello_controller-708796bd.js" nonce="Xkq/BwpIwIuBdqQc4V6iPQ=="&gt;
+&lt;link rel="modulepreload" href="/assets/controllers/index-ee64e1f1.js" nonce="Xkq/BwpIwIuBdqQc4V6iPQ=="&gt;
+&lt;link rel="modulepreload" href="/assets/controllers/metrics_controller-57c17f5b.js" nonce="Xkq/BwpIwIuBdqQc4V6iPQ=="&gt;
+&lt;link rel="modulepreload" href="/assets/controllers/status_controller-2e1f86d2.js" nonce="Xkq/BwpIwIuBdqQc4V6iPQ=="&gt;
+&lt;script type="module" nonce="Xkq/BwpIwIuBdqQc4V6iPQ=="&gt;import "application"&lt;/script&gt;&lt;/head&gt;&lt;body class="min-h-screen flex flex-col"&gt;&lt;header class="sticky top-0 z-30 border-b border-gray-200 bg-white/80 backdrop-blur dark:border-gray-800 dark:bg-gray-950/80"&gt;&lt;div class="page-shell flex h-16 items-center gap-4"&gt;&lt;a class="flex items-center text-gray-900 hover:no-underline dark:text-white" aria-label="Go REST" href="/"&gt;&lt;svg aria-label="Go REST" class="h-9 w-auto block" role="img" viewBox="0 0 134 36" xmlns="http://www.w3.org/2000/svg"&gt;&lt;defs&gt;&lt;linearGradient gradientUnits="userSpaceOnUse" id="logo-fade" x1="0" x2="134" y1="0" y2="36"&gt;&lt;stop offset="0%" stop-color="#c9a227" stop-opacity="0.10"&gt;&lt;/stop&gt;&lt;stop offset="100%" stop-color="#c9a227" stop-opacity="0"&gt;&lt;/stop&gt;&lt;/linearGradient&gt;&lt;/defs&gt;&lt;rect fill="url(#logo-fade)" height="34" rx="11" stroke="#c9a227" stroke-opacity="0.4" stroke-width="1" width="132" x="1" y="1"&gt;&lt;/rect&gt;&lt;g fill="none" stroke="#c9a227" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" transform="translate(8 6)"&gt;&lt;path d="M5 5 L 9 8 L 5 11"&gt;&lt;/path&gt;&lt;path d="M10 5 L 14 8 L 10 11"&gt;&lt;/path&gt;&lt;path d="M15 5 L 19 8 L 15 11"&gt;&lt;/path&gt;&lt;path d="M19 13 L 15 16 L 19 19"&gt;&lt;/path&gt;&lt;path d="M14 13 L 10 16 L 14 19"&gt;&lt;/path&gt;&lt;path d="M9 13 L 5 16 L 9 19"&gt;&lt;/path&gt;&lt;/g&gt;&lt;text fill="currentColor" font-family="Outfit, system-ui, sans-serif" font-size="15" font-weight="600" letter-spacing="-0.3" x="42" y="23"&gt;Go REST&lt;/text&gt;&lt;/svg&gt;&lt;/a&gt;&lt;nav class="ml-auto hidden lg:flex items-center gap-1" role="navigation"&gt;&lt;a class="nav-link" href="/rest-console"&gt;Console&lt;/a&gt;&lt;a class="nav-link" href="/docs"&gt;Docs&lt;/a&gt;&lt;a class="nav-link" href="/learn"&gt;Learn&lt;/a&gt;&lt;a class="nav-link" href="/recipes"&gt;Recipes&lt;/a&gt;&lt;a class="nav-link" href="/qa"&gt;Q&amp;amp;A&lt;/a&gt;&lt;div class="relative" x-data="dropdown" x-on:click.outside="close"&gt;&lt;button class="nav-link" type="button" x-on:click="toggle"&gt;Tools&lt;i class="fas fa-chevron-down text-[10px] opacity-60"&gt;&lt;/i&gt;&lt;/button&gt;&lt;div class="absolute right-0 mt-2 w-64 rounded-xl border border-gray-200 bg-white p-2 shadow-theme-lg dark:border-gray-800 dark:bg-gray-900" x-cloak="" x-show="open" x-transition=""&gt;&lt;a class="dropdown-item" href="/tools"&gt;&lt;i class="fas fa-th-large" aria-hidden="true"&gt;&lt;/i&gt; All tools&lt;/a&gt;&lt;div class="px-3 pt-2 pb-1 text-xs font-semibold uppercase tracking-wider text-gray-400"&gt;Encode / decode&lt;/div&gt;&lt;a class="dropdown-item" href="/tools/jwt-decoder"&gt;JWT decoder&lt;/a&gt;&lt;a class="dropdown-item" href="/tools/base64"&gt;Base64 encode / decode&lt;/a&gt;&lt;a class="dropdown-item" href="/tools/escape-unescape"&gt;Escape / unescape&lt;/a&gt;&lt;div class="px-3 pt-3 pb-1 text-xs font-semibold uppercase tracking-wider text-gray-400"&gt;Generate / inspect&lt;/div&gt;&lt;a class="dropdown-item" href="/tools/uuid-generator"&gt;UUID generator&lt;/a&gt;&lt;a class="dropdown-item" href="/tools/timestamp-converter"&gt;Epoch / timestamp&lt;/a&gt;&lt;a class="dropdown-item" href="/tools/hash-generator"&gt;Hash generator&lt;/a&gt;&lt;a class="dropdown-item" href="/tools/regex-tester"&gt;Regex tester&lt;/a&gt;&lt;a class="dropdown-item" href="/tools/cron"&gt;Cron parser&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="relative" x-data="dropdown" x-on:click.outside="close"&gt;&lt;button class="nav-link" type="button" x-on:click="toggle"&gt;Converters&lt;i class="fas fa-chevron... (set the log level to DEBUG or TRACE to see the full content) 
  </msg>
-<msg time="2026-08-03T03:42:17.490112" level="FAIL">HTTPError: 404 Client Error: Not Found for url: https://gorest.co.in/public/v2/users/</msg>
+<msg time="2026-08-03T03:47:05.052006" level="FAIL">HTTPError: 404 Client Error: Not Found for url: https://gorest.co.in/public/v2/users/</msg>
 <var>${resp}</var>
 <arg>gorest</arg>
 <arg>/users/${CREATED_USER_ID}</arg>
 <arg>headers=${HEADERS}</arg>
 <doc>Sends a DELETE request on a previously created HTTP Session.</doc>
-<status status="FAIL" start="2026-08-03T03:42:17.135946" elapsed="0.354696">HTTPError: 404 Client Error: Not Found for url: https://gorest.co.in/public/v2/users/</status>
+<status status="FAIL" start="2026-08-03T03:47:04.673620" elapsed="0.379029">HTTPError: 404 Client Error: Not Found for url: https://gorest.co.in/public/v2/users/</status>
 </kw>
 <kw name="Status Should Be" owner="RequestsLibrary">
 <arg>204</arg>
 <arg>${resp}</arg>
 <doc>Fails if response status code is different than the expected.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:17.490797" elapsed="0.000021"/>
+<status status="NOT RUN" start="2026-08-03T03:47:05.052821" elapsed="0.000027"/>
 </kw>
 <kw name="Should Be Empty" owner="BuiltIn">
 <arg>${resp.content}</arg>
 <doc>Verifies that the given item is empty.</doc>
-<status status="NOT RUN" start="2026-08-03T03:42:17.490873" elapsed="0.000010"/>
+<status status="NOT RUN" start="2026-08-03T03:47:05.052929" elapsed="0.000017"/>
 </kw>
-<status status="FAIL" start="2026-08-03T03:42:17.135139" elapsed="0.355858">HTTPError: 404 Client Error: Not Found for url: https://gorest.co.in/public/v2/users/</status>
+<status status="FAIL" start="2026-08-03T03:47:04.672687" elapsed="0.380398">HTTPError: 404 Client Error: Not Found for url: https://gorest.co.in/public/v2/users/</status>
 </test>
 <doc>API tests for the /users endpoint</doc>
-<status status="FAIL" start="2026-08-03T03:42:14.573314" elapsed="2.917924"/>
+<status status="FAIL" start="2026-08-03T03:47:01.359914" elapsed="3.693516"/>
 </suite>
-<status status="FAIL" start="2026-08-03T03:42:13.128079" elapsed="4.363581"/>
+<status status="FAIL" start="2026-08-03T03:46:59.376161" elapsed="5.677798"/>
 </suite>
 <statistics>
 <total>
