@@ -33,4 +33,4 @@ The workflow also publishes the generated HTML report at https://guipastl.github
 
 ---
 
-Developed with 💚 by [Guilherme](https://www.linkedin.com/in/guipastl). 
+Developed with 💚 by [Guilherme](https://www.linkedin.com/in/guipastl).
