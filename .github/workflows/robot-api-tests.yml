@@ -1,0 +1,43 @@
+name: Robot Framework API Tests Demo
+on: [pull_request, push]
+
+jobs:
+  robot:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    env:
+      ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
+      BASE_URL: https://gorest.co.in/public/v2
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v6
+        
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13' 
+          
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Robot Framework tests
+        run: |
+          robot --outputdir public tests/
+        continue-on-error: true
+
+      - name: Prepare HTML files for GitHub Pages
+        run: |
+          cp public/report.html public/index.html
+
+      - name: Deploy report page
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./public
+          user_name: 'github-actions[bot]'
+          user_email: 'github-actions[bot]@users.noreply.github.com'
