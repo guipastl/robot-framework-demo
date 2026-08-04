@@ -1,0 +1,844 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.2.2 (Python 3.13.14 on linux)" generated="2026-08-04T23:38:56.614929" rpa="false" schemaversion="5">
+<suite id="s1" name="Tests" source="/home/runner/work/robot-framework-demo/robot-framework-demo/tests">
+<suite id="s1-s1" name="Posts Api" source="/home/runner/work/robot-framework-demo/robot-framework-demo/tests/posts_api.robot">
+<kw name="Initialize Session" owner="common" type="SETUP">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-08-04T23:38:56.691831" level="INFO">${headers} = {'Authorization': 'Bearer 17f269f9d685aa14cb4dc8d5725c77b266935c5874c598986bda3d7fbe1a51fe'}</msg>
+<var>${headers}</var>
+<arg>Authorization=Bearer ${ACCESS_TOKEN}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-08-04T23:38:56.691506" elapsed="0.000360"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-08-04T23:38:56.692182" level="INFO">Creating Session using : alias=gorest, url=https://gorest.co.in/public/v2, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>gorest</arg>
+<arg>${BASE_URL}</arg>
+<arg>disable_warnings=1</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-08-04T23:38:56.691978" elapsed="0.000400"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-08-04T23:38:56.692632" level="INFO">${HEADERS} = {'Authorization': 'Bearer 17f269f9d685aa14cb4dc8d5725c77b266935c5874c598986bda3d7fbe1a51fe'}</msg>
+<arg>${HEADERS}</arg>
+<arg>${headers}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-08-04T23:38:56.692481" elapsed="0.000181"/>
+</kw>
+<status status="PASS" start="2026-08-04T23:38:56.691010" elapsed="0.001701"/>
+</kw>
+<test id="s1-s1-t1" name="GET posts list" line="7">
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-08-04T23:38:57.100722" level="INFO">GET Request : url=https://gorest.co.in/public/v2/posts 
+ path_url=/public/v2/posts 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer 17f269f9d685aa14cb4dc8d5725c77b266935c5874c598986bda3d7fbe1a51fe'} 
+ body=None 
+ </msg>
+<msg time="2026-08-04T23:38:57.100898" level="INFO">GET Response : url=https://gorest.co.in/public/v2/posts 
+ status=200, reason=OK 
+ headers={'Date': 'Tue, 04 Aug 2026 23:38:57 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Cache-Control': 'max-age=0, private, must-revalidate', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-wGBQJuoakRvlu0pAvnYcGw=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'etag': 'W/"de131da6d9d7f8e443bfa924e98ee6fe"', 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-links-current': 'https://gorest.co.in/public/v2/posts?page=1', 'x-links-next': 'https://gorest.co.in/public/v2/posts?page=2', 'x-links-previous': '', 'x-pagination-limit': '10', 'x-pagination-page': '1', 'x-pagination-pages': '295', 'x-pagination-total': '2950', 'x-permitted-cross-domain-policies': 'none', 'x-ratelimit-limit': '300', 'x-ratelimit-remaining': '299', 'x-ratelimit-reset': '0', 'x-request-id': 'bec76840-4c94-4695-a20c-c4eb4df84ca7', 'x-runtime': '0.052852', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=CCi2AYt%2FRKH8XbBpKxuFk%2FBEm2eIBpQCYG4bX0CFJNtalJHnfOISk0TZ64cCMT7%2BSZw%2FKqQCxhj97z4wFl1NyOV4MdcRhVIRegFZRkjxzVZTLzFEYlB83JUDpsSyA%2F4%3D"}]}', 'Content-Encoding': 'gzip', 'Server': 'cloudflare', 'CF-RAY': 'a26166089cd67d5c-IAD', 'alt-svc': 'h3=":443"; ma=86400'} 
+ body=[{"id":286890,"user_id":8564928,"title":"Trucido ut derelinquo debilito depraedor communis.","body":"Delectatio aer solio. Patrocinor aequus universe. Beatae verumtamen defungo. Labore sed vilitas. Tibi copia abstergo. Angelus autem tertius. Depopulo condico verumtamen. Dolore caveo accommodo. Pecto via aestas. Comedo maiores cui. Arcesso vehemens appositus. Tandem itaque depopulo. Nobis eligendi toties. Aliquid canto thymum. Atque cresco cibus. Vociferor amitto deripio. Spes audio xiphias. Conservo assumenda animi."},{"id":286889,"user_id":8564926,"title":"Sol sunt vesper caries averto tutamen.","body":"Pariatur tempore depono. Vulgus ex adiuvo. Terga cultellus coruscus. Denuo omnis toties. Subseco tripudio dolorem. Decor voco decimus. Ea sordeo tantum. Suadeo subnecto animi. Conventus sit eius. Sol timidus despirmatio. Sed tolero adimpleo. Balbus vereor aequus. Deprimo vester angelus. Tenetur cariosus quisquam."},{"id":286888,"user_id":8564926,"title":"Accusator ea tantillus avoco cotidie tendo quia surculus aut.","body":"Currus vulgus averto. Voveo valens approbo. Commemoro debeo animadverto. Porro virtus volva. Bonus cupiditas tempore. Compello aegrotatio decet. Claustrum aegrotatio artificiose. Solitudo desino unde. Acquiro verus aedificium. Aer rerum et."},{"id":286887,"user_id":8564925,"title":"Dignissimos aperio anser tabernus adhaero sit vox vis dolor.","body":"Architecto cursim umerus. Canto arbustum vos. Tergo possimus casus. Accommodo adfero doloribus. Antiquus earum vix. Arca culpa aeger. Sed venio non. Voluptatem est colligo. Vapulus omnis talus. Sub depereo saepe. Terminatio carbo suspendo. Viduo quo cubo."},{"id":286886,"user_id":8564925,"title":"Solio magni cavus supellex depopulo trans dolorem.","body":"Sed ancilla quam. Statua quis voveo. Agnosco ater cum. Alo sumo vinitor. Tego autem viridis. Audeo causa utpote. Absque votum aequus. Doloremque tabella chirographum. Adopto aliqua tempore. Bis exercitationem porro. Adstringo caveo eveniet. Asporto qui peccatus. Ademptio culpa creator."},{"id":286885,"user_id":8564923,"title":"Civis peior candidus creo qui.","body":"Voluptatem blanditiis candidus. Alter creta cubicularis. Non acer sed. Curiositas tui depromo. Deinde absque abbas. Sopor suadeo dolores. Complectus assumenda bestia. Color enim despecto. Velit catena altus. Adsuesco sulum tolero."},{"id":286884,"user_id":8564921,"title":"Claudeo amplus debitis somniculosus suscipio accusator adamo argumentum.","body":"Correptius auxilium defendo. Aspicio incidunt illo. Acies certo molestias. Viduo textilis veritas. Statim coma sit. Cavus cattus modi. Comedo admoneo contra. Pecto congregatio caste. Calamitas adaugeo pauci. Cimentarius omnis vulgaris. Textor depono id."},{"id":286883,"user_id":8564920,"title":"Cauda debeo terga cursim vir trucido deprecator autem curo.","body":"Tabula acsi adversus. Peior tabula appello. Nihil commodi combibo. In rem antea. Debeo sol adinventitias. Solum defero consequatur. Amaritudo iste via. Tergiversatio aut creator. Triginta sum adulatio. Denuncio tracto careo. Ceno dolorem inflammatio. Territo spectaculum armo. Aufero audeo et. Sumo delego unus. Nihil subito est. Casus cibo ciminatio. Corrumpo temperantia surculus. Virgo ipsum aut. Centum testimonium vulgivagus."},{"id":286882,"user_id":8564919,"title":"Uterque vitium curvus creta angustus allatus.","body":"Sordeo defluo colo. Sponte eaque voluptatem. Adsum damnatio cerno. Laudantium synagoga vacuus. Neque vulticulus color. Synagoga tertius demo. Aequus curto votum. Crepusculum valens adflicto. Apto solium timidus. Dolorum cura considero."},{"id":286881,"user_id":8564919,"title":"Tabgo cado autus colligo attero sursum barba ex.","body":"Verus voluptatem tero. Circumvenio dolores patrocinor. Agnitio tergum maxime. Tricesimus amplexus suppono. Ut tardus templum. Spoliatio vespillo agnosco. Sunt adulescens damno. Teres vitium unus. Corpus doloribus deprimo. Corpus benevolentia quasi. Arcesso thesis vaco. Minima solium eaque. Adsuesco tersus virtus."}] 
+ </msg>
+<msg time="2026-08-04T23:38:57.101143" level="INFO">${resp} = &lt;Response [200]&gt;</msg>
+<var>${resp}</var>
+<arg>gorest</arg>
+<arg>/posts</arg>
+<arg>headers=${HEADERS}</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-08-04T23:38:56.693003" elapsed="0.408166"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>200</arg>
+<arg>${resp}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2026-08-04T23:38:57.101372" elapsed="0.000248"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-08-04T23:38:57.102348" level="INFO">${body} = [{'id': 286890, 'user_id': 8564928, 'title': 'Trucido ut derelinquo debilito depraedor communis.', 'body': 'Delectatio aer solio. Patrocinor aequus universe. Beatae verumtamen defungo. Labore sed vili...</msg>
+<var>${body}</var>
+<arg>__import__('json').loads("""${resp.text}""")</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-08-04T23:38:57.101713" elapsed="0.000661"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-08-04T23:38:57.102920" level="INFO">${length} = 10</msg>
+<var>${length}</var>
+<arg>len(__import__('json').loads("""${resp.text}"""))</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-08-04T23:38:57.102463" elapsed="0.000479"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-08-04T23:38:57.103138" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${length}</arg>
+<arg>10</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-08-04T23:38:57.103024" elapsed="0.000161"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-08-04T23:38:57.103707" level="INFO">${first_post} = {'id': 286890, 'user_id': 8564928, 'title': 'Trucido ut derelinquo debilito depraedor communis.', 'body': 'Delectatio aer solio. Patrocinor aequus universe. Beatae verumtamen defungo. Labore sed vilit...</msg>
+<var>${first_post}</var>
+<arg>__import__('json').loads("""${resp.text}""")[0]</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-08-04T23:38:57.103277" elapsed="0.000450"/>
+</kw>
+<kw name="Should Not Be Empty" owner="BuiltIn">
+<msg time="2026-08-04T23:38:57.104113" level="INFO">Length is 50.</msg>
+<arg>${first_post['title']}</arg>
+<doc>Verifies that the given item is not empty.</doc>
+<status status="PASS" start="2026-08-04T23:38:57.103805" elapsed="0.000341"/>
+</kw>
+<kw name="Should Not Be Empty" owner="BuiltIn">
+<msg time="2026-08-04T23:38:57.104522" level="INFO">Length is 420.</msg>
+<arg>${first_post['body']}</arg>
+<doc>Verifies that the given item is not empty.</doc>
+<status status="PASS" start="2026-08-04T23:38:57.104217" elapsed="0.000338"/>
+</kw>
+<kw name="Should Be True" owner="BuiltIn">
+<arg>${first_post['user_id']} &gt; 0</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="PASS" start="2026-08-04T23:38:57.104628" elapsed="0.000339"/>
+</kw>
+<status status="PASS" start="2026-08-04T23:38:56.692755" elapsed="0.412310"/>
+</test>
+<doc>API tests for the /posts endpoint</doc>
+<status status="PASS" start="2026-08-04T23:38:56.633572" elapsed="0.471966"/>
+</suite>
+<suite id="s1-s2" name="Todos Api" source="/home/runner/work/robot-framework-demo/robot-framework-demo/tests/todos_api.robot">
+<kw name="Initialize Session" owner="common" type="SETUP">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-08-04T23:38:57.108501" level="INFO">${headers} = {'Authorization': 'Bearer 17f269f9d685aa14cb4dc8d5725c77b266935c5874c598986bda3d7fbe1a51fe'}</msg>
+<var>${headers}</var>
+<arg>Authorization=Bearer ${ACCESS_TOKEN}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-08-04T23:38:57.108300" elapsed="0.000223"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-08-04T23:38:57.108768" level="INFO">Creating Session using : alias=gorest, url=https://gorest.co.in/public/v2, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>gorest</arg>
+<arg>${BASE_URL}</arg>
+<arg>disable_warnings=1</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-08-04T23:38:57.108607" elapsed="0.000327"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-08-04T23:38:57.109174" level="INFO">${HEADERS} = {'Authorization': 'Bearer 17f269f9d685aa14cb4dc8d5725c77b266935c5874c598986bda3d7fbe1a51fe'}</msg>
+<arg>${HEADERS}</arg>
+<arg>${headers}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-08-04T23:38:57.109033" elapsed="0.000169"/>
+</kw>
+<status status="PASS" start="2026-08-04T23:38:57.108075" elapsed="0.001194"/>
+</kw>
+<test id="s1-s2-t1" name="GET todos list" line="7">
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-08-04T23:38:58.059964" level="INFO">GET Request : url=https://gorest.co.in/public/v2/todos 
+ path_url=/public/v2/todos 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer 17f269f9d685aa14cb4dc8d5725c77b266935c5874c598986bda3d7fbe1a51fe'} 
+ body=None 
+ </msg>
+<msg time="2026-08-04T23:38:58.060083" level="INFO">GET Response : url=https://gorest.co.in/public/v2/todos 
+ status=200, reason=OK 
+ headers={'Date': 'Tue, 04 Aug 2026 23:38:58 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Cache-Control': 'max-age=0, private, must-revalidate', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-KQ6lOHLGkirnbP+5/X2aUQ=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'etag': 'W/"2cfff45f5c7281476b3e1c7fd7fe9d30"', 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-links-current': 'https://gorest.co.in/public/v2/todos?page=1', 'x-links-next': 'https://gorest.co.in/public/v2/todos?page=2', 'x-links-previous': '', 'x-pagination-limit': '10', 'x-pagination-page': '1', 'x-pagination-pages': '146', 'x-pagination-total': '1460', 'x-permitted-cross-domain-policies': 'none', 'x-ratelimit-limit': '300', 'x-ratelimit-remaining': '299', 'x-ratelimit-reset': '0', 'x-request-id': '5792c8ce-b1b4-4acc-a866-59c9dec93d09', 'x-runtime': '0.053674', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=9%2B1riDVYmtf3YnHIKD%2FTCb9kujzkVycGzfnIbMxYhpgUeht7yRy4pmWQaKLKYD7zQ7XS1EaAaiz80dvotJ8K1iBk3pj1F%2F4OhhIWK%2BR5LIfrDz3vLsEvCJHF8FyPHCQ%3D"}]}', 'Content-Encoding': 'gzip', 'Server': 'cloudflare', 'CF-RAY': 'a261660b2ebbd6e1-IAD', 'alt-svc': 'h3=":443"; ma=86400'} 
+ body=[{"id":107640,"user_id":8564972,"title":"Valeo vinitor summopere solvo sublime.","due_on":"2026-08-12T00:00:00.000+05:30","status":"completed"},{"id":107617,"user_id":8564928,"title":"Viriliter aspernatur demo absens bestia et sint.","due_on":"2026-08-30T00:00:00.000+05:30","status":"completed"},{"id":107616,"user_id":8564924,"title":"Approbo denego aggero tabesco solutio.","due_on":"2026-08-29T00:00:00.000+05:30","status":"pending"},{"id":107615,"user_id":8564923,"title":"Clementia uberrime suscipio pecto incidunt.","due_on":"2026-08-13T00:00:00.000+05:30","status":"pending"},{"id":107614,"user_id":8564922,"title":"Dicta sufficio abduco autem validus pauper nam.","due_on":"2026-08-15T00:00:00.000+05:30","status":"completed"},{"id":107613,"user_id":8564920,"title":"Crepusculum vereor aeternus vesco depopulo bis reprehenderit tempore coma.","due_on":"2026-08-26T00:00:00.000+05:30","status":"completed"},{"id":107612,"user_id":8564917,"title":"Ipsa sequi vergo ventosus adimpleo.","due_on":"2026-08-28T00:00:00.000+05:30","status":"pending"},{"id":107611,"user_id":8564916,"title":"Ultra curvus vergo cohibeo rerum sublime.","due_on":"2026-08-16T00:00:00.000+05:30","status":"pending"},{"id":107610,"user_id":8564915,"title":"Dedico cernuus strues cuppedia calamitas textilis.","due_on":"2026-08-25T00:00:00.000+05:30","status":"pending"},{"id":107609,"user_id":8564913,"title":"Cupressus vacuus paulatim auxilium amissio ulciscor tres omnis.","due_on":"2026-08-26T00:00:00.000+05:30","status":"completed"}] 
+ </msg>
+<msg time="2026-08-04T23:38:58.060287" level="INFO">${resp} = &lt;Response [200]&gt;</msg>
+<var>${resp}</var>
+<arg>gorest</arg>
+<arg>/todos</arg>
+<arg>headers=${HEADERS}</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-08-04T23:38:57.109537" elapsed="0.950775"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>200</arg>
+<arg>${resp}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2026-08-04T23:38:58.060475" elapsed="0.000205"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-08-04T23:38:58.061296" level="INFO">${body} = [{'id': 107640, 'user_id': 8564972, 'title': 'Valeo vinitor summopere solvo sublime.', 'due_on': '2026-08-12T00:00:00.000+05:30', 'status': 'completed'}, {'id': 107617, 'user_id': 8564928, 'title': 'V...</msg>
+<var>${body}</var>
+<arg>__import__('json').loads("""${resp.text}""")</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-08-04T23:38:58.060767" elapsed="0.000552"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-08-04T23:38:58.061826" level="INFO">${length} = 10</msg>
+<var>${length}</var>
+<arg>len(__import__('json').loads("""${resp.text}"""))</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-08-04T23:38:58.061404" elapsed="0.000443"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-08-04T23:38:58.062022" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${length}</arg>
+<arg>10</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-08-04T23:38:58.061924" elapsed="0.000140"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-08-04T23:38:58.062598" level="INFO">${first_todo} = {'id': 107640, 'user_id': 8564972, 'title': 'Valeo vinitor summopere solvo sublime.', 'due_on': '2026-08-12T00:00:00.000+05:30', 'status': 'completed'}</msg>
+<var>${first_todo}</var>
+<arg>__import__('json').loads("""${resp.text}""")[0]</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-08-04T23:38:58.062137" elapsed="0.000482"/>
+</kw>
+<kw name="Should Not Be Empty" owner="BuiltIn">
+<msg time="2026-08-04T23:38:58.063003" level="INFO">Length is 38.</msg>
+<arg>${first_todo['title']}</arg>
+<doc>Verifies that the given item is not empty.</doc>
+<status status="PASS" start="2026-08-04T23:38:58.062702" elapsed="0.000336"/>
+</kw>
+<kw name="Should Be True" owner="BuiltIn">
+<arg>${first_todo['user_id']} &gt; 0</arg>
+<doc>Fails if the given condition is not true.</doc>
+<status status="PASS" start="2026-08-04T23:38:58.063114" elapsed="0.000351"/>
+</kw>
+<kw name="Should Not Be Empty" owner="BuiltIn">
+<msg time="2026-08-04T23:38:58.063821" level="INFO">Length is 9.</msg>
+<arg>${first_todo['status']}</arg>
+<doc>Verifies that the given item is not empty.</doc>
+<status status="PASS" start="2026-08-04T23:38:58.063542" elapsed="0.000314"/>
+</kw>
+<status status="PASS" start="2026-08-04T23:38:57.109311" elapsed="0.954634"/>
+</test>
+<doc>API tests for the /todos endpoint</doc>
+<status status="PASS" start="2026-08-04T23:38:57.106082" elapsed="0.958120"/>
+</suite>
+<suite id="s1-s3" name="Users Api" source="/home/runner/work/robot-framework-demo/robot-framework-demo/tests/users_api.robot">
+<kw name="Initialize Session" owner="common" type="SETUP">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-08-04T23:38:58.068276" level="INFO">${headers} = {'Authorization': 'Bearer 17f269f9d685aa14cb4dc8d5725c77b266935c5874c598986bda3d7fbe1a51fe'}</msg>
+<var>${headers}</var>
+<arg>Authorization=Bearer ${ACCESS_TOKEN}</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-08-04T23:38:58.068022" elapsed="0.000278"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2026-08-04T23:38:58.068549" level="INFO">Creating Session using : alias=gorest, url=https://gorest.co.in/public/v2, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>gorest</arg>
+<arg>${BASE_URL}</arg>
+<arg>disable_warnings=1</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-08-04T23:38:58.068392" elapsed="0.000308"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-08-04T23:38:58.068924" level="INFO">${HEADERS} = {'Authorization': 'Bearer 17f269f9d685aa14cb4dc8d5725c77b266935c5874c598986bda3d7fbe1a51fe'}</msg>
+<arg>${HEADERS}</arg>
+<arg>${headers}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-08-04T23:38:58.068791" elapsed="0.000161"/>
+</kw>
+<status status="PASS" start="2026-08-04T23:38:58.067809" elapsed="0.001184"/>
+</kw>
+<test id="s1-s3-t1" name="GET users list" line="13">
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-08-04T23:38:59.016225" level="INFO">GET Request : url=https://gorest.co.in/public/v2/users 
+ path_url=/public/v2/users 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer 17f269f9d685aa14cb4dc8d5725c77b266935c5874c598986bda3d7fbe1a51fe'} 
+ body=None 
+ </msg>
+<msg time="2026-08-04T23:38:59.016353" level="INFO">GET Response : url=https://gorest.co.in/public/v2/users 
+ status=200, reason=OK 
+ headers={'Date': 'Tue, 04 Aug 2026 23:38:59 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Cache-Control': 'max-age=0, private, must-revalidate', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-hqdYfBSTr+8nSEZ9AuZ8VQ=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'etag': 'W/"c1e6b0547f9f7aa30a4eeffbf024efab"', 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-links-current': 'https://gorest.co.in/public/v2/users?page=1', 'x-links-next': 'https://gorest.co.in/public/v2/users?page=2', 'x-links-previous': '', 'x-pagination-limit': '10', 'x-pagination-page': '1', 'x-pagination-pages': '299', 'x-pagination-total': '2986', 'x-permitted-cross-domain-policies': 'none', 'x-ratelimit-limit': '300', 'x-ratelimit-remaining': '299', 'x-ratelimit-reset': '0', 'x-request-id': '01ec4873-cbb0-4db7-b41f-990fc6d02788', 'x-runtime': '0.039747', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=gL24E%2Fv8SzDjad0KitKlynaLR1hsVxBOrrbK%2BOv5ozyKHUO2uc8K0SOQIzO6GYXUtoZ7J36eMIL59LEzYfwhTLjLhdhwJxLfJsV6rWQqvSERL2%2BulcpcJX5pd1DK%2Fmk%3D"}]}', 'Content-Encoding': 'gzip', 'Server': 'cloudflare', 'CF-RAY': 'a26166112b164e62-IAD', 'alt-svc': 'h3=":443"; ma=86400'} 
+ body=[{"id":8567750,"name":"Robot yjUdRlnQ","email":"robot.yjUdRlnQ@example.com","gender":"male","status":"active"},{"id":8567749,"name":"Robot hxcgdpgg","email":"robot.hxcgdpgg@example.com","gender":"male","status":"active"},{"id":8567748,"name":"Robot YubJnMEm","email":"robot.YubJnMEm@example.com","gender":"male","status":"active"},{"id":8567747,"name":"Robot bPUUumuZ","email":"robot.bPUUumuZ@example.com","gender":"male","status":"active"},{"id":8567746,"name":"Robot aeMTGxSp","email":"robot.aeMTGxSp@example.com","gender":"male","status":"active"},{"id":8567739,"name":"Robot LOoiPooW","email":"robot.LOoiPooW@example.com","gender":"male","status":"active"},{"id":8567738,"name":"Robot ZetFCvug","email":"robot.ZetFCvug@example.com","gender":"male","status":"active"},{"id":8567737,"name":"Robot ZOBLThHv","email":"robot.ZOBLThHv@example.com","gender":"male","status":"active"},{"id":8567736,"name":"Robot elNQBFtL","email":"robot.elNQBFtL@example.com","gender":"male","status":"active"},{"id":8567735,"name":"Robot fWFFBYdI","email":"robot.fWFFBYdI@example.com","gender":"male","status":"active"}] 
+ </msg>
+<msg time="2026-08-04T23:38:59.016535" level="INFO">${resp} = &lt;Response [200]&gt;</msg>
+<var>${resp}</var>
+<arg>gorest</arg>
+<arg>/users</arg>
+<arg>headers=${HEADERS}</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-08-04T23:38:58.069250" elapsed="0.947309"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>200</arg>
+<arg>${resp}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2026-08-04T23:38:59.016716" elapsed="0.000194"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-08-04T23:38:59.017488" level="INFO">${body} = [{'id': 8567750, 'name': 'Robot yjUdRlnQ', 'email': 'robot.yjUdRlnQ@example.com', 'gender': 'male', 'status': 'active'}, {'id': 8567749, 'name': 'Robot hxcgdpgg', 'email': 'robot.hxcgdpgg@example.com'...</msg>
+<var>${body}</var>
+<arg>${resp.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-08-04T23:38:59.016994" elapsed="0.000516"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-08-04T23:38:59.018004" level="INFO">${length} = 10</msg>
+<var>${length}</var>
+<arg>len(${body})</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-08-04T23:38:59.017597" elapsed="0.000428"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-08-04T23:38:59.018212" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${length}</arg>
+<arg>10</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-08-04T23:38:59.018112" elapsed="0.000156"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-08-04T23:38:59.018744" level="INFO">${first_user} = {'id': 8567750, 'name': 'Robot yjUdRlnQ', 'email': 'robot.yjUdRlnQ@example.com', 'gender': 'male', 'status': 'active'}</msg>
+<var>${first_user}</var>
+<arg>${body[0]}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-08-04T23:38:59.018342" elapsed="0.000422"/>
+</kw>
+<kw name="Should Not Be Empty" owner="BuiltIn">
+<msg time="2026-08-04T23:38:59.019151" level="INFO">Length is 14.</msg>
+<arg>${first_user['name']}</arg>
+<doc>Verifies that the given item is not empty.</doc>
+<status status="PASS" start="2026-08-04T23:38:59.018838" elapsed="0.000349"/>
+</kw>
+<kw name="Should Not Be Empty" owner="BuiltIn">
+<msg time="2026-08-04T23:38:59.019579" level="INFO">Length is 26.</msg>
+<arg>${first_user['email']}</arg>
+<doc>Verifies that the given item is not empty.</doc>
+<status status="PASS" start="2026-08-04T23:38:59.019275" elapsed="0.000334"/>
+</kw>
+<kw name="Should Not Be Empty" owner="BuiltIn">
+<msg time="2026-08-04T23:38:59.019973" level="INFO">Length is 4.</msg>
+<arg>${first_user['gender']}</arg>
+<doc>Verifies that the given item is not empty.</doc>
+<status status="PASS" start="2026-08-04T23:38:59.019679" elapsed="0.000324"/>
+</kw>
+<kw name="Should Not Be Empty" owner="BuiltIn">
+<msg time="2026-08-04T23:38:59.020380" level="INFO">Length is 6.</msg>
+<arg>${first_user['status']}</arg>
+<doc>Verifies that the given item is not empty.</doc>
+<status status="PASS" start="2026-08-04T23:38:59.020069" elapsed="0.000343"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-08-04T23:38:59.020862" level="INFO">${INITIAL_USER_ID} = 8567750</msg>
+<arg>${INITIAL_USER_ID}</arg>
+<arg>${first_user['id']}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-08-04T23:38:59.020498" elapsed="0.000395"/>
+</kw>
+<status status="PASS" start="2026-08-04T23:38:58.069027" elapsed="0.951944"/>
+</test>
+<test id="s1-s3-t2" name="GET users by id" line="26">
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-08-04T23:38:59.357390" level="INFO">GET Request : url=https://gorest.co.in/public/v2/users/8567750 
+ path_url=/public/v2/users/8567750 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer 17f269f9d685aa14cb4dc8d5725c77b266935c5874c598986bda3d7fbe1a51fe'} 
+ body=None 
+ </msg>
+<msg time="2026-08-04T23:38:59.357498" level="INFO">GET Response : url=https://gorest.co.in/public/v2/users/8567750 
+ status=200, reason=OK 
+ headers={'Date': 'Tue, 04 Aug 2026 23:38:59 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Cache-Control': 'max-age=0, private, must-revalidate', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-MWE/0zugHKdj31PhnVCNrg=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'etag': 'W/"3db48c2d498be950f4c93cfbcab77d5f"', 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-ratelimit-limit': '300', 'x-ratelimit-remaining': '299', 'x-ratelimit-reset': '0', 'x-request-id': 'd0899ba8-3392-472f-80c8-c8f4c06784ac', 'x-runtime': '0.028992', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=8LNUFHTxCXRocnoSLptgq2R%2FymaFvEhFb8FeHJ%2BFFZbrtYWi5ulLqyYJp1oQetZr0HiEUNQ5Epq4Kj2BjzyjJMnZ5jzrZgrxiupHT8xwGVu8C41U68vuAB4o5zcBF04%3D"}]}', 'Content-Encoding': 'gzip', 'Server': 'cloudflare', 'CF-RAY': 'a2616616e9ae4e62-IAD', 'alt-svc': 'h3=":443"; ma=86400'} 
+ body={"id":8567750,"name":"Robot yjUdRlnQ","email":"robot.yjUdRlnQ@example.com","gender":"male","status":"active"} 
+ </msg>
+<msg time="2026-08-04T23:38:59.357625" level="INFO">${resp} = &lt;Response [200]&gt;</msg>
+<var>${resp}</var>
+<arg>gorest</arg>
+<arg>/users/${INITIAL_USER_ID}</arg>
+<arg>headers=${HEADERS}</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-08-04T23:38:59.021457" elapsed="0.336191"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>200</arg>
+<arg>${resp}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2026-08-04T23:38:59.357800" elapsed="0.000191"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-08-04T23:38:59.358531" level="INFO">${user} = {'id': 8567750, 'name': 'Robot yjUdRlnQ', 'email': 'robot.yjUdRlnQ@example.com', 'gender': 'male', 'status': 'active'}</msg>
+<var>${user}</var>
+<arg>${resp.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-08-04T23:38:59.358074" elapsed="0.000478"/>
+</kw>
+<kw name="Should Not Be Empty" owner="BuiltIn">
+<msg time="2026-08-04T23:38:59.358957" level="INFO">Length is 14.</msg>
+<arg>${user['name']}</arg>
+<doc>Verifies that the given item is not empty.</doc>
+<status status="PASS" start="2026-08-04T23:38:59.358632" elapsed="0.000358"/>
+</kw>
+<kw name="Should Not Be Empty" owner="BuiltIn">
+<msg time="2026-08-04T23:38:59.359388" level="INFO">Length is 26.</msg>
+<arg>${user['email']}</arg>
+<doc>Verifies that the given item is not empty.</doc>
+<status status="PASS" start="2026-08-04T23:38:59.359060" elapsed="0.000358"/>
+</kw>
+<kw name="Should Not Be Empty" owner="BuiltIn">
+<msg time="2026-08-04T23:38:59.359789" level="INFO">Length is 4.</msg>
+<arg>${user['gender']}</arg>
+<doc>Verifies that the given item is not empty.</doc>
+<status status="PASS" start="2026-08-04T23:38:59.359487" elapsed="0.000332"/>
+</kw>
+<kw name="Should Not Be Empty" owner="BuiltIn">
+<msg time="2026-08-04T23:38:59.360260" level="INFO">Length is 6.</msg>
+<arg>${user['status']}</arg>
+<doc>Verifies that the given item is not empty.</doc>
+<status status="PASS" start="2026-08-04T23:38:59.359938" elapsed="0.000354"/>
+</kw>
+<status status="PASS" start="2026-08-04T23:38:59.021136" elapsed="0.339236"/>
+</test>
+<test id="s1-s3-t3" name="GET users invalid id" line="35">
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2026-08-04T23:38:59.694571" level="INFO">GET Request : url=https://gorest.co.in/public/v2/users/abc123 
+ path_url=/public/v2/users/abc123 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer 17f269f9d685aa14cb4dc8d5725c77b266935c5874c598986bda3d7fbe1a51fe'} 
+ body=None 
+ </msg>
+<msg time="2026-08-04T23:38:59.694676" level="INFO">GET Response : url=https://gorest.co.in/public/v2/users/abc123 
+ status=404, reason=Not Found 
+ headers={'Date': 'Tue, 04 Aug 2026 23:38:59 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '32', 'Connection': 'keep-alive', 'Cache-Control': 'no-cache', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-2zJ+FnmefwJGaHqh+tciug=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-ratelimit-limit': '300', 'x-ratelimit-remaining': '299', 'x-ratelimit-reset': '0', 'x-request-id': '13a031ef-42d9-487c-badb-894e01e0277f', 'x-runtime': '0.029247', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=CCv0xdsmWTexDiUOz1vdUEyVQOVKYr0WbnJdHN4OPGu1h4RlizpAmqaXT6tRQhzksKuumUxw4WtLe6TBAWRXkTfW1nFVZmCVWju0i61ma5M8EaBt28h7CQIbij974qQ%3D"}]}', 'Server': 'cloudflare', 'CF-RAY': 'a26166190f6c4e62-IAD', 'alt-svc': 'h3=":443"; ma=86400'} 
+ body={"message":"Resource not found"} 
+ </msg>
+<msg time="2026-08-04T23:38:59.694797" level="INFO">${resp} = &lt;Response [404]&gt;</msg>
+<var>${resp}</var>
+<arg>gorest</arg>
+<arg>/users/abc123</arg>
+<arg>headers=${HEADERS}</arg>
+<arg>expected_status=404</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-08-04T23:38:59.360845" elapsed="0.333976"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>404</arg>
+<arg>${resp}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2026-08-04T23:38:59.694977" elapsed="0.000204"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${resp.json()['message']}</arg>
+<arg>Resource not found</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-08-04T23:38:59.695287" elapsed="0.000438"/>
+</kw>
+<status status="PASS" start="2026-08-04T23:38:59.360533" elapsed="0.335286"/>
+</test>
+<test id="s1-s3-t4" name="POST users" line="40">
+<kw name="Generate Random String" owner="String">
+<msg time="2026-08-04T23:38:59.696522" level="INFO">${random_suffix} = IyImcqpY</msg>
+<var>${random_suffix}</var>
+<arg>8</arg>
+<arg>[LETTERS]</arg>
+<doc>Generates a string with a desired ``length`` from the given ``chars``.</doc>
+<status status="PASS" start="2026-08-04T23:38:59.696326" elapsed="0.000218"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-08-04T23:38:59.696739" level="INFO">${new_name} = Robot IyImcqpY</msg>
+<var>${new_name}</var>
+<arg>Robot ${random_suffix}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-08-04T23:38:59.696629" elapsed="0.000127"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-08-04T23:38:59.696916" level="INFO">${new_email} = robot.IyImcqpY@example.com</msg>
+<var>${new_email}</var>
+<arg>robot.${random_suffix}@example.com</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-08-04T23:38:59.696823" elapsed="0.000108"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-08-04T23:38:59.697128" level="INFO">${NEW_NAME} = Robot IyImcqpY</msg>
+<arg>${NEW_NAME}</arg>
+<arg>${new_name}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-08-04T23:38:59.697011" elapsed="0.000142"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-08-04T23:38:59.697364" level="INFO">${NEW_EMAIL} = robot.IyImcqpY@example.com</msg>
+<arg>${NEW_EMAIL}</arg>
+<arg>${new_email}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-08-04T23:38:59.697223" elapsed="0.000167"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-08-04T23:38:59.697661" level="INFO">${payload} = {'name': 'Robot IyImcqpY', 'email': 'robot.IyImcqpY@example.com', 'gender': 'male', 'status': 'active'}</msg>
+<var>${payload}</var>
+<arg>name=${new_name}</arg>
+<arg>email=${new_email}</arg>
+<arg>gender=male</arg>
+<arg>status=active</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-08-04T23:38:59.697463" elapsed="0.000215"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2026-08-04T23:39:00.053211" level="INFO">POST Request : url=https://gorest.co.in/public/v2/users 
+ path_url=/public/v2/users 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer 17f269f9d685aa14cb4dc8d5725c77b266935c5874c598986bda3d7fbe1a51fe', 'Content-Length': '103', 'Content-Type': 'application/json'} 
+ body=b'{"name": "Robot IyImcqpY", "email": "robot.IyImcqpY@example.com", "gender": "male", "status": "active"}' 
+ </msg>
+<msg time="2026-08-04T23:39:00.053367" level="INFO">POST Response : url=https://gorest.co.in/public/v2/users 
+ status=201, reason=Created 
+ headers={'Date': 'Tue, 04 Aug 2026 23:39:00 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '109', 'Connection': 'keep-alive', 'Cache-Control': 'max-age=0, private, must-revalidate', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-nU5Rzo7Enj156xNpA/6QNw=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'etag': 'W/"6f7e4bd4d20dbf4bde1c318fed9c282c"', 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'location': 'https://gorest.co.in/public/v2/users/8568096', 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-ratelimit-limit': '300', 'x-ratelimit-remaining': '299', 'x-ratelimit-reset': '0', 'x-request-id': 'c9e010e2-d8ee-4efe-a38c-a08c440b18b9', 'x-runtime': '0.052483', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=1IdzBJsEPLI2hyy%2F5FwSkTvU2e2JUeE52MZtNpPWbzO7eqdr8ehH33Ce%2Bq%2BQ9pUUxJuFa0YOzHWLBrNLGdkLNPcUYzl6fdKpmoQEhVPcTB55ptEuUhggcDQXzbDrIJU%3D"}]}', 'Server': 'cloudflare', 'CF-RAY': 'a261661b2c684e62-IAD', 'alt-svc': 'h3=":443"; ma=86400'} 
+ body={"id":8568096,"name":"Robot IyImcqpY","email":"robot.IyImcqpY@example.com","gender":"male","status":"active"} 
+ </msg>
+<msg time="2026-08-04T23:39:00.053543" level="INFO">${resp} = &lt;Response [201]&gt;</msg>
+<var>${resp}</var>
+<arg>gorest</arg>
+<arg>/users</arg>
+<arg>headers=${HEADERS}</arg>
+<arg>json=${payload}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-08-04T23:38:59.697752" elapsed="0.355814"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>201</arg>
+<arg>${resp}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2026-08-04T23:39:00.053723" elapsed="0.000192"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-08-04T23:39:00.054471" level="INFO">${created_user} = {'id': 8568096, 'name': 'Robot IyImcqpY', 'email': 'robot.IyImcqpY@example.com', 'gender': 'male', 'status': 'active'}</msg>
+<var>${created_user}</var>
+<arg>${resp.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-08-04T23:39:00.054001" elapsed="0.000492"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${created_user['name']}</arg>
+<arg>${new_name}</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-08-04T23:39:00.054579" elapsed="0.000377"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${created_user['email']}</arg>
+<arg>${new_email}</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-08-04T23:39:00.055036" elapsed="0.000364"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${created_user['gender']}</arg>
+<arg>male</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-08-04T23:39:00.055482" elapsed="0.000318"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${created_user['status']}</arg>
+<arg>active</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-08-04T23:39:00.055875" elapsed="0.000307"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2026-08-04T23:39:00.056681" level="INFO">${CREATED_USER_ID} = 8568096</msg>
+<arg>${CREATED_USER_ID}</arg>
+<arg>${created_user['id']}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2026-08-04T23:39:00.056282" elapsed="0.000432"/>
+</kw>
+<status status="PASS" start="2026-08-04T23:38:59.695993" elapsed="0.360799"/>
+</test>
+<test id="s1-s3-t5" name="POST users blank name" line="56">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-08-04T23:39:00.057493" level="INFO">${payload} = {'email': 'robot.blank@example.com', 'gender': 'male', 'status': 'active'}</msg>
+<var>${payload}</var>
+<arg>email=robot.blank@example.com</arg>
+<arg>gender=male</arg>
+<arg>status=active</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-08-04T23:39:00.057298" elapsed="0.000221"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2026-08-04T23:39:00.399600" level="INFO">POST Request : url=https://gorest.co.in/public/v2/users 
+ path_url=/public/v2/users 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer 17f269f9d685aa14cb4dc8d5725c77b266935c5874c598986bda3d7fbe1a51fe', 'Content-Length': '74', 'Content-Type': 'application/json'} 
+ body=b'{"email": "robot.blank@example.com", "gender": "male", "status": "active"}' 
+ </msg>
+<msg time="2026-08-04T23:39:00.399704" level="INFO">POST Response : url=https://gorest.co.in/public/v2/users 
+ status=422, reason=Unprocessable Entity 
+ headers={'Date': 'Tue, 04 Aug 2026 23:39:00 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '45', 'Connection': 'keep-alive', 'Cache-Control': 'no-cache', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-C1B8zSJPTGnv+XxjreFECg=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-ratelimit-limit': '300', 'x-ratelimit-remaining': '299', 'x-ratelimit-reset': '0', 'x-request-id': 'e034ee78-72e7-4a76-bd55-5787ef3ae1cb', 'x-runtime': '0.037785', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=ZviANN1OE%2FKpZlVFyjQ29nX2wDsjT4EIblfUqy6GTn3T0vJubJXkjx%2B7m1Z8o8REDvPy%2FHAyKzOm1l0m5gvI6gqnSaYbrUcB64B26FSbniLh8IcOxkPZzHPtNiXYmkw%3D"}]}', 'Server': 'cloudflare', 'CF-RAY': 'a261661d6a114e62-IAD', 'alt-svc': 'h3=":443"; ma=86400'} 
+ body=[{"field":"name","message":"can't be blank"}] 
+ </msg>
+<msg time="2026-08-04T23:39:00.399825" level="INFO">${resp} = &lt;Response [422]&gt;</msg>
+<var>${resp}</var>
+<arg>gorest</arg>
+<arg>/users</arg>
+<arg>headers=${HEADERS}</arg>
+<arg>json=${payload}</arg>
+<arg>expected_status=422</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-08-04T23:39:00.057625" elapsed="0.342222"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>422</arg>
+<arg>${resp}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2026-08-04T23:39:00.400005" elapsed="0.000202"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-08-04T23:39:00.400765" level="INFO">${errors} = [{'field': 'name', 'message': "can't be blank"}]</msg>
+<var>${errors}</var>
+<arg>${resp.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-08-04T23:39:00.400310" elapsed="0.000477"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-08-04T23:39:00.401281" level="INFO">${first_error} = {'field': 'name', 'message': "can't be blank"}</msg>
+<var>${first_error}</var>
+<arg>${errors[0]}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-08-04T23:39:00.400868" elapsed="0.000434"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${first_error['field']}</arg>
+<arg>name</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-08-04T23:39:00.401384" elapsed="0.000339"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${first_error['message']}</arg>
+<arg>can't be blank</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-08-04T23:39:00.401803" elapsed="0.000316"/>
+</kw>
+<status status="PASS" start="2026-08-04T23:39:00.056957" elapsed="0.345246"/>
+</test>
+<test id="s1-s3-t6" name="POST users blank email" line="65">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-08-04T23:39:00.402872" level="INFO">${payload} = {'name': 'Robot Blank Email', 'gender': 'male', 'status': 'active'}</msg>
+<var>${payload}</var>
+<arg>name=Robot Blank Email</arg>
+<arg>gender=male</arg>
+<arg>status=active</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-08-04T23:39:00.402711" elapsed="0.000181"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2026-08-04T23:39:00.756503" level="INFO">POST Request : url=https://gorest.co.in/public/v2/users 
+ path_url=/public/v2/users 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer 17f269f9d685aa14cb4dc8d5725c77b266935c5874c598986bda3d7fbe1a51fe', 'Content-Length': '67', 'Content-Type': 'application/json'} 
+ body=b'{"name": "Robot Blank Email", "gender": "male", "status": "active"}' 
+ </msg>
+<msg time="2026-08-04T23:39:00.756662" level="INFO">POST Response : url=https://gorest.co.in/public/v2/users 
+ status=422, reason=Unprocessable Entity 
+ headers={'Date': 'Tue, 04 Aug 2026 23:39:00 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '46', 'Connection': 'keep-alive', 'Cache-Control': 'no-cache', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-XoPX7+raMCpkf6vtOOUSdA=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-ratelimit-limit': '300', 'x-ratelimit-remaining': '299', 'x-ratelimit-reset': '0', 'x-request-id': 'fb2101bf-a7c2-4db7-88af-d6f1739be027', 'x-runtime': '0.045761', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=sEq0RTw3Ks5SJZrOl7FTU9Uu1zs75IAYYFheb3BwMUnYiRB3OrwvXDK6GaYeJwTPS3Gt%2B0QdUXFaCL5dacO7%2FHba%2BV2zS45xGe%2BNJlTEToe%2F2bVdFPWprhhDRlEwqiI%3D"}]}', 'Server': 'cloudflare', 'CF-RAY': 'a261661f8fdb4e62-IAD', 'alt-svc': 'h3=":443"; ma=86400'} 
+ body=[{"field":"email","message":"can't be blank"}] 
+ </msg>
+<msg time="2026-08-04T23:39:00.756786" level="INFO">${resp} = &lt;Response [422]&gt;</msg>
+<var>${resp}</var>
+<arg>gorest</arg>
+<arg>/users</arg>
+<arg>headers=${HEADERS}</arg>
+<arg>json=${payload}</arg>
+<arg>expected_status=422</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-08-04T23:39:00.402970" elapsed="0.353839"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>422</arg>
+<arg>${resp}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2026-08-04T23:39:00.756966" elapsed="0.000205"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-08-04T23:39:00.757723" level="INFO">${errors} = [{'field': 'email', 'message': "can't be blank"}]</msg>
+<var>${errors}</var>
+<arg>${resp.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-08-04T23:39:00.757273" elapsed="0.000471"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-08-04T23:39:00.758216" level="INFO">${first_error} = {'field': 'email', 'message': "can't be blank"}</msg>
+<var>${first_error}</var>
+<arg>${errors[0]}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-08-04T23:39:00.757825" elapsed="0.000426"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${first_error['field']}</arg>
+<arg>email</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-08-04T23:39:00.758343" elapsed="0.000346"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${first_error['message']}</arg>
+<arg>can't be blank</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-08-04T23:39:00.758769" elapsed="0.000326"/>
+</kw>
+<status status="PASS" start="2026-08-04T23:39:00.402391" elapsed="0.356789"/>
+</test>
+<test id="s1-s3-t7" name="PUT users" line="74">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-08-04T23:39:00.759899" level="INFO">${payload} = {'name': 'Robot IyImcqpY', 'email': 'robot.IyImcqpY@example.com', 'gender': 'female', 'status': 'inactive'}</msg>
+<var>${payload}</var>
+<arg>name=${NEW_NAME}</arg>
+<arg>email=${NEW_EMAIL}</arg>
+<arg>gender=female</arg>
+<arg>status=inactive</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-08-04T23:39:00.759680" elapsed="0.000240"/>
+</kw>
+<kw name="PUT On Session" owner="RequestsLibrary">
+<msg time="2026-08-04T23:39:01.108635" level="INFO">PUT Request : url=https://gorest.co.in/public/v2/users/8568096 
+ path_url=/public/v2/users/8568096 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer 17f269f9d685aa14cb4dc8d5725c77b266935c5874c598986bda3d7fbe1a51fe', 'Content-Length': '107', 'Content-Type': 'application/json'} 
+ body=b'{"name": "Robot IyImcqpY", "email": "robot.IyImcqpY@example.com", "gender": "female", "status": "inactive"}' 
+ </msg>
+<msg time="2026-08-04T23:39:01.108742" level="INFO">PUT Response : url=https://gorest.co.in/public/v2/users/8568096 
+ status=200, reason=OK 
+ headers={'Date': 'Tue, 04 Aug 2026 23:39:01 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Cache-Control': 'max-age=0, private, must-revalidate', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-OGbMvkI4vrRGXI8DSlJiGQ=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'etag': 'W/"c09af72baddbe75443f0e39d90a61f43"', 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-ratelimit-limit': '300', 'x-ratelimit-remaining': '299', 'x-ratelimit-reset': '0', 'x-request-id': 'b350d72b-d84a-4d8e-b00f-198439649bae', 'x-runtime': '0.043190', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=FEXO0tSMVu24LgSC3bZNdUWGjr4WvoyXzcWxdPREom6Px%2BsbOFo%2F66MImdLXuKGsohczrZxqPUk0zUX160zQV3Est4N1D3FLfRBYh1tT32%2BB%2FHVgt5pZNyh5k3KbNfE%3D"}]}', 'Content-Encoding': 'gzip', 'Server': 'cloudflare', 'CF-RAY': 'a2616621cdc64e62-IAD', 'alt-svc': 'h3=":443"; ma=86400'} 
+ body={"id":8568096,"name":"Robot IyImcqpY","email":"robot.IyImcqpY@example.com","gender":"female","status":"inactive"} 
+ </msg>
+<msg time="2026-08-04T23:39:01.108860" level="INFO">${resp} = &lt;Response [200]&gt;</msg>
+<var>${resp}</var>
+<arg>gorest</arg>
+<arg>/users/${CREATED_USER_ID}</arg>
+<arg>headers=${HEADERS}</arg>
+<arg>json=${payload}</arg>
+<doc>Sends a PUT request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-08-04T23:39:00.760002" elapsed="0.348880"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>200</arg>
+<arg>${resp}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2026-08-04T23:39:01.109041" elapsed="0.000212"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-08-04T23:39:01.109795" level="INFO">${updated_user} = {'id': 8568096, 'name': 'Robot IyImcqpY', 'email': 'robot.IyImcqpY@example.com', 'gender': 'female', 'status': 'inactive'}</msg>
+<var>${updated_user}</var>
+<arg>${resp.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-08-04T23:39:01.109343" elapsed="0.000474"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<arg>${updated_user['id']}</arg>
+<arg>${CREATED_USER_ID}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-08-04T23:39:01.109949" elapsed="0.000413"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${updated_user['gender']}</arg>
+<arg>female</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-08-04T23:39:01.110448" elapsed="0.000343"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${updated_user['status']}</arg>
+<arg>inactive</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-08-04T23:39:01.110871" elapsed="0.000318"/>
+</kw>
+<status status="PASS" start="2026-08-04T23:39:00.759385" elapsed="0.351906"/>
+</test>
+<test id="s1-s3-t8" name="PATCH users" line="83">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-08-04T23:39:01.111917" level="INFO">${payload} = {'gender': 'male', 'status': 'active'}</msg>
+<var>${payload}</var>
+<arg>gender=male</arg>
+<arg>status=active</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2026-08-04T23:39:01.111755" elapsed="0.000184"/>
+</kw>
+<kw name="PATCH On Session" owner="RequestsLibrary">
+<msg time="2026-08-04T23:39:01.456865" level="INFO">PATCH Request : url=https://gorest.co.in/public/v2/users/8568096 
+ path_url=/public/v2/users/8568096 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer 17f269f9d685aa14cb4dc8d5725c77b266935c5874c598986bda3d7fbe1a51fe', 'Content-Length': '38', 'Content-Type': 'application/json'} 
+ body=b'{"gender": "male", "status": "active"}' 
+ </msg>
+<msg time="2026-08-04T23:39:01.456970" level="INFO">PATCH Response : url=https://gorest.co.in/public/v2/users/8568096 
+ status=200, reason=OK 
+ headers={'Date': 'Tue, 04 Aug 2026 23:39:01 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Cache-Control': 'max-age=0, private, must-revalidate', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-QHyZO8Xd8/mvtw1IIA2aeQ=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'etag': 'W/"6f7e4bd4d20dbf4bde1c318fed9c282c"', 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-ratelimit-limit': '300', 'x-ratelimit-remaining': '299', 'x-ratelimit-reset': '0', 'x-request-id': '67e26565-a850-4aa7-bf1f-3e5e3882f6f0', 'x-runtime': '0.039186', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=tVS6yWbrxsHX%2BW%2FGZXnuweVUUZ8V4Z%2F5uF9nPPPlqJTda16D8BMVU4Uqhyx5w747RsoSUKBACVuJZTfBOGYqVH%2Fz2RSH%2Bmo9xf%2Fygl0zj20uzoirnCE1N9Yb2iBxEL0%3D"}]}', 'Content-Encoding': 'gzip', 'Server': 'cloudflare', 'CF-RAY': 'a2616623fb594e62-IAD', 'alt-svc': 'h3=":443"; ma=86400'} 
+ body={"id":8568096,"name":"Robot IyImcqpY","email":"robot.IyImcqpY@example.com","gender":"male","status":"active"} 
+ </msg>
+<msg time="2026-08-04T23:39:01.457087" level="INFO">${resp} = &lt;Response [200]&gt;</msg>
+<var>${resp}</var>
+<arg>gorest</arg>
+<arg>/users/${CREATED_USER_ID}</arg>
+<arg>headers=${HEADERS}</arg>
+<arg>json=${payload}</arg>
+<doc>Sends a PATCH request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-08-04T23:39:01.112017" elapsed="0.345093"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>200</arg>
+<arg>${resp}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2026-08-04T23:39:01.457286" elapsed="0.000203"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-08-04T23:39:01.458016" level="INFO">${updated_user} = {'id': 8568096, 'name': 'Robot IyImcqpY', 'email': 'robot.IyImcqpY@example.com', 'gender': 'male', 'status': 'active'}</msg>
+<var>${updated_user}</var>
+<arg>${resp.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2026-08-04T23:39:01.457576" elapsed="0.000462"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<arg>${updated_user['id']}</arg>
+<arg>${CREATED_USER_ID}</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-08-04T23:39:01.458119" elapsed="0.000440"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${updated_user['gender']}</arg>
+<arg>male</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-08-04T23:39:01.458648" elapsed="0.000343"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${updated_user['status']}</arg>
+<arg>active</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2026-08-04T23:39:01.459072" elapsed="0.000337"/>
+</kw>
+<status status="PASS" start="2026-08-04T23:39:01.111483" elapsed="0.348012"/>
+</test>
+<test id="s1-s3-t9" name="DELETE users" line="92">
+<kw name="DELETE On Session" owner="RequestsLibrary">
+<msg time="2026-08-04T23:39:01.817504" level="INFO">DELETE Request : url=https://gorest.co.in/public/v2/users/8568096 
+ path_url=/public/v2/users/8568096 
+ headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer 17f269f9d685aa14cb4dc8d5725c77b266935c5874c598986bda3d7fbe1a51fe', 'Content-Length': '0'} 
+ body=None 
+ </msg>
+<msg time="2026-08-04T23:39:01.817603" level="INFO">DELETE Response : url=https://gorest.co.in/public/v2/users/8568096 
+ status=204, reason=No Content 
+ headers={'Date': 'Tue, 04 Aug 2026 23:39:01 GMT', 'Connection': 'keep-alive', 'Cache-Control': 'no-cache', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-69nbcBjQQfQUhLSnfweI4w=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-ratelimit-limit': '300', 'x-ratelimit-remaining': '299', 'x-ratelimit-reset': '0', 'x-request-id': 'f636be98-4589-4432-ae60-67b0adfb67d6', 'x-runtime': '0.053808', 'x-xss-protection': '0', 'cf-cache-status': 'DYNAMIC', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=aFNIp6AX%2BT%2FHuhsO0I0lQza7I%2BuFOJAo38MZf4HZnGars5S2F602wlHFqZJHTQs24vCwVCSAoQqWOya%2Bcl7Fe1kVF0kJcysW7KhviYUZcWRftbNHSeyeBsJPFYvw%2F7k%3D"}]}', 'Server': 'cloudflare', 'CF-RAY': 'a261662629184e62-IAD', 'alt-svc': 'h3=":443"; ma=86400'} 
+ body=None 
+ </msg>
+<msg time="2026-08-04T23:39:01.817773" level="INFO">${resp} = &lt;Response [204]&gt;</msg>
+<var>${resp}</var>
+<arg>gorest</arg>
+<arg>/users/${CREATED_USER_ID}</arg>
+<arg>headers=${HEADERS}</arg>
+<doc>Sends a DELETE request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-08-04T23:39:01.459933" elapsed="0.357863"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>204</arg>
+<arg>${resp}</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2026-08-04T23:39:01.817950" elapsed="0.000194"/>
+</kw>
+<kw name="Should Be Empty" owner="BuiltIn">
+<msg time="2026-08-04T23:39:01.818663" level="INFO">Length is 0.</msg>
+<arg>${resp.content}</arg>
+<doc>Verifies that the given item is empty.</doc>
+<status status="PASS" start="2026-08-04T23:39:01.818224" elapsed="0.000476"/>
+</kw>
+<status status="PASS" start="2026-08-04T23:39:01.459681" elapsed="0.359109"/>
+</test>
+<doc>API tests for the /users endpoint</doc>
+<status status="PASS" start="2026-08-04T23:38:58.064601" elapsed="3.754445"/>
+</suite>
+<status status="PASS" start="2026-08-04T23:38:56.615598" elapsed="5.203938"/>
+</suite>
+<statistics>
+<total>
+<stat pass="11" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Tests" id="s1" pass="11" fail="0" skip="0">Tests</stat>
+<stat name="Posts Api" id="s1-s1" pass="1" fail="0" skip="0">Tests.Posts Api</stat>
+<stat name="Todos Api" id="s1-s2" pass="1" fail="0" skip="0">Tests.Todos Api</stat>
+<stat name="Users Api" id="s1-s3" pass="9" fail="0" skip="0">Tests.Users Api</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

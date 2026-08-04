@@ -1,558 +1,558 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<robot generator="Robot 7.2.2 (Python 3.13.14 on linux)" generated="2026-08-03T03:50:33.976077" rpa="false" schemaversion="5">
+<robot generator="Rebot 7.2.2 (Python 3.13.14 on linux)" generated="2026-08-04T23:42:32.379946" rpa="false" schemaversion="5">
 <suite id="s1" name="Tests" source="/home/runner/work/robot-framework-demo/robot-framework-demo/tests">
 <suite id="s1-s1" name="Posts Api" source="/home/runner/work/robot-framework-demo/robot-framework-demo/tests/posts_api.robot">
 <kw name="Initialize Session" owner="common" type="SETUP">
 <kw name="Create Dictionary" owner="BuiltIn">
-<msg time="2026-08-03T03:50:34.173256" level="INFO">${headers} = {'Authorization': 'Bearer 17f269f9d685aa14cb4dc8d5725c77b266935c5874c598986bda3d7fbe1a51fe'}</msg>
+<msg time="2026-08-04T23:39:29.953432" level="INFO">${headers} = {'Authorization': 'Bearer 17f269f9d685aa14cb4dc8d5725c77b266935c5874c598986bda3d7fbe1a51fe'}</msg>
 <var>${headers}</var>
 <arg>Authorization=Bearer ${ACCESS_TOKEN}</arg>
 <doc>Creates and returns a dictionary based on the given ``items``.</doc>
-<status status="PASS" start="2026-08-03T03:50:34.172903" elapsed="0.000393"/>
+<status status="PASS" start="2026-08-04T23:39:29.953081" elapsed="0.000389"/>
 </kw>
 <kw name="Create Session" owner="RequestsLibrary">
-<msg time="2026-08-03T03:50:34.173665" level="INFO">Creating Session using : alias=gorest, url=https://gorest.co.in/public/v2, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<msg time="2026-08-04T23:39:29.953803" level="INFO">Creating Session using : alias=gorest, url=https://gorest.co.in/public/v2, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
 <arg>gorest</arg>
 <arg>${BASE_URL}</arg>
 <arg>disable_warnings=1</arg>
 <doc>Create Session: create a HTTP session to a server</doc>
-<status status="PASS" start="2026-08-03T03:50:34.173447" elapsed="0.000400"/>
+<status status="PASS" start="2026-08-04T23:39:29.953594" elapsed="0.000400"/>
 </kw>
 <kw name="Set Suite Variable" owner="BuiltIn">
-<msg time="2026-08-03T03:50:34.174161" level="INFO">${HEADERS} = {'Authorization': 'Bearer 17f269f9d685aa14cb4dc8d5725c77b266935c5874c598986bda3d7fbe1a51fe'}</msg>
+<msg time="2026-08-04T23:39:29.954274" level="INFO">${HEADERS} = {'Authorization': 'Bearer 17f269f9d685aa14cb4dc8d5725c77b266935c5874c598986bda3d7fbe1a51fe'}</msg>
 <arg>${HEADERS}</arg>
 <arg>${headers}</arg>
 <doc>Makes a variable available everywhere within the scope of the current suite.</doc>
-<status status="PASS" start="2026-08-03T03:50:34.173972" elapsed="0.000228"/>
+<status status="PASS" start="2026-08-04T23:39:29.954100" elapsed="0.000208"/>
 </kw>
-<status status="PASS" start="2026-08-03T03:50:34.172379" elapsed="0.001879"/>
+<status status="PASS" start="2026-08-04T23:39:29.952591" elapsed="0.001768"/>
 </kw>
 <test id="s1-s1-t1" name="GET posts list" line="7">
 <kw name="GET On Session" owner="RequestsLibrary">
-<msg time="2026-08-03T03:50:35.149784" level="INFO">GET Request : url=https://gorest.co.in/public/v2/posts 
+<msg time="2026-08-04T23:39:30.357457" level="INFO">GET Request : url=https://gorest.co.in/public/v2/posts 
  path_url=/public/v2/posts 
  headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer 17f269f9d685aa14cb4dc8d5725c77b266935c5874c598986bda3d7fbe1a51fe'} 
  body=None 
  </msg>
-<msg time="2026-08-03T03:50:35.149960" level="INFO">GET Response : url=https://gorest.co.in/public/v2/posts 
+<msg time="2026-08-04T23:39:30.357631" level="INFO">GET Response : url=https://gorest.co.in/public/v2/posts 
  status=200, reason=OK 
- headers={'Date': 'Mon, 03 Aug 2026 03:50:35 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Cache-Control': 'max-age=0, private, must-revalidate', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-5tym7eryffOkIB+YS8zqDg=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'etag': 'W/"1ff999cf7f1b8fae908670b5041f858b"', 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-links-current': 'https://gorest.co.in/public/v2/posts?page=1', 'x-links-next': 'https://gorest.co.in/public/v2/posts?page=2', 'x-links-previous': '', 'x-pagination-limit': '10', 'x-pagination-page': '1', 'x-pagination-pages': '301', 'x-pagination-total': '3004', 'x-permitted-cross-domain-policies': 'none', 'x-ratelimit-limit': '300', 'x-ratelimit-remaining': '299', 'x-ratelimit-reset': '0', 'x-request-id': '1e4dedc6-b2b2-45e6-b7b5-59460d98a210', 'x-runtime': '0.053039', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=JNjybzjgGQy6wv%2BE9LcnLbDetty%2FZncRN6Ew7740ICSrcd%2BMTyoSlDSJaWtjd11HI4glAg5Kz7qNTAMsb5SF1JH7d716%2FxMc0DbyPTGaryvS0jZtMpzABXz5UYI2emw%3D"}]}', 'Content-Encoding': 'gzip', 'Server': 'cloudflare', 'CF-RAY': 'a2525bdfde4810f5-ORD', 'alt-svc': 'h3=":443"; ma=86400'} 
- body=[{"id":286930,"user_id":8564973,"title":"Tutamen advoco officia tendo degenero arma calco.","body":"Rerum cunabula apparatus. Tergeo thesaurus contego. Amaritudo argumentum auxilium. Unde civitas cum. Mollitia tonsor theologus. Demitto decretum delinquo. Admitto tutis accusator. Decimus copia aegrus. Accusamus tunc vobis. Vomer conspergo spiritus. Ver beatus vinco. Aliquam carbo omnis. Doloribus velit aveho. Non coma apostolus. Stultus soluta verumtamen. Cattus teres perferendis."},{"id":286929,"user_id":8564970,"title":"Totidem solvo charisma textus angustus agnitio qui.","body":"Spargo venustas demoror. Consuasor curis voluptatem. Aiunt calamitas amissio. Antiquus voluptatem caries. Explicabo tempus patruus. Tunc agnitio vesper. Assentator creator vulgus. Rerum ipsum claudeo. Velit candidus vilicus. Vox tremo deprecator. Aequitas sed avarus."},{"id":286928,"user_id":8564969,"title":"Theca nemo verecundia quaerat sapiente autem.","body":"Absens cavus omnis. Stillicidium dolorum synagoga. Cum consuasor defetiscor. Tam conculco ventito. Absorbeo aliquam tenax. Et suscipit solum. Confido varietas peccatus. Surculus cohaero auditor. Vel textilis aegre. Clementia beatae vestrum. Coepi vulgaris nihil. Harum spes magni."},{"id":286927,"user_id":8564968,"title":"Adultus umbra debilito delibero beatus sufficio.","body":"Trepide aggero aspernatur. Clibanus auditor somniculosus. Casus cumque tristis. Patrocinor comis in. Strues voluptatem adversus. Vilitas paens tremo. Coma cohibeo cupiditas. Agnitio denego angustus. Vulgaris maxime quaerat. Thymum vis aiunt. Magnam subnecto ulciscor."},{"id":286926,"user_id":8564968,"title":"Alias ullam adflicto stella triginta.","body":"Clam arbustum colloco. Viriliter tum quis. Molestiae nostrum cauda. Auditor ut utrum. Desolo depereo delibero. Cunabula terra teres. Aequus testimonium talis. Custodia quasi conturbo. Rerum viriliter contigo. Acer pel saepe."},{"id":286925,"user_id":8564966,"title":"Theca contra contabesco subvenio comburo.","body":"Dolore capto suadeo. Crebro urbanus sit. Tepesco vultuosus maiores. Corpus campana decor. Fugiat ascisco vis. Depono tempus viriliter. Totidem tui caste. Crux enim talis. Excepturi crebro sub. Praesentium apparatus tabesco. Umbra inflammatio tutamen. Dolores paulatim utor. Vestigium nemo voluptas. Auditor tolero via. Molestias speciosus votum."},{"id":286924,"user_id":8564965,"title":"Assentator supplanto thymbra ut tutis tego.","body":"Cinis asperiores utrum. Truculenter explicabo vulgivagus. Enim decumbo similique. Repellat confero amiculum. Bos tener autem. Candidus modi eligendi. Aeneus vitae aiunt. Talis neque ut. Colo depromo eum. Voco vergo verecundia. Statua aut omnis. Vix aestas talis. Cunctatio valetudo perferendis. Deprimo theca et. Optio adstringo ut. Tempore alienus paulatim. Aequus tabernus absum. Comes aqua nesciunt."},{"id":286923,"user_id":8564964,"title":"Libero vulpes depraedor amplus aveho qui aequitas.","body":"Tot sol traho. Bene umbra explicabo. Audio talis unde. Abutor animus triduana. Aptus defluo arbustum. Clamo deludo ciminatio. Adstringo desolo terror. Vulpes blanditiis corona. Agnitio utroque umquam. Voluptatem derideo trepide. Tamisium creta vere."},{"id":286922,"user_id":8564963,"title":"Celo accedo vindico admiratio sol candidus certe stabilis decor.","body":"Deludo demens summopere. Abundans beatae vis. Totus aut aggero. Appello accusantium amita. Summisse degusto clarus. Conscendo circumvenio porro. Tribuo sapiente distinctio. Delectatio expedita tertius. Teres vel architecto. Caelum alioqui dolorum. Bonus vesco congregatio. Carus tam angustus. Vitae aqua alienus. Textor consequatur qui. Corpus virtus ad. Vitiosus usitas culpa. Conor delectatio tamdiu."},{"id":286921,"user_id":8564963,"title":"Ratione cubo surculus cerno debitis bene caelestis addo solum.","body":"Compello calcar tenetur. Aqua admiratio audio. Virga centum appono. Quod eos voluptas. Creo ancilla tricesimus. Sed ut coepi. Uter amita benigne. Crux tres depereo. Cras assentator allatus. Peior ciminatio accusamus. Capitulus ventosus pecunia. Assumenda commodi ab. Possimus tener in."}] 
+ headers={'Date': 'Tue, 04 Aug 2026 23:39:30 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Cache-Control': 'max-age=0, private, must-revalidate', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-2rXQT2YtTtGiEOlG9lsgLQ=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'etag': 'W/"de131da6d9d7f8e443bfa924e98ee6fe"', 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-links-current': 'https://gorest.co.in/public/v2/posts?page=1', 'x-links-next': 'https://gorest.co.in/public/v2/posts?page=2', 'x-links-previous': '', 'x-pagination-limit': '10', 'x-pagination-page': '1', 'x-pagination-pages': '295', 'x-pagination-total': '2950', 'x-permitted-cross-domain-policies': 'none', 'x-ratelimit-limit': '300', 'x-ratelimit-remaining': '299', 'x-ratelimit-reset': '0', 'x-request-id': '562f10e9-945a-41e3-a470-94cfd77dfffc', 'x-runtime': '0.046369', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=z2T%2B%2FGXIhrlOQV2eQNrJ%2FeQZ0GuoXREAFwPm9NvloM2p7OoSWkQ%2FJkaabdvnBaVFfAPm9iwfMbmXyKo8ClY7zetK6tTXe8kUWTxLnFFArJ9NnL90i1aFzQo4HLUpaWk%3D"}]}', 'Content-Encoding': 'gzip', 'Server': 'cloudflare', 'CF-RAY': 'a26166d87db3a159-IAD', 'alt-svc': 'h3=":443"; ma=86400'} 
+ body=[{"id":286890,"user_id":8564928,"title":"Trucido ut derelinquo debilito depraedor communis.","body":"Delectatio aer solio. Patrocinor aequus universe. Beatae verumtamen defungo. Labore sed vilitas. Tibi copia abstergo. Angelus autem tertius. Depopulo condico verumtamen. Dolore caveo accommodo. Pecto via aestas. Comedo maiores cui. Arcesso vehemens appositus. Tandem itaque depopulo. Nobis eligendi toties. Aliquid canto thymum. Atque cresco cibus. Vociferor amitto deripio. Spes audio xiphias. Conservo assumenda animi."},{"id":286889,"user_id":8564926,"title":"Sol sunt vesper caries averto tutamen.","body":"Pariatur tempore depono. Vulgus ex adiuvo. Terga cultellus coruscus. Denuo omnis toties. Subseco tripudio dolorem. Decor voco decimus. Ea sordeo tantum. Suadeo subnecto animi. Conventus sit eius. Sol timidus despirmatio. Sed tolero adimpleo. Balbus vereor aequus. Deprimo vester angelus. Tenetur cariosus quisquam."},{"id":286888,"user_id":8564926,"title":"Accusator ea tantillus avoco cotidie tendo quia surculus aut.","body":"Currus vulgus averto. Voveo valens approbo. Commemoro debeo animadverto. Porro virtus volva. Bonus cupiditas tempore. Compello aegrotatio decet. Claustrum aegrotatio artificiose. Solitudo desino unde. Acquiro verus aedificium. Aer rerum et."},{"id":286887,"user_id":8564925,"title":"Dignissimos aperio anser tabernus adhaero sit vox vis dolor.","body":"Architecto cursim umerus. Canto arbustum vos. Tergo possimus casus. Accommodo adfero doloribus. Antiquus earum vix. Arca culpa aeger. Sed venio non. Voluptatem est colligo. Vapulus omnis talus. Sub depereo saepe. Terminatio carbo suspendo. Viduo quo cubo."},{"id":286886,"user_id":8564925,"title":"Solio magni cavus supellex depopulo trans dolorem.","body":"Sed ancilla quam. Statua quis voveo. Agnosco ater cum. Alo sumo vinitor. Tego autem viridis. Audeo causa utpote. Absque votum aequus. Doloremque tabella chirographum. Adopto aliqua tempore. Bis exercitationem porro. Adstringo caveo eveniet. Asporto qui peccatus. Ademptio culpa creator."},{"id":286885,"user_id":8564923,"title":"Civis peior candidus creo qui.","body":"Voluptatem blanditiis candidus. Alter creta cubicularis. Non acer sed. Curiositas tui depromo. Deinde absque abbas. Sopor suadeo dolores. Complectus assumenda bestia. Color enim despecto. Velit catena altus. Adsuesco sulum tolero."},{"id":286884,"user_id":8564921,"title":"Claudeo amplus debitis somniculosus suscipio accusator adamo argumentum.","body":"Correptius auxilium defendo. Aspicio incidunt illo. Acies certo molestias. Viduo textilis veritas. Statim coma sit. Cavus cattus modi. Comedo admoneo contra. Pecto congregatio caste. Calamitas adaugeo pauci. Cimentarius omnis vulgaris. Textor depono id."},{"id":286883,"user_id":8564920,"title":"Cauda debeo terga cursim vir trucido deprecator autem curo.","body":"Tabula acsi adversus. Peior tabula appello. Nihil commodi combibo. In rem antea. Debeo sol adinventitias. Solum defero consequatur. Amaritudo iste via. Tergiversatio aut creator. Triginta sum adulatio. Denuncio tracto careo. Ceno dolorem inflammatio. Territo spectaculum armo. Aufero audeo et. Sumo delego unus. Nihil subito est. Casus cibo ciminatio. Corrumpo temperantia surculus. Virgo ipsum aut. Centum testimonium vulgivagus."},{"id":286882,"user_id":8564919,"title":"Uterque vitium curvus creta angustus allatus.","body":"Sordeo defluo colo. Sponte eaque voluptatem. Adsum damnatio cerno. Laudantium synagoga vacuus. Neque vulticulus color. Synagoga tertius demo. Aequus curto votum. Crepusculum valens adflicto. Apto solium timidus. Dolorum cura considero."},{"id":286881,"user_id":8564919,"title":"Tabgo cado autus colligo attero sursum barba ex.","body":"Verus voluptatem tero. Circumvenio dolores patrocinor. Agnitio tergum maxime. Tricesimus amplexus suppono. Ut tardus templum. Spoliatio vespillo agnosco. Sunt adulescens damno. Teres vitium unus. Corpus doloribus deprimo. Corpus benevolentia quasi. Arcesso thesis vaco. Minima solium eaque. Adsuesco tersus virtus."}] 
  </msg>
-<msg time="2026-08-03T03:50:35.150232" level="INFO">${resp} = &lt;Response [200]&gt;</msg>
+<msg time="2026-08-04T23:39:30.357872" level="INFO">${resp} = &lt;Response [200]&gt;</msg>
 <var>${resp}</var>
 <arg>gorest</arg>
 <arg>/posts</arg>
 <arg>headers=${HEADERS}</arg>
 <doc>Sends a GET request on a previously created HTTP Session.</doc>
-<status status="PASS" start="2026-08-03T03:50:34.174621" elapsed="0.975645"/>
+<status status="PASS" start="2026-08-04T23:39:29.954680" elapsed="0.403219"/>
 </kw>
 <kw name="Status Should Be" owner="RequestsLibrary">
 <arg>200</arg>
 <arg>${resp}</arg>
 <doc>Fails if response status code is different than the expected.</doc>
-<status status="PASS" start="2026-08-03T03:50:35.150473" elapsed="0.000242"/>
+<status status="PASS" start="2026-08-04T23:39:30.358065" elapsed="0.000254"/>
 </kw>
 <kw name="Evaluate" owner="BuiltIn">
-<msg time="2026-08-03T03:50:35.151472" level="INFO">${body} = [{'id': 286930, 'user_id': 8564973, 'title': 'Tutamen advoco officia tendo degenero arma calco.', 'body': 'Rerum cunabula apparatus. Tergeo thesaurus contego. Amaritudo argumentum auxilium. Unde civit...</msg>
+<msg time="2026-08-04T23:39:30.359027" level="INFO">${body} = [{'id': 286890, 'user_id': 8564928, 'title': 'Trucido ut derelinquo debilito depraedor communis.', 'body': 'Delectatio aer solio. Patrocinor aequus universe. Beatae verumtamen defungo. Labore sed vili...</msg>
 <var>${body}</var>
 <arg>__import__('json').loads("""${resp.text}""")</arg>
 <doc>Evaluates the given expression in Python and returns the result.</doc>
-<status status="PASS" start="2026-08-03T03:50:35.150823" elapsed="0.000678"/>
+<status status="PASS" start="2026-08-04T23:39:30.358413" elapsed="0.000638"/>
 </kw>
 <kw name="Evaluate" owner="BuiltIn">
-<msg time="2026-08-03T03:50:35.152097" level="INFO">${length} = 10</msg>
+<msg time="2026-08-04T23:39:30.359606" level="INFO">${length} = 10</msg>
 <var>${length}</var>
 <arg>len(__import__('json').loads("""${resp.text}"""))</arg>
 <doc>Evaluates the given expression in Python and returns the result.</doc>
-<status status="PASS" start="2026-08-03T03:50:35.151597" elapsed="0.000526"/>
+<status status="PASS" start="2026-08-04T23:39:30.359139" elapsed="0.000488"/>
 </kw>
 <kw name="Should Be Equal As Integers" owner="BuiltIn">
-<msg time="2026-08-03T03:50:35.152334" level="INFO">Argument types are:
+<msg time="2026-08-04T23:39:30.359817" level="INFO">Argument types are:
 &lt;class 'int'&gt;
 &lt;class 'str'&gt;</msg>
 <arg>${length}</arg>
 <arg>10</arg>
 <doc>Fails if objects are unequal after converting them to integers.</doc>
-<status status="PASS" start="2026-08-03T03:50:35.152214" elapsed="0.000202"/>
+<status status="PASS" start="2026-08-04T23:39:30.359708" elapsed="0.000154"/>
 </kw>
 <kw name="Evaluate" owner="BuiltIn">
-<msg time="2026-08-03T03:50:35.152984" level="INFO">${first_post} = {'id': 286930, 'user_id': 8564973, 'title': 'Tutamen advoco officia tendo degenero arma calco.', 'body': 'Rerum cunabula apparatus. Tergeo thesaurus contego. Amaritudo argumentum auxilium. Unde civita...</msg>
+<msg time="2026-08-04T23:39:30.360389" level="INFO">${first_post} = {'id': 286890, 'user_id': 8564928, 'title': 'Trucido ut derelinquo debilito depraedor communis.', 'body': 'Delectatio aer solio. Patrocinor aequus universe. Beatae verumtamen defungo. Labore sed vilit...</msg>
 <var>${first_post}</var>
 <arg>__import__('json').loads("""${resp.text}""")[0]</arg>
 <doc>Evaluates the given expression in Python and returns the result.</doc>
-<status status="PASS" start="2026-08-03T03:50:35.152507" elapsed="0.000502"/>
+<status status="PASS" start="2026-08-04T23:39:30.359937" elapsed="0.000473"/>
 </kw>
 <kw name="Should Not Be Empty" owner="BuiltIn">
-<msg time="2026-08-03T03:50:35.153488" level="INFO">Length is 49.</msg>
+<msg time="2026-08-04T23:39:30.360797" level="INFO">Length is 50.</msg>
 <arg>${first_post['title']}</arg>
 <doc>Verifies that the given item is not empty.</doc>
-<status status="PASS" start="2026-08-03T03:50:35.153097" elapsed="0.000432"/>
+<status status="PASS" start="2026-08-04T23:39:30.360486" elapsed="0.000343"/>
 </kw>
 <kw name="Should Not Be Empty" owner="BuiltIn">
-<msg time="2026-08-03T03:50:35.153951" level="INFO">Length is 384.</msg>
+<msg time="2026-08-04T23:39:30.361185" level="INFO">Length is 420.</msg>
 <arg>${first_post['body']}</arg>
 <doc>Verifies that the given item is not empty.</doc>
-<status status="PASS" start="2026-08-03T03:50:35.153616" elapsed="0.000375"/>
+<status status="PASS" start="2026-08-04T23:39:30.360902" elapsed="0.000313"/>
 </kw>
 <kw name="Should Be True" owner="BuiltIn">
 <arg>${first_post['user_id']} &gt; 0</arg>
 <doc>Fails if the given condition is not true.</doc>
-<status status="PASS" start="2026-08-03T03:50:35.154077" elapsed="0.000401"/>
+<status status="PASS" start="2026-08-04T23:39:30.361304" elapsed="0.000324"/>
 </kw>
-<status status="PASS" start="2026-08-03T03:50:34.174309" elapsed="0.980279"/>
+<status status="PASS" start="2026-08-04T23:39:29.954404" elapsed="0.407323">*HTML* &lt;span class="merge"&gt;Test has been re-executed and results merged.&lt;/span&gt;&lt;hr&gt;&lt;span class="new-status"&gt;New status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;</status>
 </test>
 <doc>API tests for the /posts endpoint</doc>
-<status status="PASS" start="2026-08-03T03:50:33.998665" elapsed="1.156334"/>
+<status status="PASS" elapsed="0.409091"/>
 </suite>
 <suite id="s1-s2" name="Todos Api" source="/home/runner/work/robot-framework-demo/robot-framework-demo/tests/todos_api.robot">
 <kw name="Initialize Session" owner="common" type="SETUP">
 <kw name="Create Dictionary" owner="BuiltIn">
-<msg time="2026-08-03T03:50:35.158185" level="INFO">${headers} = {'Authorization': 'Bearer 17f269f9d685aa14cb4dc8d5725c77b266935c5874c598986bda3d7fbe1a51fe'}</msg>
+<msg time="2026-08-04T23:39:30.364874" level="INFO">${headers} = {'Authorization': 'Bearer 17f269f9d685aa14cb4dc8d5725c77b266935c5874c598986bda3d7fbe1a51fe'}</msg>
 <var>${headers}</var>
 <arg>Authorization=Bearer ${ACCESS_TOKEN}</arg>
 <doc>Creates and returns a dictionary based on the given ``items``.</doc>
-<status status="PASS" start="2026-08-03T03:50:35.157970" elapsed="0.000240"/>
+<status status="PASS" start="2026-08-04T23:39:30.364680" elapsed="0.000217"/>
 </kw>
 <kw name="Create Session" owner="RequestsLibrary">
-<msg time="2026-08-03T03:50:35.158523" level="INFO">Creating Session using : alias=gorest, url=https://gorest.co.in/public/v2, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<msg time="2026-08-04T23:39:30.365144" level="INFO">Creating Session using : alias=gorest, url=https://gorest.co.in/public/v2, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
 <arg>gorest</arg>
 <arg>${BASE_URL}</arg>
 <arg>disable_warnings=1</arg>
 <doc>Create Session: create a HTTP session to a server</doc>
-<status status="PASS" start="2026-08-03T03:50:35.158306" elapsed="0.000393"/>
+<status status="PASS" start="2026-08-04T23:39:30.364983" elapsed="0.000347"/>
 </kw>
 <kw name="Set Suite Variable" owner="BuiltIn">
-<msg time="2026-08-03T03:50:35.158969" level="INFO">${HEADERS} = {'Authorization': 'Bearer 17f269f9d685aa14cb4dc8d5725c77b266935c5874c598986bda3d7fbe1a51fe'}</msg>
+<msg time="2026-08-04T23:39:30.365576" level="INFO">${HEADERS} = {'Authorization': 'Bearer 17f269f9d685aa14cb4dc8d5725c77b266935c5874c598986bda3d7fbe1a51fe'}</msg>
 <arg>${HEADERS}</arg>
 <arg>${headers}</arg>
 <doc>Makes a variable available everywhere within the scope of the current suite.</doc>
-<status status="PASS" start="2026-08-03T03:50:35.158806" elapsed="0.000199"/>
+<status status="PASS" start="2026-08-04T23:39:30.365433" elapsed="0.000172"/>
 </kw>
-<status status="PASS" start="2026-08-03T03:50:35.157750" elapsed="0.001311"/>
+<status status="PASS" start="2026-08-04T23:39:30.364500" elapsed="0.001150"/>
 </kw>
 <test id="s1-s2-t1" name="GET todos list" line="7">
 <kw name="GET On Session" owner="RequestsLibrary">
-<msg time="2026-08-03T03:50:35.561330" level="INFO">GET Request : url=https://gorest.co.in/public/v2/todos 
+<msg time="2026-08-04T23:39:30.772771" level="INFO">GET Request : url=https://gorest.co.in/public/v2/todos 
  path_url=/public/v2/todos 
  headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer 17f269f9d685aa14cb4dc8d5725c77b266935c5874c598986bda3d7fbe1a51fe'} 
  body=None 
  </msg>
-<msg time="2026-08-03T03:50:35.561484" level="INFO">GET Response : url=https://gorest.co.in/public/v2/todos 
+<msg time="2026-08-04T23:39:30.772892" level="INFO">GET Response : url=https://gorest.co.in/public/v2/todos 
  status=200, reason=OK 
- headers={'Date': 'Mon, 03 Aug 2026 03:50:35 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Cache-Control': 'max-age=0, private, must-revalidate', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-jbMEokSAt4o6ScCBRL6ipw=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'etag': 'W/"6f20bab50c14e3a06f6a8c7def9c0e03"', 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-links-current': 'https://gorest.co.in/public/v2/todos?page=1', 'x-links-next': 'https://gorest.co.in/public/v2/todos?page=2', 'x-links-previous': '', 'x-pagination-limit': '10', 'x-pagination-page': '1', 'x-pagination-pages': '150', 'x-pagination-total': '1494', 'x-permitted-cross-domain-policies': 'none', 'x-ratelimit-limit': '300', 'x-ratelimit-remaining': '299', 'x-ratelimit-reset': '0', 'x-request-id': 'b523a10d-6c6c-4f4a-bbd4-602283e9ceb7', 'x-runtime': '0.052851', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=cRccjLjC7tc%2BdUhOMGRO%2FiZtRwA%2Fhm3DDYnrEWf7uORfQXvMl%2BRWOznEpfEd8zLjWgIRr%2F8%2BBeiG6i6DLPM8L1CF5R1LFVbRmDEx6HWzgFlFGVThESp6FqNAU6fRgpU%3D"}]}', 'Content-Encoding': 'gzip', 'Server': 'cloudflare', 'CF-RAY': 'a2525be5eedf1119-ORD', 'alt-svc': 'h3=":443"; ma=86400'} 
- body=[{"id":107640,"user_id":8564972,"title":"Valeo vinitor summopere solvo sublime.","due_on":"2026-08-12T00:00:00.000+05:30","status":"completed"},{"id":107639,"user_id":8564971,"title":"Cornu voluptatibus voluptatem paens trepide aetas dens strues sol.","due_on":"2026-08-08T00:00:00.000+05:30","status":"completed"},{"id":107638,"user_id":8564969,"title":"Et ut auctor tenus curtus verto suppellex.","due_on":"2026-08-05T00:00:00.000+05:30","status":"completed"},{"id":107637,"user_id":8564966,"title":"Ter sustineo beneficium voluptatem dolorum cunae.","due_on":"2026-08-12T00:00:00.000+05:30","status":"completed"},{"id":107636,"user_id":8564965,"title":"Amoveo solvo vinculum audentia delibero communis utor anser.","due_on":"2026-08-27T00:00:00.000+05:30","status":"pending"},{"id":107635,"user_id":8564964,"title":"Illo ullam bis creta cunctatio adipiscor patruus.","due_on":"2026-08-29T00:00:00.000+05:30","status":"pending"},{"id":107634,"user_id":8564963,"title":"Creptio sapiente cibo patrocinor stillicidium vorago armarium.","due_on":"2026-08-25T00:00:00.000+05:30","status":"completed"},{"id":107633,"user_id":8564962,"title":"Comptus auxilium bos amplexus currus curtus abeo curiositas.","due_on":"2026-08-16T00:00:00.000+05:30","status":"completed"},{"id":107632,"user_id":8564961,"title":"Suasoria acceptus est asperiores ipsum tollo pecto solio ascit.","due_on":"2026-08-23T00:00:00.000+05:30","status":"pending"},{"id":107631,"user_id":8564959,"title":"Cultellus sodalitas currus amoveo et aspicio.","due_on":"2026-08-19T00:00:00.000+05:30","status":"completed"}] 
+ headers={'Date': 'Tue, 04 Aug 2026 23:39:30 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Cache-Control': 'max-age=0, private, must-revalidate', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-wpaiokZpI1VhwQ6oToQfpA=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'etag': 'W/"2cfff45f5c7281476b3e1c7fd7fe9d30"', 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-links-current': 'https://gorest.co.in/public/v2/todos?page=1', 'x-links-next': 'https://gorest.co.in/public/v2/todos?page=2', 'x-links-previous': '', 'x-pagination-limit': '10', 'x-pagination-page': '1', 'x-pagination-pages': '146', 'x-pagination-total': '1460', 'x-permitted-cross-domain-policies': 'none', 'x-ratelimit-limit': '300', 'x-ratelimit-remaining': '299', 'x-ratelimit-reset': '0', 'x-request-id': '0bb2c5ed-3960-46c8-8874-2f96b5917336', 'x-runtime': '0.053408', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=bnXsDXIawVMhidh%2B%2Byht9CgYxdfogB6sU7cvVfNCVaPGHbFTtGEerrgTf0H%2BdjDEqOsdVejEQMD6JKosp6%2BXZoiI49mvYlMXkgpq5nlaMG3hbrTsLmxuD%2Fcw3TcFwdQ%3D"}]}', 'Content-Encoding': 'gzip', 'Server': 'cloudflare', 'CF-RAY': 'a26166db0be55ca1-IAD', 'alt-svc': 'h3=":443"; ma=86400'} 
+ body=[{"id":107640,"user_id":8564972,"title":"Valeo vinitor summopere solvo sublime.","due_on":"2026-08-12T00:00:00.000+05:30","status":"completed"},{"id":107617,"user_id":8564928,"title":"Viriliter aspernatur demo absens bestia et sint.","due_on":"2026-08-30T00:00:00.000+05:30","status":"completed"},{"id":107616,"user_id":8564924,"title":"Approbo denego aggero tabesco solutio.","due_on":"2026-08-29T00:00:00.000+05:30","status":"pending"},{"id":107615,"user_id":8564923,"title":"Clementia uberrime suscipio pecto incidunt.","due_on":"2026-08-13T00:00:00.000+05:30","status":"pending"},{"id":107614,"user_id":8564922,"title":"Dicta sufficio abduco autem validus pauper nam.","due_on":"2026-08-15T00:00:00.000+05:30","status":"completed"},{"id":107613,"user_id":8564920,"title":"Crepusculum vereor aeternus vesco depopulo bis reprehenderit tempore coma.","due_on":"2026-08-26T00:00:00.000+05:30","status":"completed"},{"id":107612,"user_id":8564917,"title":"Ipsa sequi vergo ventosus adimpleo.","due_on":"2026-08-28T00:00:00.000+05:30","status":"pending"},{"id":107611,"user_id":8564916,"title":"Ultra curvus vergo cohibeo rerum sublime.","due_on":"2026-08-16T00:00:00.000+05:30","status":"pending"},{"id":107610,"user_id":8564915,"title":"Dedico cernuus strues cuppedia calamitas textilis.","due_on":"2026-08-25T00:00:00.000+05:30","status":"pending"},{"id":107609,"user_id":8564913,"title":"Cupressus vacuus paulatim auxilium amissio ulciscor tres omnis.","due_on":"2026-08-26T00:00:00.000+05:30","status":"completed"}] 
  </msg>
-<msg time="2026-08-03T03:50:35.561682" level="INFO">${resp} = &lt;Response [200]&gt;</msg>
+<msg time="2026-08-04T23:39:30.773070" level="INFO">${resp} = &lt;Response [200]&gt;</msg>
 <var>${resp}</var>
 <arg>gorest</arg>
 <arg>/todos</arg>
 <arg>headers=${HEADERS}</arg>
 <doc>Sends a GET request on a previously created HTTP Session.</doc>
-<status status="PASS" start="2026-08-03T03:50:35.159413" elapsed="0.402296"/>
+<status status="PASS" start="2026-08-04T23:39:30.365929" elapsed="0.407164"/>
 </kw>
 <kw name="Status Should Be" owner="RequestsLibrary">
 <arg>200</arg>
 <arg>${resp}</arg>
 <doc>Fails if response status code is different than the expected.</doc>
-<status status="PASS" start="2026-08-03T03:50:35.561862" elapsed="0.000205"/>
+<status status="PASS" start="2026-08-04T23:39:30.773274" elapsed="0.000208"/>
 </kw>
 <kw name="Evaluate" owner="BuiltIn">
-<msg time="2026-08-03T03:50:35.562762" level="INFO">${body} = [{'id': 107640, 'user_id': 8564972, 'title': 'Valeo vinitor summopere solvo sublime.', 'due_on': '2026-08-12T00:00:00.000+05:30', 'status': 'completed'}, {'id': 107639, 'user_id': 8564971, 'title': 'C...</msg>
+<msg time="2026-08-04T23:39:30.774081" level="INFO">${body} = [{'id': 107640, 'user_id': 8564972, 'title': 'Valeo vinitor summopere solvo sublime.', 'due_on': '2026-08-12T00:00:00.000+05:30', 'status': 'completed'}, {'id': 107617, 'user_id': 8564928, 'title': 'V...</msg>
 <var>${body}</var>
 <arg>__import__('json').loads("""${resp.text}""")</arg>
 <doc>Evaluates the given expression in Python and returns the result.</doc>
-<status status="PASS" start="2026-08-03T03:50:35.562166" elapsed="0.000623"/>
+<status status="PASS" start="2026-08-04T23:39:30.773576" elapsed="0.000527"/>
 </kw>
 <kw name="Evaluate" owner="BuiltIn">
-<msg time="2026-08-03T03:50:35.563366" level="INFO">${length} = 10</msg>
+<msg time="2026-08-04T23:39:30.774651" level="INFO">${length} = 10</msg>
 <var>${length}</var>
 <arg>len(__import__('json').loads("""${resp.text}"""))</arg>
 <doc>Evaluates the given expression in Python and returns the result.</doc>
-<status status="PASS" start="2026-08-03T03:50:35.562881" elapsed="0.000512"/>
+<status status="PASS" start="2026-08-04T23:39:30.774189" elapsed="0.000484"/>
 </kw>
 <kw name="Should Be Equal As Integers" owner="BuiltIn">
-<msg time="2026-08-03T03:50:35.563600" level="INFO">Argument types are:
+<msg time="2026-08-04T23:39:30.774855" level="INFO">Argument types are:
 &lt;class 'int'&gt;
 &lt;class 'str'&gt;</msg>
 <arg>${length}</arg>
 <arg>10</arg>
 <doc>Fails if objects are unequal after converting them to integers.</doc>
-<status status="PASS" start="2026-08-03T03:50:35.563483" elapsed="0.000169"/>
+<status status="PASS" start="2026-08-04T23:39:30.774757" elapsed="0.000140"/>
 </kw>
 <kw name="Evaluate" owner="BuiltIn">
-<msg time="2026-08-03T03:50:35.564198" level="INFO">${first_todo} = {'id': 107640, 'user_id': 8564972, 'title': 'Valeo vinitor summopere solvo sublime.', 'due_on': '2026-08-12T00:00:00.000+05:30', 'status': 'completed'}</msg>
+<msg time="2026-08-04T23:39:30.775395" level="INFO">${first_todo} = {'id': 107640, 'user_id': 8564972, 'title': 'Valeo vinitor summopere solvo sublime.', 'due_on': '2026-08-12T00:00:00.000+05:30', 'status': 'completed'}</msg>
 <var>${first_todo}</var>
 <arg>__import__('json').loads("""${resp.text}""")[0]</arg>
 <doc>Evaluates the given expression in Python and returns the result.</doc>
-<status status="PASS" start="2026-08-03T03:50:35.563740" elapsed="0.000483"/>
+<status status="PASS" start="2026-08-04T23:39:30.774970" elapsed="0.000446"/>
 </kw>
 <kw name="Should Not Be Empty" owner="BuiltIn">
-<msg time="2026-08-03T03:50:35.564668" level="INFO">Length is 38.</msg>
+<msg time="2026-08-04T23:39:30.775791" level="INFO">Length is 38.</msg>
 <arg>${first_todo['title']}</arg>
 <doc>Verifies that the given item is not empty.</doc>
-<status status="PASS" start="2026-08-03T03:50:35.564308" elapsed="0.000400"/>
+<status status="PASS" start="2026-08-04T23:39:30.775498" elapsed="0.000325"/>
 </kw>
 <kw name="Should Be True" owner="BuiltIn">
 <arg>${first_todo['user_id']} &gt; 0</arg>
 <doc>Fails if the given condition is not true.</doc>
-<status status="PASS" start="2026-08-03T03:50:35.564794" elapsed="0.000377"/>
+<status status="PASS" start="2026-08-04T23:39:30.775898" elapsed="0.000332"/>
 </kw>
 <kw name="Should Not Be Empty" owner="BuiltIn">
-<msg time="2026-08-03T03:50:35.565603" level="INFO">Length is 9.</msg>
+<msg time="2026-08-04T23:39:30.776606" level="INFO">Length is 9.</msg>
 <arg>${first_todo['status']}</arg>
 <doc>Verifies that the given item is not empty.</doc>
-<status status="PASS" start="2026-08-03T03:50:35.565258" elapsed="0.000383"/>
+<status status="PASS" start="2026-08-04T23:39:30.776325" elapsed="0.000317"/>
 </kw>
-<status status="PASS" start="2026-08-03T03:50:35.159109" elapsed="0.406629"/>
+<status status="PASS" start="2026-08-04T23:39:30.365690" elapsed="0.411040">*HTML* &lt;span class="merge"&gt;Test has been re-executed and results merged.&lt;/span&gt;&lt;hr&gt;&lt;span class="new-status"&gt;New status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;</status>
 </test>
 <doc>API tests for the /todos endpoint</doc>
-<status status="PASS" start="2026-08-03T03:50:35.155459" elapsed="0.410585"/>
+<status status="PASS" elapsed="0.412190"/>
 </suite>
 <suite id="s1-s3" name="Users Api" source="/home/runner/work/robot-framework-demo/robot-framework-demo/tests/users_api.robot">
 <kw name="Initialize Session" owner="common" type="SETUP">
 <kw name="Create Dictionary" owner="BuiltIn">
-<msg time="2026-08-03T03:50:35.570500" level="INFO">${headers} = {'Authorization': 'Bearer 17f269f9d685aa14cb4dc8d5725c77b266935c5874c598986bda3d7fbe1a51fe'}</msg>
+<msg time="2026-08-04T23:39:30.781348" level="INFO">${headers} = {'Authorization': 'Bearer 17f269f9d685aa14cb4dc8d5725c77b266935c5874c598986bda3d7fbe1a51fe'}</msg>
 <var>${headers}</var>
 <arg>Authorization=Bearer ${ACCESS_TOKEN}</arg>
 <doc>Creates and returns a dictionary based on the given ``items``.</doc>
-<status status="PASS" start="2026-08-03T03:50:35.570266" elapsed="0.000260"/>
+<status status="PASS" start="2026-08-04T23:39:30.781153" elapsed="0.000218"/>
 </kw>
 <kw name="Create Session" owner="RequestsLibrary">
-<msg time="2026-08-03T03:50:35.570785" level="INFO">Creating Session using : alias=gorest, url=https://gorest.co.in/public/v2, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<msg time="2026-08-04T23:39:30.781613" level="INFO">Creating Session using : alias=gorest, url=https://gorest.co.in/public/v2, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
 <arg>gorest</arg>
 <arg>${BASE_URL}</arg>
 <arg>disable_warnings=1</arg>
 <doc>Create Session: create a HTTP session to a server</doc>
-<status status="PASS" start="2026-08-03T03:50:35.570615" elapsed="0.000329"/>
+<status status="PASS" start="2026-08-04T23:39:30.781458" elapsed="0.000304"/>
 </kw>
 <kw name="Set Suite Variable" owner="BuiltIn">
-<msg time="2026-08-03T03:50:35.571196" level="INFO">${HEADERS} = {'Authorization': 'Bearer 17f269f9d685aa14cb4dc8d5725c77b266935c5874c598986bda3d7fbe1a51fe'}</msg>
+<msg time="2026-08-04T23:39:30.781981" level="INFO">${HEADERS} = {'Authorization': 'Bearer 17f269f9d685aa14cb4dc8d5725c77b266935c5874c598986bda3d7fbe1a51fe'}</msg>
 <arg>${HEADERS}</arg>
 <arg>${headers}</arg>
 <doc>Makes a variable available everywhere within the scope of the current suite.</doc>
-<status status="PASS" start="2026-08-03T03:50:35.571044" elapsed="0.000188"/>
+<status status="PASS" start="2026-08-04T23:39:30.781853" elapsed="0.000155"/>
 </kw>
-<status status="PASS" start="2026-08-03T03:50:35.570086" elapsed="0.001198"/>
+<status status="PASS" start="2026-08-04T23:39:30.780961" elapsed="0.001087"/>
 </kw>
 <test id="s1-s3-t1" name="GET users list" line="13">
 <kw name="GET On Session" owner="RequestsLibrary">
-<msg time="2026-08-03T03:50:36.533524" level="INFO">GET Request : url=https://gorest.co.in/public/v2/users 
+<msg time="2026-08-04T23:39:31.175904" level="INFO">GET Request : url=https://gorest.co.in/public/v2/users 
  path_url=/public/v2/users 
  headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer 17f269f9d685aa14cb4dc8d5725c77b266935c5874c598986bda3d7fbe1a51fe'} 
  body=None 
  </msg>
-<msg time="2026-08-03T03:50:36.533632" level="INFO">GET Response : url=https://gorest.co.in/public/v2/users 
+<msg time="2026-08-04T23:39:31.176013" level="INFO">GET Response : url=https://gorest.co.in/public/v2/users 
  status=200, reason=OK 
- headers={'Date': 'Mon, 03 Aug 2026 03:50:36 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Cache-Control': 'max-age=0, private, must-revalidate', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-oI7ODZoW0s9CN7+byyUxPA=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'etag': 'W/"a2b76d4dad1a590747731743d1a9235b"', 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-links-current': 'https://gorest.co.in/public/v2/users?page=1', 'x-links-next': 'https://gorest.co.in/public/v2/users?page=2', 'x-links-previous': '', 'x-pagination-limit': '10', 'x-pagination-page': '1', 'x-pagination-pages': '302', 'x-pagination-total': '3011', 'x-permitted-cross-domain-policies': 'none', 'x-ratelimit-limit': '300', 'x-ratelimit-remaining': '299', 'x-ratelimit-reset': '0', 'x-request-id': 'd0a6ed03-d234-4d71-a1f3-e1b7fa28d842', 'x-runtime': '0.054601', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=BnUT3xYwAgbIOym5dRZpjjEbCQjkHwzO5dH8TOhvBlWKUVWI8IFALegBKP%2Fil1%2BnohWVmkAeriUM6pmvFA7ZACc3QBKw8ial9iiolFlt1yictyiAx83Dr%2BzGyVGPSZM%3D"}]}', 'Content-Encoding': 'gzip', 'Server': 'cloudflare', 'CF-RAY': 'a2525be88b852238-ORD', 'alt-svc': 'h3=":443"; ma=86400'} 
- body=[{"id":8565050,"name":"Verda Cummings","email":"Marcia51@yahoo.com","gender":"male","status":"active"},{"id":8565049,"name":"Alexandrea Vandervort","email":"Faye23@yahoo.com","gender":"female","status":"inactive"},{"id":8565048,"name":"Jayden Franey","email":"Mose68@hotmail.com","gender":"female","status":"inactive"},{"id":8565046,"name":"Wilfrid Zemlak","email":"Cindy_Swift86@hotmail.com","gender":"male","status":"active"},{"id":8565044,"name":"Devonte Upton","email":"Cindy_Beatty@gmail.com","gender":"male","status":"active"},{"id":8565043,"name":"Bonnie Runte Jr.","email":"Mac_Morar@hotmail.com","gender":"male","status":"active"},{"id":8565042,"name":"Destinee Wiegand DVM","email":"Joe_Reichel@yahoo.com","gender":"male","status":"active"},{"id":8565040,"name":"Eula Langosh","email":"Raphael.Emard@yahoo.com","gender":"male","status":"active"},{"id":8564972,"name":"Jagadisha Gill","email":"jagadisha_gill@nikolaus-bode.example","gender":"female","status":"inactive"},{"id":8564971,"name":"Karan Kaniyar","email":"karan_kaniyar@reilly.example","gender":"female","status":"inactive"}] 
+ headers={'Date': 'Tue, 04 Aug 2026 23:39:31 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Cache-Control': 'max-age=0, private, must-revalidate', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-79bdOIGSi2ecqkJOcxlaig=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'etag': 'W/"c1e6b0547f9f7aa30a4eeffbf024efab"', 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-links-current': 'https://gorest.co.in/public/v2/users?page=1', 'x-links-next': 'https://gorest.co.in/public/v2/users?page=2', 'x-links-previous': '', 'x-pagination-limit': '10', 'x-pagination-page': '1', 'x-pagination-pages': '299', 'x-pagination-total': '2986', 'x-permitted-cross-domain-policies': 'none', 'x-ratelimit-limit': '300', 'x-ratelimit-remaining': '299', 'x-ratelimit-reset': '0', 'x-request-id': '6383a3c5-afb1-43aa-8676-9f5ef12938b1', 'x-runtime': '0.050680', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=17kXz%2FYLSnpU2r9%2FsRCmk%2BJO3HXsLo4Dj08vSEK9f66mKDtnnxeWAUvpwGmZeIRlVY%2FPSZinVhj6NMqqvO%2B5bse4%2FB%2F1d5VAx8CPO3nug%2FcplAXIYiPPzUgopyyEoZY%3D"}]}', 'Content-Encoding': 'gzip', 'Server': 'cloudflare', 'CF-RAY': 'a26166dd9d541770-IAD', 'alt-svc': 'h3=":443"; ma=86400'} 
+ body=[{"id":8567750,"name":"Robot yjUdRlnQ","email":"robot.yjUdRlnQ@example.com","gender":"male","status":"active"},{"id":8567749,"name":"Robot hxcgdpgg","email":"robot.hxcgdpgg@example.com","gender":"male","status":"active"},{"id":8567748,"name":"Robot YubJnMEm","email":"robot.YubJnMEm@example.com","gender":"male","status":"active"},{"id":8567747,"name":"Robot bPUUumuZ","email":"robot.bPUUumuZ@example.com","gender":"male","status":"active"},{"id":8567746,"name":"Robot aeMTGxSp","email":"robot.aeMTGxSp@example.com","gender":"male","status":"active"},{"id":8567739,"name":"Robot LOoiPooW","email":"robot.LOoiPooW@example.com","gender":"male","status":"active"},{"id":8567738,"name":"Robot ZetFCvug","email":"robot.ZetFCvug@example.com","gender":"male","status":"active"},{"id":8567737,"name":"Robot ZOBLThHv","email":"robot.ZOBLThHv@example.com","gender":"male","status":"active"},{"id":8567736,"name":"Robot elNQBFtL","email":"robot.elNQBFtL@example.com","gender":"male","status":"active"},{"id":8567735,"name":"Robot fWFFBYdI","email":"robot.fWFFBYdI@example.com","gender":"male","status":"active"}] 
  </msg>
-<msg time="2026-08-03T03:50:36.533831" level="INFO">${resp} = &lt;Response [200]&gt;</msg>
+<msg time="2026-08-04T23:39:31.176186" level="INFO">${resp} = &lt;Response [200]&gt;</msg>
 <var>${resp}</var>
 <arg>gorest</arg>
 <arg>/users</arg>
 <arg>headers=${HEADERS}</arg>
 <doc>Sends a GET request on a previously created HTTP Session.</doc>
-<status status="PASS" start="2026-08-03T03:50:35.571585" elapsed="0.962272"/>
+<status status="PASS" start="2026-08-04T23:39:30.782306" elapsed="0.393903"/>
 </kw>
 <kw name="Status Should Be" owner="RequestsLibrary">
 <arg>200</arg>
 <arg>${resp}</arg>
 <doc>Fails if response status code is different than the expected.</doc>
-<status status="PASS" start="2026-08-03T03:50:36.534013" elapsed="0.000198"/>
+<status status="PASS" start="2026-08-04T23:39:31.176387" elapsed="0.000190"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-08-03T03:50:36.534839" level="INFO">${body} = [{'id': 8565050, 'name': 'Verda Cummings', 'email': 'Marcia51@yahoo.com', 'gender': 'male', 'status': 'active'}, {'id': 8565049, 'name': 'Alexandrea Vandervort', 'email': 'Faye23@yahoo.com', 'gender':...</msg>
+<msg time="2026-08-04T23:39:31.177125" level="INFO">${body} = [{'id': 8567750, 'name': 'Robot yjUdRlnQ', 'email': 'robot.yjUdRlnQ@example.com', 'gender': 'male', 'status': 'active'}, {'id': 8567749, 'name': 'Robot hxcgdpgg', 'email': 'robot.hxcgdpgg@example.com'...</msg>
 <var>${body}</var>
 <arg>${resp.json()}</arg>
 <doc>Returns the given values which can then be assigned to a variables.</doc>
-<status status="PASS" start="2026-08-03T03:50:36.534308" elapsed="0.000557"/>
+<status status="PASS" start="2026-08-04T23:39:31.176661" elapsed="0.000486"/>
 </kw>
 <kw name="Evaluate" owner="BuiltIn">
-<msg time="2026-08-03T03:50:36.535412" level="INFO">${length} = 10</msg>
+<msg time="2026-08-04T23:39:31.177653" level="INFO">${length} = 10</msg>
 <var>${length}</var>
 <arg>len(${body})</arg>
 <doc>Evaluates the given expression in Python and returns the result.</doc>
-<status status="PASS" start="2026-08-03T03:50:36.534957" elapsed="0.000482"/>
+<status status="PASS" start="2026-08-04T23:39:31.177231" elapsed="0.000442"/>
 </kw>
 <kw name="Should Be Equal As Integers" owner="BuiltIn">
-<msg time="2026-08-03T03:50:36.535643" level="INFO">Argument types are:
+<msg time="2026-08-04T23:39:31.177849" level="INFO">Argument types are:
 &lt;class 'int'&gt;
 &lt;class 'str'&gt;</msg>
 <arg>${length}</arg>
 <arg>10</arg>
 <doc>Fails if objects are unequal after converting them to integers.</doc>
-<status status="PASS" start="2026-08-03T03:50:36.535529" elapsed="0.000164"/>
+<status status="PASS" start="2026-08-04T23:39:31.177753" elapsed="0.000137"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-08-03T03:50:36.536215" level="INFO">${first_user} = {'id': 8565050, 'name': 'Verda Cummings', 'email': 'Marcia51@yahoo.com', 'gender': 'male', 'status': 'active'}</msg>
+<msg time="2026-08-04T23:39:31.178377" level="INFO">${first_user} = {'id': 8567750, 'name': 'Robot yjUdRlnQ', 'email': 'robot.yjUdRlnQ@example.com', 'gender': 'male', 'status': 'active'}</msg>
 <var>${first_user}</var>
 <arg>${body[0]}</arg>
 <doc>Returns the given values which can then be assigned to a variables.</doc>
-<status status="PASS" start="2026-08-03T03:50:36.535778" elapsed="0.000461"/>
+<status status="PASS" start="2026-08-04T23:39:31.177960" elapsed="0.000436"/>
 </kw>
 <kw name="Should Not Be Empty" owner="BuiltIn">
-<msg time="2026-08-03T03:50:36.536709" level="INFO">Length is 14.</msg>
+<msg time="2026-08-04T23:39:31.178779" level="INFO">Length is 14.</msg>
 <arg>${first_user['name']}</arg>
 <doc>Verifies that the given item is not empty.</doc>
-<status status="PASS" start="2026-08-03T03:50:36.536326" elapsed="0.000421"/>
+<status status="PASS" start="2026-08-04T23:39:31.178470" elapsed="0.000345"/>
 </kw>
 <kw name="Should Not Be Empty" owner="BuiltIn">
-<msg time="2026-08-03T03:50:36.537164" level="INFO">Length is 18.</msg>
+<msg time="2026-08-04T23:39:31.179168" level="INFO">Length is 26.</msg>
 <arg>${first_user['email']}</arg>
 <doc>Verifies that the given item is not empty.</doc>
-<status status="PASS" start="2026-08-03T03:50:36.536828" elapsed="0.000374"/>
+<status status="PASS" start="2026-08-04T23:39:31.178883" elapsed="0.000313"/>
 </kw>
 <kw name="Should Not Be Empty" owner="BuiltIn">
-<msg time="2026-08-03T03:50:36.537639" level="INFO">Length is 4.</msg>
+<msg time="2026-08-04T23:39:31.179566" level="INFO">Length is 4.</msg>
 <arg>${first_user['gender']}</arg>
 <doc>Verifies that the given item is not empty.</doc>
-<status status="PASS" start="2026-08-03T03:50:36.537281" elapsed="0.000396"/>
+<status status="PASS" start="2026-08-04T23:39:31.179279" elapsed="0.000316"/>
 </kw>
 <kw name="Should Not Be Empty" owner="BuiltIn">
-<msg time="2026-08-03T03:50:36.538173" level="INFO">Length is 6.</msg>
+<msg time="2026-08-04T23:39:31.179944" level="INFO">Length is 6.</msg>
 <arg>${first_user['status']}</arg>
 <doc>Verifies that the given item is not empty.</doc>
-<status status="PASS" start="2026-08-03T03:50:36.537757" elapsed="0.000470"/>
+<status status="PASS" start="2026-08-04T23:39:31.179662" elapsed="0.000310"/>
 </kw>
 <kw name="Set Suite Variable" owner="BuiltIn">
-<msg time="2026-08-03T03:50:36.538767" level="INFO">${INITIAL_USER_ID} = 8565050</msg>
+<msg time="2026-08-04T23:39:31.180414" level="INFO">${INITIAL_USER_ID} = 8567750</msg>
 <arg>${INITIAL_USER_ID}</arg>
 <arg>${first_user['id']}</arg>
 <doc>Makes a variable available everywhere within the scope of the current suite.</doc>
-<status status="PASS" start="2026-08-03T03:50:36.538332" elapsed="0.000475"/>
+<status status="PASS" start="2026-08-04T23:39:31.180053" elapsed="0.000391"/>
 </kw>
-<status status="PASS" start="2026-08-03T03:50:35.571326" elapsed="0.967572"/>
+<status status="PASS" start="2026-08-04T23:39:30.782083" elapsed="0.398436">*HTML* &lt;span class="merge"&gt;Test has been re-executed and results merged.&lt;/span&gt;&lt;hr&gt;&lt;span class="new-status"&gt;New status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;</status>
 </test>
 <test id="s1-s3-t2" name="GET users by id" line="26">
 <kw name="GET On Session" owner="RequestsLibrary">
-<msg time="2026-08-03T03:50:36.874673" level="INFO">GET Request : url=https://gorest.co.in/public/v2/users/8565050 
- path_url=/public/v2/users/8565050 
+<msg time="2026-08-04T23:39:31.533457" level="INFO">GET Request : url=https://gorest.co.in/public/v2/users/8567750 
+ path_url=/public/v2/users/8567750 
  headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer 17f269f9d685aa14cb4dc8d5725c77b266935c5874c598986bda3d7fbe1a51fe'} 
  body=None 
  </msg>
-<msg time="2026-08-03T03:50:36.874789" level="INFO">GET Response : url=https://gorest.co.in/public/v2/users/8565050 
+<msg time="2026-08-04T23:39:31.533561" level="INFO">GET Response : url=https://gorest.co.in/public/v2/users/8567750 
  status=200, reason=OK 
- headers={'Date': 'Mon, 03 Aug 2026 03:50:36 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Cache-Control': 'max-age=0, private, must-revalidate', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-upIDNnqOCMjNosV9TrHJkw=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'etag': 'W/"fe0c9a2f06d006b9846156f5f15b5865"', 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-ratelimit-limit': '300', 'x-ratelimit-remaining': '299', 'x-ratelimit-reset': '0', 'x-request-id': 'ad89be68-bb52-4af0-b013-968faefe336e', 'x-runtime': '0.030711', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=9N%2F3mz9myG6h4MCIP3oXRH8ycz%2F%2Fnh5rmhYA7ka6%2B25FJ6HOomq5ZfyqB5u%2FLp9p9KKh2KvaX%2FBDD0qO7138PVqBHdUZDqKoMXqk8H6yObZF5sLW%2BCgwPx1zpFA%2BPLo%3D"}]}', 'Content-Encoding': 'gzip', 'Server': 'cloudflare', 'CF-RAY': 'a2525bee6f682238-ORD', 'alt-svc': 'h3=":443"; ma=86400'} 
- body={"id":8565050,"name":"Verda Cummings","email":"Marcia51@yahoo.com","gender":"male","status":"active"} 
+ headers={'Date': 'Tue, 04 Aug 2026 23:39:31 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Cache-Control': 'max-age=0, private, must-revalidate', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-SRXE6NFMO3ki3Ip3z+nYkA=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'etag': 'W/"3db48c2d498be950f4c93cfbcab77d5f"', 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-ratelimit-limit': '300', 'x-ratelimit-remaining': '299', 'x-ratelimit-reset': '0', 'x-request-id': '877ae3c5-ad87-42bc-9e61-d859e28591c8', 'x-runtime': '0.042834', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=8MpjSILFveKGK%2Fu2sbRmTMEovEG9gxusr7DoaRl53UCawLmSFMkh7sEzpsE0oGdGyuscIVWUrSBhP59kRjXHSi8zGnhVD%2FIRhW%2FR%2BG%2BH%2FcJ%2FGnHuaBj1It39W%2BS%2FBHw%3D"}]}', 'Content-Encoding': 'gzip', 'Server': 'cloudflare', 'CF-RAY': 'a26166dfebcc1770-IAD', 'alt-svc': 'h3=":443"; ma=86400'} 
+ body={"id":8567750,"name":"Robot yjUdRlnQ","email":"robot.yjUdRlnQ@example.com","gender":"male","status":"active"} 
  </msg>
-<msg time="2026-08-03T03:50:36.874924" level="INFO">${resp} = &lt;Response [200]&gt;</msg>
+<msg time="2026-08-04T23:39:31.533687" level="INFO">${resp} = &lt;Response [200]&gt;</msg>
 <var>${resp}</var>
 <arg>gorest</arg>
 <arg>/users/${INITIAL_USER_ID}</arg>
 <arg>headers=${HEADERS}</arg>
 <doc>Sends a GET request on a previously created HTTP Session.</doc>
-<status status="PASS" start="2026-08-03T03:50:36.539497" elapsed="0.335458"/>
+<status status="PASS" start="2026-08-04T23:39:31.180934" elapsed="0.352774"/>
 </kw>
 <kw name="Status Should Be" owner="RequestsLibrary">
 <arg>200</arg>
 <arg>${resp}</arg>
 <doc>Fails if response status code is different than the expected.</doc>
-<status status="PASS" start="2026-08-03T03:50:36.875125" elapsed="0.000199"/>
+<status status="PASS" start="2026-08-04T23:39:31.533857" elapsed="0.000184"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-08-03T03:50:36.875945" level="INFO">${user} = {'id': 8565050, 'name': 'Verda Cummings', 'email': 'Marcia51@yahoo.com', 'gender': 'male', 'status': 'active'}</msg>
+<msg time="2026-08-04T23:39:31.534578" level="INFO">${user} = {'id': 8567750, 'name': 'Robot yjUdRlnQ', 'email': 'robot.yjUdRlnQ@example.com', 'gender': 'male', 'status': 'active'}</msg>
 <var>${user}</var>
 <arg>${resp.json()}</arg>
 <doc>Returns the given values which can then be assigned to a variables.</doc>
-<status status="PASS" start="2026-08-03T03:50:36.875447" elapsed="0.000527"/>
+<status status="PASS" start="2026-08-04T23:39:31.534122" elapsed="0.000477"/>
 </kw>
 <kw name="Should Not Be Empty" owner="BuiltIn">
-<msg time="2026-08-03T03:50:36.876469" level="INFO">Length is 14.</msg>
+<msg time="2026-08-04T23:39:31.535002" level="INFO">Length is 14.</msg>
 <arg>${user['name']}</arg>
 <doc>Verifies that the given item is not empty.</doc>
-<status status="PASS" start="2026-08-03T03:50:36.876067" elapsed="0.000443"/>
+<status status="PASS" start="2026-08-04T23:39:31.534678" elapsed="0.000355"/>
 </kw>
 <kw name="Should Not Be Empty" owner="BuiltIn">
-<msg time="2026-08-03T03:50:36.876964" level="INFO">Length is 18.</msg>
+<msg time="2026-08-04T23:39:31.535431" level="INFO">Length is 26.</msg>
 <arg>${user['email']}</arg>
 <doc>Verifies that the given item is not empty.</doc>
-<status status="PASS" start="2026-08-03T03:50:36.876594" elapsed="0.000408"/>
+<status status="PASS" start="2026-08-04T23:39:31.535105" elapsed="0.000356"/>
 </kw>
 <kw name="Should Not Be Empty" owner="BuiltIn">
-<msg time="2026-08-03T03:50:36.877465" level="INFO">Length is 4.</msg>
+<msg time="2026-08-04T23:39:31.535822" level="INFO">Length is 4.</msg>
 <arg>${user['gender']}</arg>
 <doc>Verifies that the given item is not empty.</doc>
-<status status="PASS" start="2026-08-03T03:50:36.877082" elapsed="0.000423"/>
+<status status="PASS" start="2026-08-04T23:39:31.535531" elapsed="0.000370"/>
 </kw>
 <kw name="Should Not Be Empty" owner="BuiltIn">
-<msg time="2026-08-03T03:50:36.877994" level="INFO">Length is 6.</msg>
+<msg time="2026-08-04T23:39:31.536285" level="INFO">Length is 6.</msg>
 <arg>${user['status']}</arg>
 <doc>Verifies that the given item is not empty.</doc>
-<status status="PASS" start="2026-08-03T03:50:36.877644" elapsed="0.000388"/>
+<status status="PASS" start="2026-08-04T23:39:31.535972" elapsed="0.000343"/>
 </kw>
-<status status="PASS" start="2026-08-03T03:50:36.539105" elapsed="0.339019"/>
+<status status="PASS" start="2026-08-04T23:39:31.180664" elapsed="0.355731">*HTML* &lt;span class="merge"&gt;Test has been re-executed and results merged.&lt;/span&gt;&lt;hr&gt;&lt;span class="new-status"&gt;New status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;</status>
 </test>
 <test id="s1-s3-t3" name="GET users invalid id" line="35">
 <kw name="GET On Session" owner="RequestsLibrary">
-<msg time="2026-08-03T03:50:37.206662" level="INFO">GET Request : url=https://gorest.co.in/public/v2/users/abc123 
+<msg time="2026-08-04T23:39:31.871716" level="INFO">GET Request : url=https://gorest.co.in/public/v2/users/abc123 
  path_url=/public/v2/users/abc123 
  headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer 17f269f9d685aa14cb4dc8d5725c77b266935c5874c598986bda3d7fbe1a51fe'} 
  body=None 
  </msg>
-<msg time="2026-08-03T03:50:37.206772" level="INFO">GET Response : url=https://gorest.co.in/public/v2/users/abc123 
+<msg time="2026-08-04T23:39:31.871819" level="INFO">GET Response : url=https://gorest.co.in/public/v2/users/abc123 
  status=404, reason=Not Found 
- headers={'Date': 'Mon, 03 Aug 2026 03:50:37 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '32', 'Connection': 'keep-alive', 'Cache-Control': 'no-cache', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-89GePKhDAERV0frN3AkAvA=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-ratelimit-limit': '300', 'x-ratelimit-remaining': '299', 'x-ratelimit-reset': '0', 'x-request-id': '84ae8449-a6c4-483d-932d-0b8a64f18f32', 'x-runtime': '0.026989', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=4BrRk2jOIkGiS8DlTMXF970NB7VkqY04AJbPRiGudaYmWlHAnuQgsswZ7YLU83QfX%2BhZ2AZHfuD4QGP%2FUDxp026TWswVUd3d9v6CU6XAo4n%2Bcv%2BLa%2BUcN5AbMZ4iU%2Bg%3D"}]}', 'Server': 'cloudflare', 'CF-RAY': 'a2525bf088bb2238-ORD', 'alt-svc': 'h3=":443"; ma=86400'} 
+ headers={'Date': 'Tue, 04 Aug 2026 23:39:31 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '32', 'Connection': 'keep-alive', 'Cache-Control': 'no-cache', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-4W1Hgyxpqyyk7WoewdIqgA=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-ratelimit-limit': '300', 'x-ratelimit-remaining': '299', 'x-ratelimit-reset': '0', 'x-request-id': '96cf4e5d-8fea-40bf-a5c1-e61edea54036', 'x-runtime': '0.028605', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=055hNegDzABwRYN829X1L2ENaHNjAHfcVtmJG2cLZDt3YQYRGGrfrxiHnk5UG13Je2AIdsWGdkxF1e%2F5xYFndP0oGyCzYyIub7VwxEeUDc0hR15UBo1IIheUB%2Bv3HzM%3D"}]}', 'Server': 'cloudflare', 'CF-RAY': 'a26166e22a251770-IAD', 'alt-svc': 'h3=":443"; ma=86400'} 
  body={"message":"Resource not found"} 
  </msg>
-<msg time="2026-08-03T03:50:37.206897" level="INFO">${resp} = &lt;Response [404]&gt;</msg>
+<msg time="2026-08-04T23:39:31.871937" level="INFO">${resp} = &lt;Response [404]&gt;</msg>
 <var>${resp}</var>
 <arg>gorest</arg>
 <arg>/users/abc123</arg>
 <arg>headers=${HEADERS}</arg>
 <arg>expected_status=404</arg>
 <doc>Sends a GET request on a previously created HTTP Session.</doc>
-<status status="PASS" start="2026-08-03T03:50:36.878732" elapsed="0.328191"/>
+<status status="PASS" start="2026-08-04T23:39:31.536807" elapsed="0.335152"/>
 </kw>
 <kw name="Status Should Be" owner="RequestsLibrary">
 <arg>404</arg>
 <arg>${resp}</arg>
 <doc>Fails if response status code is different than the expected.</doc>
-<status status="PASS" start="2026-08-03T03:50:37.207082" elapsed="0.000220"/>
+<status status="PASS" start="2026-08-04T23:39:31.872113" elapsed="0.000222"/>
 </kw>
 <kw name="Should Be Equal" owner="BuiltIn">
 <arg>${resp.json()['message']}</arg>
 <arg>Resource not found</arg>
 <doc>Fails if the given objects are unequal.</doc>
-<status status="PASS" start="2026-08-03T03:50:37.207436" elapsed="0.000471"/>
+<status status="PASS" start="2026-08-04T23:39:31.872426" elapsed="0.000440"/>
 </kw>
-<status status="PASS" start="2026-08-03T03:50:36.878315" elapsed="0.329692"/>
+<status status="PASS" start="2026-08-04T23:39:31.536547" elapsed="0.336410">*HTML* &lt;span class="merge"&gt;Test has been re-executed and results merged.&lt;/span&gt;&lt;hr&gt;&lt;span class="new-status"&gt;New status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;</status>
 </test>
 <test id="s1-s3-t4" name="POST users" line="40">
 <kw name="Generate Random String" owner="String">
-<msg time="2026-08-03T03:50:37.208803" level="INFO">${random_suffix} = lPRihSnk</msg>
+<msg time="2026-08-04T23:39:31.873680" level="INFO">${random_suffix} = KqnbrKKy</msg>
 <var>${random_suffix}</var>
 <arg>8</arg>
 <arg>[LETTERS]</arg>
 <doc>Generates a string with a desired ``length`` from the given ``chars``.</doc>
-<status status="PASS" start="2026-08-03T03:50:37.208549" elapsed="0.000280"/>
+<status status="PASS" start="2026-08-04T23:39:31.873432" elapsed="0.000277"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-08-03T03:50:37.209065" level="INFO">${new_name} = Robot lPRihSnk</msg>
+<msg time="2026-08-04T23:39:31.873988" level="INFO">${new_name} = Robot KqnbrKKy</msg>
 <var>${new_name}</var>
 <arg>Robot ${random_suffix}</arg>
 <doc>Returns the given values which can then be assigned to a variables.</doc>
-<status status="PASS" start="2026-08-03T03:50:37.208923" elapsed="0.000164"/>
+<status status="PASS" start="2026-08-04T23:39:31.873828" elapsed="0.000186"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-08-03T03:50:37.209294" level="INFO">${new_email} = robot.lPRihSnk@example.com</msg>
+<msg time="2026-08-04T23:39:31.874289" level="INFO">${new_email} = robot.KqnbrKKy@example.com</msg>
 <var>${new_email}</var>
 <arg>robot.${random_suffix}@example.com</arg>
 <doc>Returns the given values which can then be assigned to a variables.</doc>
-<status status="PASS" start="2026-08-03T03:50:37.209170" elapsed="0.000149"/>
+<status status="PASS" start="2026-08-04T23:39:31.874119" elapsed="0.000200"/>
 </kw>
 <kw name="Set Suite Variable" owner="BuiltIn">
-<msg time="2026-08-03T03:50:37.209604" level="INFO">${NEW_NAME} = Robot lPRihSnk</msg>
+<msg time="2026-08-04T23:39:31.874538" level="INFO">${NEW_NAME} = Robot KqnbrKKy</msg>
 <arg>${NEW_NAME}</arg>
 <arg>${new_name}</arg>
 <doc>Makes a variable available everywhere within the scope of the current suite.</doc>
-<status status="PASS" start="2026-08-03T03:50:37.209454" elapsed="0.000185"/>
+<status status="PASS" start="2026-08-04T23:39:31.874411" elapsed="0.000154"/>
 </kw>
 <kw name="Set Suite Variable" owner="BuiltIn">
-<msg time="2026-08-03T03:50:37.209864" level="INFO">${NEW_EMAIL} = robot.lPRihSnk@example.com</msg>
+<msg time="2026-08-04T23:39:31.874742" level="INFO">${NEW_EMAIL} = robot.KqnbrKKy@example.com</msg>
 <arg>${NEW_EMAIL}</arg>
 <arg>${new_email}</arg>
 <doc>Makes a variable available everywhere within the scope of the current suite.</doc>
-<status status="PASS" start="2026-08-03T03:50:37.209732" elapsed="0.000164"/>
+<status status="PASS" start="2026-08-04T23:39:31.874638" elapsed="0.000127"/>
 </kw>
 <kw name="Create Dictionary" owner="BuiltIn">
-<msg time="2026-08-03T03:50:37.210216" level="INFO">${payload} = {'name': 'Robot lPRihSnk', 'email': 'robot.lPRihSnk@example.com', 'gender': 'male', 'status': 'active'}</msg>
+<msg time="2026-08-04T23:39:31.875030" level="INFO">${payload} = {'name': 'Robot KqnbrKKy', 'email': 'robot.KqnbrKKy@example.com', 'gender': 'male', 'status': 'active'}</msg>
 <var>${payload}</var>
 <arg>name=${new_name}</arg>
 <arg>email=${new_email}</arg>
 <arg>gender=male</arg>
 <arg>status=active</arg>
 <doc>Creates and returns a dictionary based on the given ``items``.</doc>
-<status status="PASS" start="2026-08-03T03:50:37.209980" elapsed="0.000260"/>
+<status status="PASS" start="2026-08-04T23:39:31.874834" elapsed="0.000214"/>
 </kw>
 <kw name="POST On Session" owner="RequestsLibrary">
-<msg time="2026-08-03T03:50:37.569188" level="INFO">POST Request : url=https://gorest.co.in/public/v2/users 
+<msg time="2026-08-04T23:39:32.237089" level="INFO">POST Request : url=https://gorest.co.in/public/v2/users 
  path_url=/public/v2/users 
  headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer 17f269f9d685aa14cb4dc8d5725c77b266935c5874c598986bda3d7fbe1a51fe', 'Content-Length': '103', 'Content-Type': 'application/json'} 
- body=b'{"name": "Robot lPRihSnk", "email": "robot.lPRihSnk@example.com", "gender": "male", "status": "active"}' 
+ body=b'{"name": "Robot KqnbrKKy", "email": "robot.KqnbrKKy@example.com", "gender": "male", "status": "active"}' 
  </msg>
-<msg time="2026-08-03T03:50:37.569304" level="INFO">POST Response : url=https://gorest.co.in/public/v2/users 
+<msg time="2026-08-04T23:39:32.237195" level="INFO">POST Response : url=https://gorest.co.in/public/v2/users 
  status=201, reason=Created 
- headers={'Date': 'Mon, 03 Aug 2026 03:50:37 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '109', 'Connection': 'keep-alive', 'Cache-Control': 'max-age=0, private, must-revalidate', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-m8DYIFVPLdyqez/E9MHBWQ=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'etag': 'W/"dbab09827b1bef7e5111b6cbb7eca7a2"', 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'location': 'https://gorest.co.in/public/v2/users/8565668', 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-ratelimit-limit': '300', 'x-ratelimit-remaining': '299', 'x-ratelimit-reset': '0', 'x-request-id': '2bb30af6-cf1b-4f46-b0de-c0fff7d49f30', 'x-runtime': '0.056993', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=6v%2BaM6Y64OpWWHyJ2RqwAlmK%2B3b5q%2FiciKurCenkvkeHXfUJ9zwJODxPwGRkPZVQDHrcBwxdbbUlwdPPg%2F6%2FgZeEUOkPcuV0B6kS5k5td4RX88bnIg1cX8cysZvtNQ0%3D"}]}', 'Server': 'cloudflare', 'CF-RAY': 'a2525bf299f32238-ORD', 'alt-svc': 'h3=":443"; ma=86400'} 
- body={"id":8565668,"name":"Robot lPRihSnk","email":"robot.lPRihSnk@example.com","gender":"male","status":"active"} 
+ headers={'Date': 'Tue, 04 Aug 2026 23:39:32 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '109', 'Connection': 'keep-alive', 'Cache-Control': 'max-age=0, private, must-revalidate', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-K9Mn1/jp6zWJ9z2gUcq9Aw=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'etag': 'W/"a69b350810fef7c23812df3b6330d067"', 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'location': 'https://gorest.co.in/public/v2/users/8568103', 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-ratelimit-limit': '300', 'x-ratelimit-remaining': '299', 'x-ratelimit-reset': '0', 'x-request-id': 'db44021f-01c6-443c-9bfb-4866344e5e66', 'x-runtime': '0.053960', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=cKaUisFQi90PhT6wqCU%2FFmjgWn%2FgjjECP9vC%2B%2FnhUCFI7c2LYs3vlmMLJD6l0%2FjpQzfdMwYjyr%2BJDl%2FRfMc8qRvcmLHYsT25mXBEEAfyj94KNxBYAuYX%2BVr7gaC3kc4%3D"}]}', 'Server': 'cloudflare', 'CF-RAY': 'a26166e43fec1770-IAD', 'alt-svc': 'h3=":443"; ma=86400'} 
+ body={"id":8568103,"name":"Robot KqnbrKKy","email":"robot.KqnbrKKy@example.com","gender":"male","status":"active"} 
  </msg>
-<msg time="2026-08-03T03:50:37.569540" level="INFO">${resp} = &lt;Response [201]&gt;</msg>
+<msg time="2026-08-04T23:39:32.237401" level="INFO">${resp} = &lt;Response [201]&gt;</msg>
 <var>${resp}</var>
 <arg>gorest</arg>
 <arg>/users</arg>
 <arg>headers=${HEADERS}</arg>
 <arg>json=${payload}</arg>
 <doc>Sends a POST request on a previously created HTTP Session.</doc>
-<status status="PASS" start="2026-08-03T03:50:37.210331" elapsed="0.359243"/>
+<status status="PASS" start="2026-08-04T23:39:31.875123" elapsed="0.362301"/>
 </kw>
 <kw name="Status Should Be" owner="RequestsLibrary">
 <arg>201</arg>
 <arg>${resp}</arg>
 <doc>Fails if response status code is different than the expected.</doc>
-<status status="PASS" start="2026-08-03T03:50:37.569758" elapsed="0.000234"/>
+<status status="PASS" start="2026-08-04T23:39:32.237583" elapsed="0.000198"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-08-03T03:50:37.570603" level="INFO">${created_user} = {'id': 8565668, 'name': 'Robot lPRihSnk', 'email': 'robot.lPRihSnk@example.com', 'gender': 'male', 'status': 'active'}</msg>
+<msg time="2026-08-04T23:39:32.238348" level="INFO">${created_user} = {'id': 8568103, 'name': 'Robot KqnbrKKy', 'email': 'robot.KqnbrKKy@example.com', 'gender': 'male', 'status': 'active'}</msg>
 <var>${created_user}</var>
 <arg>${resp.json()}</arg>
 <doc>Returns the given values which can then be assigned to a variables.</doc>
-<status status="PASS" start="2026-08-03T03:50:37.570089" elapsed="0.000540"/>
+<status status="PASS" start="2026-08-04T23:39:32.237866" elapsed="0.000504"/>
 </kw>
 <kw name="Should Be Equal" owner="BuiltIn">
 <arg>${created_user['name']}</arg>
 <arg>${new_name}</arg>
 <doc>Fails if the given objects are unequal.</doc>
-<status status="PASS" start="2026-08-03T03:50:37.570729" elapsed="0.000417"/>
+<status status="PASS" start="2026-08-04T23:39:32.238458" elapsed="0.000372"/>
 </kw>
 <kw name="Should Be Equal" owner="BuiltIn">
 <arg>${created_user['email']}</arg>
 <arg>${new_email}</arg>
 <doc>Fails if the given objects are unequal.</doc>
-<status status="PASS" start="2026-08-03T03:50:37.571239" elapsed="0.000430"/>
+<status status="PASS" start="2026-08-04T23:39:32.238913" elapsed="0.000365"/>
 </kw>
 <kw name="Should Be Equal" owner="BuiltIn">
 <arg>${created_user['gender']}</arg>
 <arg>male</arg>
 <doc>Fails if the given objects are unequal.</doc>
-<status status="PASS" start="2026-08-03T03:50:37.571773" elapsed="0.000400"/>
+<status status="PASS" start="2026-08-04T23:39:32.239358" elapsed="0.000316"/>
 </kw>
 <kw name="Should Be Equal" owner="BuiltIn">
 <arg>${created_user['status']}</arg>
 <arg>active</arg>
 <doc>Fails if the given objects are unequal.</doc>
-<status status="PASS" start="2026-08-03T03:50:37.572265" elapsed="0.000406"/>
+<status status="PASS" start="2026-08-04T23:39:32.239750" elapsed="0.000306"/>
 </kw>
 <kw name="Set Suite Variable" owner="BuiltIn">
-<msg time="2026-08-03T03:50:37.573238" level="INFO">${CREATED_USER_ID} = 8565668</msg>
+<msg time="2026-08-04T23:39:32.240546" level="INFO">${CREATED_USER_ID} = 8568103</msg>
 <arg>${CREATED_USER_ID}</arg>
 <arg>${created_user['id']}</arg>
 <doc>Makes a variable available everywhere within the scope of the current suite.</doc>
-<status status="PASS" start="2026-08-03T03:50:37.572771" elapsed="0.000510"/>
+<status status="PASS" start="2026-08-04T23:39:32.240141" elapsed="0.000438"/>
 </kw>
-<status status="PASS" start="2026-08-03T03:50:37.208175" elapsed="0.365248"/>
+<status status="PASS" start="2026-08-04T23:39:31.873127" elapsed="0.367530">*HTML* &lt;span class="merge"&gt;Test has been re-executed and results merged.&lt;/span&gt;&lt;hr&gt;&lt;span class="new-status"&gt;New status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;</status>
 </test>
 <test id="s1-s3-t5" name="POST users blank name" line="56">
 <kw name="Create Dictionary" owner="BuiltIn">
-<msg time="2026-08-03T03:50:37.574197" level="INFO">${payload} = {'email': 'robot.blank@example.com', 'gender': 'male', 'status': 'active'}</msg>
+<msg time="2026-08-04T23:39:32.241229" level="INFO">${payload} = {'email': 'robot.blank@example.com', 'gender': 'male', 'status': 'active'}</msg>
 <var>${payload}</var>
 <arg>email=robot.blank@example.com</arg>
 <arg>gender=male</arg>
 <arg>status=active</arg>
 <doc>Creates and returns a dictionary based on the given ``items``.</doc>
-<status status="PASS" start="2026-08-03T03:50:37.574016" elapsed="0.000205"/>
+<status status="PASS" start="2026-08-04T23:39:32.241081" elapsed="0.000183"/>
 </kw>
 <kw name="POST On Session" owner="RequestsLibrary">
-<msg time="2026-08-03T03:50:37.911924" level="INFO">POST Request : url=https://gorest.co.in/public/v2/users 
+<msg time="2026-08-04T23:39:32.584690" level="INFO">POST Request : url=https://gorest.co.in/public/v2/users 
  path_url=/public/v2/users 
  headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer 17f269f9d685aa14cb4dc8d5725c77b266935c5874c598986bda3d7fbe1a51fe', 'Content-Length': '74', 'Content-Type': 'application/json'} 
  body=b'{"email": "robot.blank@example.com", "gender": "male", "status": "active"}' 
  </msg>
-<msg time="2026-08-03T03:50:37.912032" level="INFO">POST Response : url=https://gorest.co.in/public/v2/users 
+<msg time="2026-08-04T23:39:32.584789" level="INFO">POST Response : url=https://gorest.co.in/public/v2/users 
  status=422, reason=Unprocessable Entity 
- headers={'Date': 'Mon, 03 Aug 2026 03:50:37 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '45', 'Connection': 'keep-alive', 'Cache-Control': 'no-cache', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-0GbAuwEP1c4HifbGFItnMw=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-ratelimit-limit': '300', 'x-ratelimit-remaining': '299', 'x-ratelimit-reset': '0', 'x-request-id': '32ee9508-6ad8-425a-9fa0-8b2948dd5f7e', 'x-runtime': '0.034665', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=hAwSs%2Bqe6qlIxiceoq62WexywEv6WViZSuLtwSfaAR7PEYbk972RVln128vJrYbVHO5p454oGkvlBB94ixv5Vazo9gCE6UatpbwQOCX7MTXdrnTOEH3OqEIJY%2BldhKc%3D"}]}', 'Server': 'cloudflare', 'CF-RAY': 'a2525bf4db4f2238-ORD', 'alt-svc': 'h3=":443"; ma=86400'} 
+ headers={'Date': 'Tue, 04 Aug 2026 23:39:32 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '45', 'Connection': 'keep-alive', 'Cache-Control': 'no-cache', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-ZxvDeDJCGNDcCcxf5DCeHQ=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-ratelimit-limit': '300', 'x-ratelimit-remaining': '299', 'x-ratelimit-reset': '0', 'x-request-id': 'a84e4eb1-a3aa-4f78-8bef-e6d9ebc1b65c', 'x-runtime': '0.038168', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=iIDhWd5GA%2Fm%2FuTjXkCPu0P%2BeCzdmjeEvo1EayipXjK57%2BGc47XAa%2Bho72bbKfzLZpghtK2Oodp%2F8laWA%2B9qYOCk%2F38pQQGsaBOTpBppQCdrhHdF3BGofvf33aAZuw44%3D"}]}', 'Server': 'cloudflare', 'CF-RAY': 'a26166e68dff1770-IAD', 'alt-svc': 'h3=":443"; ma=86400'} 
  body=[{"field":"name","message":"can't be blank"}] 
  </msg>
-<msg time="2026-08-03T03:50:37.912151" level="INFO">${resp} = &lt;Response [422]&gt;</msg>
+<msg time="2026-08-04T23:39:32.584908" level="INFO">${resp} = &lt;Response [422]&gt;</msg>
 <var>${resp}</var>
 <arg>gorest</arg>
 <arg>/users</arg>
@@ -560,64 +560,64 @@
 <arg>json=${payload}</arg>
 <arg>expected_status=422</arg>
 <doc>Sends a POST request on a previously created HTTP Session.</doc>
-<status status="PASS" start="2026-08-03T03:50:37.574312" elapsed="0.337865"/>
+<status status="PASS" start="2026-08-04T23:39:32.241344" elapsed="0.343586"/>
 </kw>
 <kw name="Status Should Be" owner="RequestsLibrary">
 <arg>422</arg>
 <arg>${resp}</arg>
 <doc>Fails if response status code is different than the expected.</doc>
-<status status="PASS" start="2026-08-03T03:50:37.912331" elapsed="0.000231"/>
+<status status="PASS" start="2026-08-04T23:39:32.585093" elapsed="0.000218"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-08-03T03:50:37.913152" level="INFO">${errors} = [{'field': 'name', 'message': "can't be blank"}]</msg>
+<msg time="2026-08-04T23:39:32.585839" level="INFO">${errors} = [{'field': 'name', 'message': "can't be blank"}]</msg>
 <var>${errors}</var>
 <arg>${resp.json()}</arg>
 <doc>Returns the given values which can then be assigned to a variables.</doc>
-<status status="PASS" start="2026-08-03T03:50:37.912658" elapsed="0.000519"/>
+<status status="PASS" start="2026-08-04T23:39:32.585397" elapsed="0.000463"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-08-03T03:50:37.913735" level="INFO">${first_error} = {'field': 'name', 'message': "can't be blank"}</msg>
+<msg time="2026-08-04T23:39:32.586347" level="INFO">${first_error} = {'field': 'name', 'message': "can't be blank"}</msg>
 <var>${first_error}</var>
 <arg>${errors[0]}</arg>
 <doc>Returns the given values which can then be assigned to a variables.</doc>
-<status status="PASS" start="2026-08-03T03:50:37.913267" elapsed="0.000492"/>
+<status status="PASS" start="2026-08-04T23:39:32.585940" elapsed="0.000427"/>
 </kw>
 <kw name="Should Be Equal" owner="BuiltIn">
 <arg>${first_error['field']}</arg>
 <arg>name</arg>
 <doc>Fails if the given objects are unequal.</doc>
-<status status="PASS" start="2026-08-03T03:50:37.913850" elapsed="0.000392"/>
+<status status="PASS" start="2026-08-04T23:39:32.586451" elapsed="0.000349"/>
 </kw>
 <kw name="Should Be Equal" owner="BuiltIn">
 <arg>${first_error['message']}</arg>
 <arg>can't be blank</arg>
 <doc>Fails if the given objects are unequal.</doc>
-<status status="PASS" start="2026-08-03T03:50:37.914357" elapsed="0.000379"/>
+<status status="PASS" start="2026-08-04T23:39:32.586882" elapsed="0.000318"/>
 </kw>
-<status status="PASS" start="2026-08-03T03:50:37.573638" elapsed="0.341193"/>
+<status status="PASS" start="2026-08-04T23:39:32.240809" elapsed="0.346491">*HTML* &lt;span class="merge"&gt;Test has been re-executed and results merged.&lt;/span&gt;&lt;hr&gt;&lt;span class="new-status"&gt;New status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;</status>
 </test>
 <test id="s1-s3-t6" name="POST users blank email" line="65">
 <kw name="Create Dictionary" owner="BuiltIn">
-<msg time="2026-08-03T03:50:37.915604" level="INFO">${payload} = {'name': 'Robot Blank Email', 'gender': 'male', 'status': 'active'}</msg>
+<msg time="2026-08-04T23:39:32.587885" level="INFO">${payload} = {'name': 'Robot Blank Email', 'gender': 'male', 'status': 'active'}</msg>
 <var>${payload}</var>
 <arg>name=Robot Blank Email</arg>
 <arg>gender=male</arg>
 <arg>status=active</arg>
 <doc>Creates and returns a dictionary based on the given ``items``.</doc>
-<status status="PASS" start="2026-08-03T03:50:37.915428" elapsed="0.000201"/>
+<status status="PASS" start="2026-08-04T23:39:32.587735" elapsed="0.000170"/>
 </kw>
 <kw name="POST On Session" owner="RequestsLibrary">
-<msg time="2026-08-03T03:50:38.253098" level="INFO">POST Request : url=https://gorest.co.in/public/v2/users 
+<msg time="2026-08-04T23:39:32.932323" level="INFO">POST Request : url=https://gorest.co.in/public/v2/users 
  path_url=/public/v2/users 
  headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer 17f269f9d685aa14cb4dc8d5725c77b266935c5874c598986bda3d7fbe1a51fe', 'Content-Length': '67', 'Content-Type': 'application/json'} 
  body=b'{"name": "Robot Blank Email", "gender": "male", "status": "active"}' 
  </msg>
-<msg time="2026-08-03T03:50:38.253247" level="INFO">POST Response : url=https://gorest.co.in/public/v2/users 
+<msg time="2026-08-04T23:39:32.932478" level="INFO">POST Response : url=https://gorest.co.in/public/v2/users 
  status=422, reason=Unprocessable Entity 
- headers={'Date': 'Mon, 03 Aug 2026 03:50:38 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '46', 'Connection': 'keep-alive', 'Cache-Control': 'no-cache', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-oMxX6k4YgCp3G5BrvOfQ8w=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-ratelimit-limit': '300', 'x-ratelimit-remaining': '299', 'x-ratelimit-reset': '0', 'x-request-id': '98163129-8337-458b-970b-01fcce94f3db', 'x-runtime': '0.031532', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=bTQMGp58Tgxt%2BVvJGhFdzSZF%2B1ca%2FXaithqKFn5u80As5n46PYmMJwNkoqoMPMusrKaTzmvoCTG6ldjJxRMeve18H5jZOm%2BQr7FfLJuPoq6ks9Q0ynDJ67o4nnfUJOo%3D"}]}', 'Server': 'cloudflare', 'CF-RAY': 'a2525bf6fc942238-ORD', 'alt-svc': 'h3=":443"; ma=86400'} 
+ headers={'Date': 'Tue, 04 Aug 2026 23:39:32 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '46', 'Connection': 'keep-alive', 'Cache-Control': 'no-cache', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-nL1QSUZC0bGZCsnV2afetg=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-ratelimit-limit': '300', 'x-ratelimit-remaining': '299', 'x-ratelimit-reset': '0', 'x-request-id': '522c8c6a-cb91-40bf-b553-640590a5d230', 'x-runtime': '0.037739', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=ktiyq%2Bx4lwbXQ3vBNzTF5%2FU6pyCxEyfYoKkkxDHpp459ojh2qm9t9O%2BCpQiLjfIpkq2t4UJrGT3zaPGLjJwHFyXzhjeMixrcdUGptTwRcZWDeYKdf35BUYeyOWJN1A0%3D"}]}', 'Server': 'cloudflare', 'CF-RAY': 'a26166e8bb871770-IAD', 'alt-svc': 'h3=":443"; ma=86400'} 
  body=[{"field":"email","message":"can't be blank"}] 
  </msg>
-<msg time="2026-08-03T03:50:38.253409" level="INFO">${resp} = &lt;Response [422]&gt;</msg>
+<msg time="2026-08-04T23:39:32.932603" level="INFO">${resp} = &lt;Response [422]&gt;</msg>
 <var>${resp}</var>
 <arg>gorest</arg>
 <arg>/users</arg>
@@ -625,206 +625,206 @@
 <arg>json=${payload}</arg>
 <arg>expected_status=422</arg>
 <doc>Sends a POST request on a previously created HTTP Session.</doc>
-<status status="PASS" start="2026-08-03T03:50:37.915720" elapsed="0.337719"/>
+<status status="PASS" start="2026-08-04T23:39:32.587982" elapsed="0.344643"/>
 </kw>
 <kw name="Status Should Be" owner="RequestsLibrary">
 <arg>422</arg>
 <arg>${resp}</arg>
 <doc>Fails if response status code is different than the expected.</doc>
-<status status="PASS" start="2026-08-03T03:50:38.253597" elapsed="0.000209"/>
+<status status="PASS" start="2026-08-04T23:39:32.932787" elapsed="0.000198"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-08-03T03:50:38.254406" level="INFO">${errors} = [{'field': 'email', 'message': "can't be blank"}]</msg>
+<msg time="2026-08-04T23:39:32.933537" level="INFO">${errors} = [{'field': 'email', 'message': "can't be blank"}]</msg>
 <var>${errors}</var>
 <arg>${resp.json()}</arg>
 <doc>Returns the given values which can then be assigned to a variables.</doc>
-<status status="PASS" start="2026-08-03T03:50:38.253901" elapsed="0.000533"/>
+<status status="PASS" start="2026-08-04T23:39:32.933069" elapsed="0.000488"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-08-03T03:50:38.254979" level="INFO">${first_error} = {'field': 'email', 'message': "can't be blank"}</msg>
+<msg time="2026-08-04T23:39:32.934025" level="INFO">${first_error} = {'field': 'email', 'message': "can't be blank"}</msg>
 <var>${first_error}</var>
 <arg>${errors[0]}</arg>
 <doc>Returns the given values which can then be assigned to a variables.</doc>
-<status status="PASS" start="2026-08-03T03:50:38.254527" elapsed="0.000476"/>
+<status status="PASS" start="2026-08-04T23:39:32.933639" elapsed="0.000405"/>
 </kw>
 <kw name="Should Be Equal" owner="BuiltIn">
 <arg>${first_error['field']}</arg>
 <arg>email</arg>
 <doc>Fails if the given objects are unequal.</doc>
-<status status="PASS" start="2026-08-03T03:50:38.255095" elapsed="0.000417"/>
+<status status="PASS" start="2026-08-04T23:39:32.934125" elapsed="0.000363"/>
 </kw>
 <kw name="Should Be Equal" owner="BuiltIn">
 <arg>${first_error['message']}</arg>
 <arg>can't be blank</arg>
 <doc>Fails if the given objects are unequal.</doc>
-<status status="PASS" start="2026-08-03T03:50:38.255606" elapsed="0.000371"/>
+<status status="PASS" start="2026-08-04T23:39:32.934570" elapsed="0.000327"/>
 </kw>
-<status status="PASS" start="2026-08-03T03:50:37.915021" elapsed="0.341057"/>
+<status status="PASS" start="2026-08-04T23:39:32.587454" elapsed="0.347529">*HTML* &lt;span class="merge"&gt;Test has been re-executed and results merged.&lt;/span&gt;&lt;hr&gt;&lt;span class="new-status"&gt;New status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;</status>
 </test>
 <test id="s1-s3-t7" name="PUT users" line="74">
 <kw name="Create Dictionary" owner="BuiltIn">
-<msg time="2026-08-03T03:50:38.257016" level="INFO">${payload} = {'name': 'Robot lPRihSnk', 'email': 'robot.lPRihSnk@example.com', 'gender': 'female', 'status': 'inactive'}</msg>
+<msg time="2026-08-04T23:39:32.935642" level="INFO">${payload} = {'name': 'Robot KqnbrKKy', 'email': 'robot.KqnbrKKy@example.com', 'gender': 'female', 'status': 'inactive'}</msg>
 <var>${payload}</var>
 <arg>name=${NEW_NAME}</arg>
 <arg>email=${NEW_EMAIL}</arg>
 <arg>gender=female</arg>
 <arg>status=inactive</arg>
 <doc>Creates and returns a dictionary based on the given ``items``.</doc>
-<status status="PASS" start="2026-08-03T03:50:38.256668" elapsed="0.000382"/>
+<status status="PASS" start="2026-08-04T23:39:32.935429" elapsed="0.000234"/>
 </kw>
 <kw name="PUT On Session" owner="RequestsLibrary">
-<msg time="2026-08-03T03:50:38.604059" level="INFO">PUT Request : url=https://gorest.co.in/public/v2/users/8565668 
- path_url=/public/v2/users/8565668 
+<msg time="2026-08-04T23:39:33.286032" level="INFO">PUT Request : url=https://gorest.co.in/public/v2/users/8568103 
+ path_url=/public/v2/users/8568103 
  headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer 17f269f9d685aa14cb4dc8d5725c77b266935c5874c598986bda3d7fbe1a51fe', 'Content-Length': '107', 'Content-Type': 'application/json'} 
- body=b'{"name": "Robot lPRihSnk", "email": "robot.lPRihSnk@example.com", "gender": "female", "status": "inactive"}' 
+ body=b'{"name": "Robot KqnbrKKy", "email": "robot.KqnbrKKy@example.com", "gender": "female", "status": "inactive"}' 
  </msg>
-<msg time="2026-08-03T03:50:38.604175" level="INFO">PUT Response : url=https://gorest.co.in/public/v2/users/8565668 
+<msg time="2026-08-04T23:39:33.286134" level="INFO">PUT Response : url=https://gorest.co.in/public/v2/users/8568103 
  status=200, reason=OK 
- headers={'Date': 'Mon, 03 Aug 2026 03:50:38 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Cache-Control': 'max-age=0, private, must-revalidate', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-yKKwBhvrKCCD731UH3wt7g=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'etag': 'W/"e9b89b52bf535e0c8e3bc0a177fbc4f0"', 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-ratelimit-limit': '300', 'x-ratelimit-remaining': '299', 'x-ratelimit-reset': '0', 'x-request-id': 'd6a459b9-489d-49a3-9d56-ce5df19c30aa', 'x-runtime': '0.046049', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=NMX7Pmq38DnJWaD%2B8Rq3NYhfocjzyRncOG1lhRoBVllxEwJHF0aYo81Xqembke84e9hXdUu1iglF2NTIroYgOd6Q7D0h222KsDdrNdwnoCwa2BaRutoH4l81dJi3Shk%3D"}]}', 'Content-Encoding': 'gzip', 'Server': 'cloudflare', 'CF-RAY': 'a2525bf91dcf2238-ORD', 'alt-svc': 'h3=":443"; ma=86400'} 
- body={"id":8565668,"name":"Robot lPRihSnk","email":"robot.lPRihSnk@example.com","gender":"female","status":"inactive"} 
+ headers={'Date': 'Tue, 04 Aug 2026 23:39:33 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Cache-Control': 'max-age=0, private, must-revalidate', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-piKOB294REp5J8w+sbTm/w=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'etag': 'W/"0a61f2970d1c2e27387c36783e41a3f3"', 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-ratelimit-limit': '300', 'x-ratelimit-remaining': '299', 'x-ratelimit-reset': '0', 'x-request-id': '84ac2f41-1dd8-420f-b422-9cf430eb7fca', 'x-runtime': '0.043347', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=a0OnxaUkyd2V%2BH1i71kOzlqYAVU%2BTTJX5KqkC8CAkHRGLztE%2F%2FtSBvn168JfCNf2AZvsRTQq4nYQ9tyot41o6kArCPR6sU%2BP1d3Cnj82MYQv0I1vDFkWR6Y7WhlSrFY%3D"}]}', 'Content-Encoding': 'gzip', 'Server': 'cloudflare', 'CF-RAY': 'a26166ead9431770-IAD', 'alt-svc': 'h3=":443"; ma=86400'} 
+ body={"id":8568103,"name":"Robot KqnbrKKy","email":"robot.KqnbrKKy@example.com","gender":"female","status":"inactive"} 
  </msg>
-<msg time="2026-08-03T03:50:38.604311" level="INFO">${resp} = &lt;Response [200]&gt;</msg>
+<msg time="2026-08-04T23:39:33.286278" level="INFO">${resp} = &lt;Response [200]&gt;</msg>
 <var>${resp}</var>
 <arg>gorest</arg>
 <arg>/users/${CREATED_USER_ID}</arg>
 <arg>headers=${HEADERS}</arg>
 <arg>json=${payload}</arg>
 <doc>Sends a PUT request on a previously created HTTP Session.</doc>
-<status status="PASS" start="2026-08-03T03:50:38.257182" elapsed="0.347157"/>
+<status status="PASS" start="2026-08-04T23:39:32.935743" elapsed="0.350558"/>
 </kw>
 <kw name="Status Should Be" owner="RequestsLibrary">
 <arg>200</arg>
 <arg>${resp}</arg>
 <doc>Fails if response status code is different than the expected.</doc>
-<status status="PASS" start="2026-08-03T03:50:38.604531" elapsed="0.000198"/>
+<status status="PASS" start="2026-08-04T23:39:33.286467" elapsed="0.000195"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-08-03T03:50:38.605322" level="INFO">${updated_user} = {'id': 8565668, 'name': 'Robot lPRihSnk', 'email': 'robot.lPRihSnk@example.com', 'gender': 'female', 'status': 'inactive'}</msg>
+<msg time="2026-08-04T23:39:33.287197" level="INFO">${updated_user} = {'id': 8568103, 'name': 'Robot KqnbrKKy', 'email': 'robot.KqnbrKKy@example.com', 'gender': 'female', 'status': 'inactive'}</msg>
 <var>${updated_user}</var>
 <arg>${resp.json()}</arg>
 <doc>Returns the given values which can then be assigned to a variables.</doc>
-<status status="PASS" start="2026-08-03T03:50:38.604831" elapsed="0.000539"/>
+<status status="PASS" start="2026-08-04T23:39:33.286751" elapsed="0.000467"/>
 </kw>
 <kw name="Should Be Equal As Integers" owner="BuiltIn">
 <arg>${updated_user['id']}</arg>
 <arg>${CREATED_USER_ID}</arg>
 <doc>Fails if objects are unequal after converting them to integers.</doc>
-<status status="PASS" start="2026-08-03T03:50:38.605513" elapsed="0.000440"/>
+<status status="PASS" start="2026-08-04T23:39:33.287368" elapsed="0.000389"/>
 </kw>
 <kw name="Should Be Equal" owner="BuiltIn">
 <arg>${updated_user['gender']}</arg>
 <arg>female</arg>
 <doc>Fails if the given objects are unequal.</doc>
-<status status="PASS" start="2026-08-03T03:50:38.606055" elapsed="0.001048"/>
+<status status="PASS" start="2026-08-04T23:39:33.287842" elapsed="0.000331"/>
 </kw>
 <kw name="Should Be Equal" owner="BuiltIn">
 <arg>${updated_user['status']}</arg>
 <arg>inactive</arg>
 <doc>Fails if the given objects are unequal.</doc>
-<status status="PASS" start="2026-08-03T03:50:38.607212" elapsed="0.000407"/>
+<status status="PASS" start="2026-08-04T23:39:33.288268" elapsed="0.000323"/>
 </kw>
-<status status="PASS" start="2026-08-03T03:50:38.256268" elapsed="0.351448"/>
+<status status="PASS" start="2026-08-04T23:39:32.935129" elapsed="0.353548">*HTML* &lt;span class="merge"&gt;Test has been re-executed and results merged.&lt;/span&gt;&lt;hr&gt;&lt;span class="new-status"&gt;New status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;</status>
 </test>
 <test id="s1-s3-t8" name="PATCH users" line="83">
 <kw name="Create Dictionary" owner="BuiltIn">
-<msg time="2026-08-03T03:50:38.608404" level="INFO">${payload} = {'gender': 'male', 'status': 'active'}</msg>
+<msg time="2026-08-04T23:39:33.289261" level="INFO">${payload} = {'gender': 'male', 'status': 'active'}</msg>
 <var>${payload}</var>
 <arg>gender=male</arg>
 <arg>status=active</arg>
 <doc>Creates and returns a dictionary based on the given ``items``.</doc>
-<status status="PASS" start="2026-08-03T03:50:38.608204" elapsed="0.000225"/>
+<status status="PASS" start="2026-08-04T23:39:33.289102" elapsed="0.000180"/>
 </kw>
 <kw name="PATCH On Session" owner="RequestsLibrary">
-<msg time="2026-08-03T03:50:38.959528" level="INFO">PATCH Request : url=https://gorest.co.in/public/v2/users/8565668 
- path_url=/public/v2/users/8565668 
+<msg time="2026-08-04T23:39:33.643767" level="INFO">PATCH Request : url=https://gorest.co.in/public/v2/users/8568103 
+ path_url=/public/v2/users/8568103 
  headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer 17f269f9d685aa14cb4dc8d5725c77b266935c5874c598986bda3d7fbe1a51fe', 'Content-Length': '38', 'Content-Type': 'application/json'} 
  body=b'{"gender": "male", "status": "active"}' 
  </msg>
-<msg time="2026-08-03T03:50:38.959644" level="INFO">PATCH Response : url=https://gorest.co.in/public/v2/users/8565668 
+<msg time="2026-08-04T23:39:33.643872" level="INFO">PATCH Response : url=https://gorest.co.in/public/v2/users/8568103 
  status=200, reason=OK 
- headers={'Date': 'Mon, 03 Aug 2026 03:50:38 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Cache-Control': 'max-age=0, private, must-revalidate', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-RxTUz2y/AvRbXVoWll0loQ=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'etag': 'W/"dbab09827b1bef7e5111b6cbb7eca7a2"', 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-ratelimit-limit': '300', 'x-ratelimit-remaining': '299', 'x-ratelimit-reset': '0', 'x-request-id': '8cf112bb-8ba5-4b1f-8421-59f8b04d193c', 'x-runtime': '0.050724', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=B1rTowHxhpY8yxOhUmFueLc8oR2UrbBqfqTuNC94SLgiguHPQ2ch0QuFz%2BSBof86VegRa7c5gQqgdTU6uYYbbXDl2GpCdizrViYmTzrAXgZsXqAsP4POjc91D8oa2DI%3D"}]}', 'Content-Encoding': 'gzip', 'Server': 'cloudflare', 'CF-RAY': 'a2525bfb4ee32238-ORD', 'alt-svc': 'h3=":443"; ma=86400'} 
- body={"id":8565668,"name":"Robot lPRihSnk","email":"robot.lPRihSnk@example.com","gender":"male","status":"active"} 
+ headers={'Date': 'Tue, 04 Aug 2026 23:39:33 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Transfer-Encoding': 'chunked', 'Connection': 'keep-alive', 'Cache-Control': 'max-age=0, private, must-revalidate', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-fbmfKAIgIHoQyPxgd4cTVA=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'etag': 'W/"a69b350810fef7c23812df3b6330d067"', 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-ratelimit-limit': '300', 'x-ratelimit-remaining': '299', 'x-ratelimit-reset': '0', 'x-request-id': '52d8846c-a2cf-44f9-be31-36de35d259fa', 'x-runtime': '0.048069', 'x-xss-protection': '0', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'cf-cache-status': 'DYNAMIC', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=8lCXI1bbze46qzsJTk6OUiRfoXiWaZk%2Bh%2BqH83%2B3OkY9X%2FvOzFNEnaqDBw9oOynfPMATn3kp%2B3Q%2FxaCDHteCwqHhaxQ2WmuSDMdhEJr2qUGjGwg5y1MfXyc08LZ2wC0%3D"}]}', 'Content-Encoding': 'gzip', 'Server': 'cloudflare', 'CF-RAY': 'a26166ed1f261770-IAD', 'alt-svc': 'h3=":443"; ma=86400'} 
+ body={"id":8568103,"name":"Robot KqnbrKKy","email":"robot.KqnbrKKy@example.com","gender":"male","status":"active"} 
  </msg>
-<msg time="2026-08-03T03:50:38.959778" level="INFO">${resp} = &lt;Response [200]&gt;</msg>
+<msg time="2026-08-04T23:39:33.643989" level="INFO">${resp} = &lt;Response [200]&gt;</msg>
 <var>${resp}</var>
 <arg>gorest</arg>
 <arg>/users/${CREATED_USER_ID}</arg>
 <arg>headers=${HEADERS}</arg>
 <arg>json=${payload}</arg>
 <doc>Sends a PATCH request on a previously created HTTP Session.</doc>
-<status status="PASS" start="2026-08-03T03:50:38.608524" elapsed="0.351285"/>
+<status status="PASS" start="2026-08-04T23:39:33.289361" elapsed="0.354650"/>
 </kw>
 <kw name="Status Should Be" owner="RequestsLibrary">
 <arg>200</arg>
 <arg>${resp}</arg>
 <doc>Fails if response status code is different than the expected.</doc>
-<status status="PASS" start="2026-08-03T03:50:38.959990" elapsed="0.000209"/>
+<status status="PASS" start="2026-08-04T23:39:33.644172" elapsed="0.000216"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-08-03T03:50:38.960813" level="INFO">${updated_user} = {'id': 8565668, 'name': 'Robot lPRihSnk', 'email': 'robot.lPRihSnk@example.com', 'gender': 'male', 'status': 'active'}</msg>
+<msg time="2026-08-04T23:39:33.644936" level="INFO">${updated_user} = {'id': 8568103, 'name': 'Robot KqnbrKKy', 'email': 'robot.KqnbrKKy@example.com', 'gender': 'male', 'status': 'active'}</msg>
 <var>${updated_user}</var>
 <arg>${resp.json()}</arg>
 <doc>Returns the given values which can then be assigned to a variables.</doc>
-<status status="PASS" start="2026-08-03T03:50:38.960297" elapsed="0.000544"/>
+<status status="PASS" start="2026-08-04T23:39:33.644476" elapsed="0.000481"/>
 </kw>
 <kw name="Should Be Equal As Integers" owner="BuiltIn">
 <arg>${updated_user['id']}</arg>
 <arg>${CREATED_USER_ID}</arg>
 <doc>Fails if objects are unequal after converting them to integers.</doc>
-<status status="PASS" start="2026-08-03T03:50:38.960931" elapsed="0.000448"/>
+<status status="PASS" start="2026-08-04T23:39:33.645039" elapsed="0.000408"/>
 </kw>
 <kw name="Should Be Equal" owner="BuiltIn">
 <arg>${updated_user['gender']}</arg>
 <arg>male</arg>
 <doc>Fails if the given objects are unequal.</doc>
-<status status="PASS" start="2026-08-03T03:50:38.961473" elapsed="0.000374"/>
+<status status="PASS" start="2026-08-04T23:39:33.645535" elapsed="0.000329"/>
 </kw>
 <kw name="Should Be Equal" owner="BuiltIn">
 <arg>${updated_user['status']}</arg>
 <arg>active</arg>
 <doc>Fails if the given objects are unequal.</doc>
-<status status="PASS" start="2026-08-03T03:50:38.961937" elapsed="0.000368"/>
+<status status="PASS" start="2026-08-04T23:39:33.645947" elapsed="0.000347"/>
 </kw>
-<status status="PASS" start="2026-08-03T03:50:38.607890" elapsed="0.354535"/>
+<status status="PASS" start="2026-08-04T23:39:33.288829" elapsed="0.357555">*HTML* &lt;span class="merge"&gt;Test has been re-executed and results merged.&lt;/span&gt;&lt;hr&gt;&lt;span class="new-status"&gt;New status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;</status>
 </test>
 <test id="s1-s3-t9" name="DELETE users" line="92">
 <kw name="DELETE On Session" owner="RequestsLibrary">
-<msg time="2026-08-03T03:50:39.321088" level="INFO">DELETE Request : url=https://gorest.co.in/public/v2/users/8565668 
- path_url=/public/v2/users/8565668 
+<msg time="2026-08-04T23:39:33.994195" level="INFO">DELETE Request : url=https://gorest.co.in/public/v2/users/8568103 
+ path_url=/public/v2/users/8568103 
  headers={'User-Agent': 'python-requests/2.34.2', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Authorization': 'Bearer 17f269f9d685aa14cb4dc8d5725c77b266935c5874c598986bda3d7fbe1a51fe', 'Content-Length': '0'} 
  body=None 
  </msg>
-<msg time="2026-08-03T03:50:39.321184" level="INFO">DELETE Response : url=https://gorest.co.in/public/v2/users/8565668 
+<msg time="2026-08-04T23:39:33.994324" level="INFO">DELETE Response : url=https://gorest.co.in/public/v2/users/8568103 
  status=204, reason=No Content 
- headers={'Date': 'Mon, 03 Aug 2026 03:50:39 GMT', 'Connection': 'keep-alive', 'Cache-Control': 'no-cache', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-tyfNt2sSGY98GJp9nrGQsA=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-ratelimit-limit': '300', 'x-ratelimit-remaining': '299', 'x-ratelimit-reset': '0', 'x-request-id': '278e9ab5-0983-4501-bcb2-9b6893f35146', 'x-runtime': '0.057879', 'x-xss-protection': '0', 'cf-cache-status': 'DYNAMIC', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=YdOCGtX%2FWg6VNWRGXfpzdBdPMn%2F3gm6t8CHMBKHWSgbs01ea82nechchtRQbKNBSNJYYE3MDkJrU1tf8e9Z8T4ydpdShVhc7VA0x8pKKagQeLrptzq%2FSKaySLAenewg%3D"}]}', 'Server': 'cloudflare', 'CF-RAY': 'a2525bfd88472238-ORD', 'alt-svc': 'h3=":443"; ma=86400'} 
+ headers={'Date': 'Tue, 04 Aug 2026 23:39:33 GMT', 'Connection': 'keep-alive', 'Cache-Control': 'no-cache', 'content-security-policy-report-only': "default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com 'nonce-jQbYOq0w11I4IIAsG0EHRA=='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://ep1.adtrafficquality.google; frame-src https://googleads.g.doubleclick.net https://ep2.adtrafficquality.google https://www.google.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'", 'feature-policy': "camera 'none'; gyroscope 'none'; microphone 'none'; usb 'none'; fullscreen 'self'", 'referrer-policy': 'strict-origin-when-cross-origin', 'strict-transport-security': 'max-age=63072000; includeSubDomains', 'vary': 'Origin', 'x-content-type-options': 'nosniff', 'x-frame-options': 'SAMEORIGIN', 'x-permitted-cross-domain-policies': 'none', 'x-ratelimit-limit': '300', 'x-ratelimit-remaining': '299', 'x-ratelimit-reset': '0', 'x-request-id': 'a86f36d4-b5d5-4c58-a258-8ba827fba5b7', 'x-runtime': '0.046489', 'x-xss-protection': '0', 'cf-cache-status': 'DYNAMIC', 'Nel': '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}', 'Report-To': '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=N1HM%2Bcelx7%2Bubxpibpbt7kiaHQUmbZFHuxJIm4wu820NecG7GBGnbWC3bT16oYtEHCWdNeqG%2BBjbSas5c2u8Ywx6azzaDbfjIRHgfJHT4GqUNWCbLWPKtnXI%2B4wqVGE%3D"}]}', 'Server': 'cloudflare', 'CF-RAY': 'a26166ef5cab1770-IAD', 'alt-svc': 'h3=":443"; ma=86400'} 
  body=None 
  </msg>
-<msg time="2026-08-03T03:50:39.321392" level="INFO">${resp} = &lt;Response [204]&gt;</msg>
+<msg time="2026-08-04T23:39:33.994491" level="INFO">${resp} = &lt;Response [204]&gt;</msg>
 <var>${resp}</var>
 <arg>gorest</arg>
 <arg>/users/${CREATED_USER_ID}</arg>
 <arg>headers=${HEADERS}</arg>
 <doc>Sends a DELETE request on a previously created HTTP Session.</doc>
-<status status="PASS" start="2026-08-03T03:50:38.962899" elapsed="0.358523"/>
+<status status="PASS" start="2026-08-04T23:39:33.646807" elapsed="0.347707"/>
 </kw>
 <kw name="Status Should Be" owner="RequestsLibrary">
 <arg>204</arg>
 <arg>${resp}</arg>
 <doc>Fails if response status code is different than the expected.</doc>
-<status status="PASS" start="2026-08-03T03:50:39.321579" elapsed="0.000199"/>
+<status status="PASS" start="2026-08-04T23:39:33.994673" elapsed="0.000195"/>
 </kw>
 <kw name="Should Be Empty" owner="BuiltIn">
-<msg time="2026-08-03T03:50:39.322309" level="INFO">Length is 0.</msg>
+<msg time="2026-08-04T23:39:33.995368" level="INFO">Length is 0.</msg>
 <arg>${resp.content}</arg>
 <doc>Verifies that the given item is empty.</doc>
-<status status="PASS" start="2026-08-03T03:50:39.321869" elapsed="0.000505"/>
+<status status="PASS" start="2026-08-04T23:39:33.994952" elapsed="0.000457"/>
 </kw>
-<status status="PASS" start="2026-08-03T03:50:38.962594" elapsed="0.359884"/>
+<status status="PASS" start="2026-08-04T23:39:33.646541" elapsed="0.348956">*HTML* &lt;span class="merge"&gt;Test has been re-executed and results merged.&lt;/span&gt;&lt;hr&gt;&lt;span class="new-status"&gt;New status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;&lt;hr&gt;&lt;span class="old-status"&gt;Old status:&lt;/span&gt; &lt;span class="pass"&gt;PASS&lt;/span&gt;&lt;br&gt;</status>
 </test>
 <doc>API tests for the /users endpoint</doc>
-<status status="PASS" start="2026-08-03T03:50:35.566560" elapsed="3.756207"/>
+<status status="PASS" elapsed="3.213273"/>
 </suite>
-<status status="PASS" start="2026-08-03T03:50:33.976870" elapsed="5.346408"/>
+<status status="PASS" elapsed="4.034554"/>
 </suite>
 <statistics>
 <total>
