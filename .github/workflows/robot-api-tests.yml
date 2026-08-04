@@ -10,6 +10,7 @@ jobs:
     env:
       ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
       BASE_URL: https://gorest.co.in/public/v2
+      ITERATION_COUNT: 50
 
     steps:
       - name: Checkout Code
@@ -27,7 +28,11 @@ jobs:
 
       - name: Run Robot Framework tests
         run: |
-          robot --outputdir public tests/
+          rm -rf public/*
+          for i in $(seq 1 ${ITERATION_COUNT}); do
+            robot --output public/output${i}.xml --log NONE --report NONE tests/ || true
+          done
+          rebot --merge --output public/output.xml --log public/log.html --report public/report.html public/output*.xml
         continue-on-error: true
 
       - name: Prepare HTML files for GitHub Pages
